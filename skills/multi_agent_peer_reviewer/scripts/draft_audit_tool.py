@@ -102,10 +102,10 @@ def cmd_scan_draft(args) -> int:
         return 1
 
     text = draft_path.read_text(encoding="utf-8", errors="ignore")
-    ev_pack_path = root / "03_drafts" / "_evidence_pack.md"
+    ev_list_path = root / "03_drafts" / "_evidence_list.md"
     defined_evs = set()
-    if ev_pack_path.exists():
-        ev_txt = ev_pack_path.read_text(encoding="utf-8", errors="ignore")
+    if ev_list_path.exists():
+        ev_txt = ev_list_path.read_text(encoding="utf-8", errors="ignore")
         defined_evs = set(re.findall(r"\[(EV-\d+)\]", ev_txt))
 
     paragraphs = [
@@ -139,12 +139,12 @@ def cmd_scan_draft(args) -> int:
     print(f"   * 實質論述段落數           : {len(paragraphs)} 段")
     print(f"   * 偵測 APA 文內引註次數    : {total_cites} 次")
     print(f"   * 偵測證據編號標記 [EV-XX] : {len(total_evs)} 處（涵蓋 {len(used_ev_set)} 筆獨立證據）")
-    if ev_pack_path.exists():
-        print(f"   * 證據包已登錄條目數       : {len(defined_evs)} 筆")
+    if ev_list_path.exists():
+        print(f"   * 實證證據清單已登錄條目數 : {len(defined_evs)} 筆")
         if orphan_evs:
-            print(f"[警告] 草稿出現未在 _evidence_pack.md 登錄之編號：{', '.join(orphan_evs)}")
+            print(f"[警告] 草稿出現未在 _evidence_list.md 登錄之編號：{', '.join(orphan_evs)}")
     else:
-        print("[警告] 尚未找到 03_drafts/_evidence_pack.md，無法比對證據包登錄編號。")
+        print("[警告] 尚未找到 03_drafts/_evidence_list.md，無法比對實證證據清單登錄編號。")
 
     print("------------------------------------------------------------------")
     if unanchored_risks:

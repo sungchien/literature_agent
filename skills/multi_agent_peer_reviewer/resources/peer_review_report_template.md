@@ -14,7 +14,7 @@ created_date: "YYYY-MM-DD"
 
 - **審查目標草稿：** `03_drafts/...`
 - **對照依據藍圖：** `02_notes/research_team_blueprint.md`
-- **對照證據與知識資產：** `03_drafts/_evidence_pack.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md`
+- **對照證據與知識資產：** `03_drafts/_evidence_list.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md`
 - **引文與證據錨點初檢摘要：** ［填入 `draft_audit_tool.py scan-draft` 輸出統計結果。］
 
 ---

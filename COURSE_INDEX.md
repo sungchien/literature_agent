@@ -2,13 +2,13 @@
 
 本課程專為碩士研究生與學術研究者設計，以 **Antigravity 2.0 Desktop** 為實踐中樞，引導研究者跨越傳統「被動對話式 Chatbot」之限制，邁向具備「環境感知、任務規劃、工具調用與批判反思」的 **自主研究代理人（AI Agent）** 協同範式。
 
-透過本索引，您可快速瀏覽全套 11 份核心講義之精華、專案所有 Markdown 資產連結、系統化建議閱讀路徑，以及整合學理與工程實踐之全域知識地圖。
+透過本索引，您可快速瀏覽全套核心講義之精華、專案所有 Markdown 資產連結、系統化建議閱讀路徑，以及整合學理與工程實踐之全域知識地圖。
 
 ---
 
 ## 一、核心講義清單與內容摘要
 
-以下為本課程第零章至第十章之 11 份核心講義清單，每份講義皆提供約 50 字之核心摘要、相應工程工具與核心交付物：
+以下為本課程第零章至第十一章之核心講義清單，每份講義皆提供約 50 字之核心摘要、相應工程工具與核心交付物：
 
 | 章節 | 講義檔案連結 | 核心內容摘要（約 50 字） | 關鍵工具與技術 | 核心產出資產 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,8 +22,9 @@
 | **第七章** | [07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md) | 複用本機 768 維嵌入向量，結合 BERTopic 與 c-TF-IDF 演算法自動提取跨篇主題聚落，計算語意相似度建構互動式網路圖，突破 RAG 檢索隧道效應並診斷文獻結構洞。 | BERTopic, UMAP, HDBSCAN, HTML5 Canvas Network | `02_notes/topic_chunk_network.html`, `02_notes/topic_landscape.md` |
 | **第八章** | [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md) | 翻轉作者流水帳為概念中心矩陣，整合單篇卡片與主題網路，透過雙層次比較矩陣橫向對齊異質文類，提煉跨篇文獻之學術共識、實證爭端與情境微差，奠定立論實證基石。 | Webster & Watson 概念矩陣, Garrard 矩陣法 | `skills/literature_matrix_synthesizer/`, `02_notes/literature_matrix.md` |
 | **第九章** | [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md) | 破除「過去沒人做」之偽空白迷思，運用問題化理論診斷四大真學術空白，導入 Swales CARS 模型四步公式立論，透過 Agent 口試委員三路壓力測試，閉環升級定錨版規格書。 | Sandberg & Alvesson 問題化, Swales CARS 模型 | `skills/research_gap_challenger/`, `research_gap_statement.md` |
-| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲與核心科研設計智慧，設計 PI 主導四代理團隊藍圖、Subagent 隔離設定與 Antigravity 原生模式選型。 | Multi-Agent Topologies, Context Isolation, HITL Gates | `skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
-| **第十章（補充）** | [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md) | 課前預習導讀手冊：深入剖析 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist*、*PaperOrchestra* 與 *Zheng et al. (2025)* 之適用學科、研究性質與教育邊界。 | Literature Taxonomy, Pedagogical Adaptation | 課前系統對照筆記與倫理紅線清單 |
+| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲與核心科研設計智慧，設計 PI 主導四代理團隊藍圖、工件契約並實作動態 Subagent 派工。 | Multi-Agent Topologies, Context Isolation, Dynamic Delegation | `skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
+| **第十章（補充）** | [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md) | 課前預習導讀手冊：深入剖析 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist*、*PaperOrchestra* 與 *Zheng et al. (2025)* 之適用學科、研究性質與跨學科適配邊界。 | Literature Taxonomy, Cross-Disciplinary Adaptation | 課前系統對照筆記與倫理紅線清單 |
+| **第十一章** | [11_多代理對抗式同儕審查與研究初稿合成.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/11_多代理對抗式同儕審查與研究初稿合成.md) | 比較動態派工、宣告設定與程式管理三種部署優缺點並落實 `.agents/agents/*.md` 白名單與原生模式選型（`/swarm`、`/teamwork`、`/boost`），執行三路隔離對抗審查、證據清單驅動合成與 AI 使用揭露。 | `.agents/agents/*.md`, `/swarm`, `/teamwork`, `/boost`, Disclosure | `skills/multi_agent_peer_reviewer/`, `03_drafts/_peer_review_report.md`, `ai_collaboration_disclosure.md` |
 
 ---
 
@@ -42,14 +43,15 @@
 - [07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md)：向量重用、c-TF-IDF 主題建模與互動式語意區塊網路圖拓撲分析。
 - [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md)：Webster & Watson 概念中心矩陣、異質文類橫向對齊與三態綜整。
 - [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md)：真偽學術空白鑑別、CARS 四步修辭公式與口試極限對抗壓力測試。
-- [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)：單代理極限診斷、四大協作拓撲、PI 主導四代理團隊藍圖設計與 Antigravity 多代理實戰。
-- [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)：第十章課前預習手冊，深入剖析五大前沿科研系統與綜合評述之學科適用性與教育邊界。
+- [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)：單代理極限診斷、四大協作拓撲、PI 主導四代理團隊藍圖設計與動態派工試跑。
+- [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)：第十章課前預習手冊，深入剖析五大前沿科研系統與綜合評述之學科適用性與跨學科適配邊界。
+- [11_多代理對抗式同儕審查與研究初稿合成.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/11_多代理對抗式同儕審查與研究初稿合成.md)：動態派工、宣告設定與程式管理優缺點比較、原生模式選型（`/swarm`、`/teamwork`、`/boost`）、三路對抗審查與初稿合成揭露。
 
 ### 2. 研究規格書、代理規則與歷史演進 (Project Specs, Rules & History)
 - [AGENTS.md](AGENTS.md)：課前預置全域代理鐵律（啟動必讀 `PROJECT.md`、`01_papers/` 唯讀保護、防幻覺底線）。
 - [.agents/rules/01_fact_grounding_and_bilingual.md](.agents/rules/01_fact_grounding_and_bilingual.md)：常駐規則——雙語學術檢索轉譯協定與嚴格事實錨定紀律。
 - [.agents/rules/02_literature_workflow_mcp.md](.agents/rules/02_literature_workflow_mcp.md)：條件規則——`literature-workflow` MCP 工具強制調用、PRISMA 追蹤與 HITL 暫停點。
-- [.agents/rules/03_multi_agent_governance.md](.agents/rules/03_multi_agent_governance.md)：條件規則——多代理初稿合成證據包、審查上下文隔離與有界收斂規範。
+- [.agents/rules/03_multi_agent_governance.md](.agents/rules/03_multi_agent_governance.md)：條件規則——多代理初稿合成實證證據清單、審查上下文隔離與有界收斂規範。
 - [PROJECT.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/PROJECT.md)：現行精簡版學生研究主規格書（當前為 `v0.1 概念探索與檢索規格版`，含研究主題、時程、RQs 與檢索納排標準）。
 - [PROJECT_v0.1.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/05_project_history/PROJECT_v0.1.md)：早期完整架構版歷史存檔。
 - [PROJECT_v0.2.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/05_project_history/PROJECT_v0.2.md)：早期智慧文獻管線與工具治理版歷史存檔。
@@ -101,7 +103,7 @@
 
 ## 三、建議學習閱讀順序
 
-本課程各章節並非獨立的技術教學，而是具備高度「前後相依與資料管線推進」的嚴謹學術工程體系。強烈建議學習者依照以下七大階段循序研讀與操作：
+本課程各章節並非獨立的技術教學，而是具備高度「前後相依與資料管線推進」的嚴謹學術工程體系。強烈建議學習者依照以下八大階段循序研讀與操作：
 
 ![建議學習閱讀順序路線圖](figures/course_learning_roadmap.png)
 
@@ -112,7 +114,8 @@ flowchart LR
     S2 --> S3["階段三：微觀批判卡片化<br/>(Ch 06)"]
     S3 --> S4["階段四：宏觀拓撲與概念矩陣<br/>(Ch 07 ~ 08)"]
     S4 --> S5["階段五：空白鎖定與立論閉環<br/>(Ch 09)"]
-    S5 --> S6["階段六：多代理團隊與協作<br/>(Ch 10)"]
+    S5 --> S6["階段六：團隊設計與動態派工<br/>(Ch 10)"]
+    S6 --> S7["階段七：宣告設定與對抗審查<br/>(Ch 11)"]
 ```
 
 ### 階段詳細導讀與相依性邏輯：
@@ -147,11 +150,16 @@ flowchart LR
    - **學習目的**：運用問題化理論識別四大真學術空白，使用 Swales CARS 模型四步公式起草中英雙語 Gap Statement，正面迎戰 Agent 口試委員發動的三路極限壓力測試，將收斂定稿之研究問題回寫升級為 `PROJECT.md (v1.0)`。
    - **完成里程碑**：碩士學位論文計畫書第一章（緒論）與第二章（文獻探討）完成實證錨定，正式達成開題準備閉環。
 
-7. **階段六：團隊協作：Multi-Agent 學術研究團隊設計與交接治理（研讀第十章）**
+7. **階段六：團隊協作：Multi-Agent 學術研究團隊設計與動態派工試跑（研讀第十章）**
    - **課前預習**：[10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)（熟悉五大前沿系統角色與適用學科邊界）
    - **必讀講義**：[10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)
-   - **學習目的**：剖析單代理上下文稀釋與同源確認偏誤，掌握四大協作拓撲並導讀前沿科研多代理系統，部署 `research_team_orchestrator` 設計 PI 主導的四代理團隊藍圖（`research_team_blueprint.md`）、工件交接契約與雙重 HITL 審查閘門。
-   - **產出資產**：通過 `team_blueprint_tool.py validate` 檢驗之個人研究團隊藍圖，並於 Antigravity 2.0 完成「檢索員 $\rightarrow$ 隔離稽核員」雙代理試跑演練，銜接後續多代理對抗審查與 `03_drafts/` 草稿合成。
+   - **學習目的**：剖析單代理上下文稀釋與同源確認偏誤，掌握四大協作拓撲與前沿系統設計智慧，部署 `research_team_orchestrator` 設計 PI 主導的四代理團隊藍圖（`research_team_blueprint.md`）、工件交接契約與雙重 HITL 審查閘門。
+   - **產出資產**：通過 `team_blueprint_tool.py validate` 檢驗之個人研究團隊藍圖，並以**動態派工（`define_subagent` / `invoke_subagent`）**於 Antigravity 2.0 完成「檢索員 $\rightarrow$ 隔離稽核員」雙代理試跑演練。
+
+8. **階段七：工程固化與生產實戰：三種部署選型、對抗審查與初稿合成（研讀第十一章）**
+   - **必讀講義**：[11_多代理對抗式同儕審查與研究初稿合成.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/11_多代理對抗式同儕審查與研究初稿合成.md)
+   - **學習目的**：比較 Subagent 三種部署方式（動態派工／宣告設定 `.agents/agents/*.md`／程式管理 `run_workflow`）之優缺點，掌握宣告設定硬性工具白名單與 Antigravity 原生模式（`/swarm`、`/teamwork`、`/boost`）選型，執行實證證據清單驅動合成與三路隔離對抗審查。
+   - **產出資產**：完成 `03_drafts/01_introduction_draft.md` 與 `02_literature_review_draft.md` 初稿、通過 `draft_audit_tool.py` 雙 `[PASS]` 驗證之 `_peer_review_report.md` 與 `ai_collaboration_disclosure.md`。
 
 ---
 

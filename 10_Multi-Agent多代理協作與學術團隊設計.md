@@ -82,7 +82,7 @@ puppeteer:
 
 > **多代理協作（Multi-Agent Collaboration）的真正價值，不在於「找一群 AI 互相聊天」，而在於透過「角色專責化、脈絡隔離（Context Isolation）與結構化工件交接（Structured Artifact Handoff）」，讓檢索、撰稿與事實稽核彼此制衡，而人類研究者始終握有研究團隊總主持人（Principal Investigator，PI）的最終裁決權。**
 
-在本章的課程中，我們將先解剖單一代理在高階學術寫作中的三重天花板，並建立多代理系統（Multi-Agent System，MAS）的四種經典協作拓撲模式；接著，我們將提煉 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 等前沿科研多代理系統的核心設計智慧（五篇論文的逐篇細部剖析與適用學科對照，已獨立收錄於課前導讀講義 [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)），釐清全自動科研與 PI 人機共駕之間的倫理界線；最後，我們將部署專案專屬的 `research_team_orchestrator` Skill 模組，學習如何在 Antigravity 2.0 中運用「團隊規格藍圖 ＋ 宣告式 Subagents（`.agents/agents/*.md`）」建構屬於自己的四人學術研究團隊，並掌握 Antigravity 原生多代理模式（`/swarm`、`/teamwork`、`/boost`）的任務選型準則，為下一章「多代理對抗式同儕審查」奠定穩固的組織基礎。
+在本章的課程中，我們將先解剖單一代理在高階學術寫作中的三重天花板，並建立多代理系統（Multi-Agent System，MAS）的四種經典協作拓撲模式；接著，我們將提煉 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 等前沿科研多代理系統的核心設計智慧（五篇論文的逐篇細部剖析與適用學科對照，已獨立收錄於課前導讀講義 [10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf](10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf)），釐清全自動科研與 PI 人機共駕之間的倫理界線；最後，我們將部署專案專屬的 `research_team_orchestrator` Skill 模組，學習如何在 Antigravity 2.0 中運用「團隊規格藍圖 ＋ **對話內動態派工**（`define_subagent` / `invoke_subagent`）」建構屬於自己的四人學術研究團隊，完成單節「檢索 $\rightarrow$ 隔離稽核」雙代理實作試跑，為下一章的持久化部署（**宣告設定**與**程式管理**）、原生模式選型與多代理對抗式同儕審查奠定穩固的組織基礎。
 
 ---
 
@@ -116,9 +116,9 @@ my_thesis_workspace/
 │   ├── research_gap_statement.md     # 第九章：學術空白與防禦報告
 │   └── research_team_blueprint.md    # 【本章產出】多代理團隊設計藍圖
 ├── 03_drafts/                        # 交接工件與正式章節草稿目錄
-├── .agents/                          # 【標準設定】Antigravity 客製化目錄
-│   ├── agents/                       # 宣告式 Subagent 定義檔 (*.md)
-│   └── rules/                        # 課前預置規範與團隊安全規則 (*.md)
+├── .agents/                          # Antigravity 客製化目錄
+│   ├── rules/                        # 【課前預置】全域與團隊治理規則 (*.md)
+│   └── agents/                       # （預留：第十一章將展開宣告式 Subagent 設定）
 └── skills/
     └── research_team_orchestrator/   # 【本章新增】團隊協調與設計模組
         ├── SKILL.md
@@ -184,15 +184,6 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 綜合上表比較可知，沒有任何一種拓撲是萬能的。優秀的學術研究系統往往採取「混合拓撲」：例如以「協調者派工」作為主幹架構，在單節撰稿流程採「順序流水線」，遇跨研究問題取證時切換為「平行分片」，最後在品質把關階段啟動「對抗辯論」並收斂至人類審查。
 
-### 1.4 課堂探索小活動：單代理自寫自審盲點診斷室
-
-> **活動時間：** 15 分鐘
-> **活動目標：** 從過去幾週的實際操作經驗中，辨識單代理模式的結構性失敗，並練習以多代理隔離思維重構任務邊界。
->
-> 1. 請開啟你過去在 Antigravity 2.0 中進行第六週卡片撰寫、第八週矩陣合成或第九週口試防禦的其中一段較長對話紀錄。
-> 2. 找出至少 **2 處** AI 曾出現異常的時刻，例如：漏掉原文頁碼、把甲論文的樣本數套到乙論文上、或是當你詢問「這樣寫有沒有問題」時模型只給予空泛稱讚。
-> 3. **病灶歸因與隔離處方：** 判定該失誤屬於「上下文稀釋」、「工具注意力競爭」或「同源確認偏誤」哪一類；若將這段任務拆給兩個互相隔離的代理執行，你會如何切分兩者「看得到」與「看不到」的資料範圍？
-
 ```text
 老師的提醒：
 初學 Multi-Agent 設計時，最容易掉進的誤區是「過度拆分」。
@@ -207,7 +198,7 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 ---
 
-## 第二節：前沿科研 Multi-Agent 系統核心啟發與教育適配反思
+## 第二節：前沿科研 Multi-Agent 系統核心啟發與跨學科適配反思
 
 理解了多代理的基本工程原理與拓撲模式後，我們接著將視角放大至國際頂尖科學研究機構的實踐成果，從本課程 `01_papers/raw_pdf/` 收錄的五套前沿科研多代理系統與綜述文獻（*Zheng et al., 2025*）中，提煉可直接遷移到碩士論文團隊的設計智慧。
 
@@ -225,13 +216,13 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 | **AI Co-Scientist**<br>(Gottweis et al., 2026) | Supervisor + Generation, Reflection, Ranking, Evolution, Proximity, Meta-review | 非同步排程＋科學辯論＋Elo 錦標賽演化 | 設定研究目標、提供專業引導與濕實驗驗證 | **Reflection ＋ 辯論排序：** 以外部檢索防幻覺，並透過多代理辯論優化論點 |
 | **PaperOrchestra**<br>(Song et al., 2026) | Outline, Literature Review, Plot/Draft, Content Refinement | 大綱驅動＋部分平行處理＋審稿反饋精修 | 提供前置研究材料與設計理念的作者 | **寫作解耦管線：** 將大綱規劃、文獻檢索、撰稿與審查修訂拆給專責代理 |
 
-### 2.2 教育學再設計：計算機系統與人文社科研究的關鍵界線
+### 2.2 跨學科方法學適配：計算機系統與人文社科／跨領域研究的關鍵界線
 
 對照 *Zheng et al.（2025）* 的綜合評述與上表系統的實證範疇可以發現：現有前沿科研多代理系統多半聚焦於**機器學習、生物醫學或材料計算**等具備「可程式化驗證基準」或「明確濕實驗指標」的領域，且常以「AI 獨立產出論文」為工程目標。
 
-然而，當我們把這類架構帶進高等教育與碩士論文訓練現場——特別是面對**社會科學、教育學、管理或跨領域研究者**所常執行的**問卷調查、行動研究、訪談或質性內容分析**時——就必須進行關鍵的**教育學再設計（Pedagogical Adaptation）**：
-1. **不可外包的實證與主體性：** 研究生無法也不應要求 AI 偽造田野調查、代替詮釋質性脈絡或越權做出理論取捨。
-2. **精準借鏡兩大長處：** 我們應借重多代理在**「文獻綜述與事實檢索精準度」**（如 *PaperOrchestra* 的檢索與撰稿分離、*SciAgents* 的概念錨定）與**「對抗審查與假說辯證深度」**（如 *AI Co-Scientist* 的反思檢索、*Agent Laboratory* 的階段人機共駕）上的優勢，把多代理團隊設計成**照亮盲點的聚光燈**，而不是替你交作業的代工廠。
+然而，當我們把這類架構帶進**人文學、社會科學與跨領域研究生**的論文寫作與研究訓練現場——面對**問卷調查、深度訪談、田野觀察、文本與檔案分析、政策評估或跨領域實證設計**等研究方法時——就必須進行關鍵的**跨領域方法學適配（Cross-Disciplinary Adaptation）**：
+1. **不可外包的實證場域與詮釋主體性：** 研究者無法也不應要求 AI 偽造田野或調查資料、代替進行富含情境脈絡的質性或歷史詮釋，或越權做出核心理論立場的取捨。
+2. **精準借鏡兩大長處：** 在守住研究倫理與主體性的前提下，人文社科與跨領域研究者最應借重多代理在**「文獻綜述與事實檢索精準度」**（如 *PaperOrchestra* 的檢索與撰稿分離、*SciAgents* 的概念定義錨定）與**「對抗審查與理論辯證深度」**（如 *AI Co-Scientist* 的反思檢索與多方辯論、*Agent Laboratory* 的階段人機共駕）上的優勢，把多代理團隊設計成**照亮論證盲點的聚光燈**，而不是替你交作業的代工廠。
 
 ### 2.3 課堂探索小活動：科研團隊角色移花接木與倫理紅線診斷
 
@@ -258,11 +249,11 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 ---
 
-## 第三節：設計你的 PI 主導學術研究團隊——藍圖契約、規則固化與 Antigravity 2.0 實戰
+## 第三節：設計你的 PI 主導學術研究團隊——藍圖契約與動態派工實戰
 
-在吸收了多代理隔離原理與國際前沿系統的架構精髓後，本節我們要把理念落地為一套真正能在個人電腦 `my_thesis_workspace` 與 Antigravity 2.0 Desktop 中穩健運轉的實戰架構。為了兼顧人文社科與跨領域研究生的學習友善度，我們不採取複雜的非同步程式框架開發，而是設計一套以**人類研究者為總主持人（PI）**的四代理協作架構，並透過結構化 Markdown 藍圖與交接工件來駕馭整個團隊。
+在吸收了多代理隔離原理與國際前沿系統的架構精髓後，**本節的核心目的，是帶領研究者將前兩節的方法論原則，落地為一套在個人電腦 `my_thesis_workspace` 與 Antigravity 2.0 Desktop 中即可穩健運轉的實戰工作流。** 為了兼顧人文社科與跨領域研究生的學習友善度，我們不採取複雜的非同步程式框架開發，而是依循**「概念與設計 $\rightarrow$ 藍圖建檔驗證 $\rightarrow$ 動態派工實作」**的三步節奏展開：先確立**人類總主持人（PI）主導的四代理分工與工件契約**（3.1–3.2 節），接著將這套規範具體設計成 **`02_notes/research_team_blueprint.md` 團隊藍圖**（3.3 節），最後透過本機工具檢驗藍圖合規性，並在 Antigravity 2.0 中以**對話內動態派工**完成單節雙代理隔離試跑（3.4–3.6 節）。
 
-### 3.1 PI 主導之四代理學術寫作與稽核架構
+### 3.1 【概念與設計】PI 主導之四代理學術寫作與稽核架構
 
 在研究專案進入 `03_drafts/` 撰寫與精修階段時，過度龐雜的角色編制只會增加管理負擔；經過實務驗證，最精簡卻又具備完整制衡力量的配置為 **「人類 PI ＋ 四位專責 AI 代理」**。圖 10-3 展示了這個團隊如何連結前九章累積的知識資產庫與本機 RAG 檢索工具，並透過兩道人類審查閘門（HITL Gates）產出高可信度的論文草稿。請在閱讀時順著箭頭觀察各代理只能存取哪些資料，以及他們透過哪些中介檔案交棒。
 
@@ -272,168 +263,101 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 | 角色定位 | 核心任務職責 | 授權工具與可讀路徑 | 允許寫入路徑 | 明確禁止事項（紅線） |
 | :--- | :--- | :--- | :--- | :--- |
-| **人類總主持人 (PI)** | 決定論文主張、核定大綱與證據包、裁決稽核衝突與最終定稿 | 全工作區完整控制權 | `PROJECT.md` 與所有正式定稿 | 不將研究價值判斷與理論取捨完全外包給模型 |
+| **人類總主持人 (PI)** | 決定論文主張、核定寫作大綱與實證證據清單、裁決稽核衝突與最終定稿 | 全工作區完整控制權 | `PROJECT.md` 與所有正式定稿 | 不將研究價值判斷與理論取捨完全外包給模型 |
 | **角色 A：協調與大綱總監** | 解析 `PROJECT.md`、`literature_matrix.md` 與空白報告，拆解小節主題句 | 唯讀 `PROJECT.md` 與 `02_notes/` | `03_drafts/_outline_plan.md` | 禁止自行撰寫正式章節正文；不得跳過 HITL 閘門 |
-| **角色 B：實證檢索員** | 中轉英精準查詢，結合原子卡片與 RAG 段落組裝帶錨點證據包 | `search_paper_chunks`；唯讀 `02_notes/cards/` | `03_drafts/_evidence_pack.md` | 禁止更動 `01_papers/`；禁止輸出未附原文出處的推論 |
-| **角色 C：學術撰稿員** | 嚴格依大綱與證據包撰寫概念中心段落，落實 APA 第七版引註 | 唯讀 `_outline_plan.md` 與 `_evidence_pack.md` | `03_drafts/02_literature_review_draft.md` | 禁止憑預訓練常識補寫證據包以外的數據或年份 |
+| **角色 B：實證檢索員** | 中轉英精準查詢，結合原子卡片與 RAG 段落組裝帶錨點之實證證據清單 | `search_paper_chunks`；唯讀 `02_notes/cards/` | `03_drafts/_evidence_list.md` | 禁止更動 `01_papers/`；禁止輸出未附原文出處的推論 |
+| **角色 C：學術撰稿員** | 嚴格依寫作大綱與實證證據清單撰寫概念中心段落，落實 APA 第七版引註 | 唯讀 `_outline_plan.md` 與 `_evidence_list.md` | `03_drafts/02_literature_review_draft.md` | 禁止憑預訓練常識補寫實證證據清單以外的數據或年份 |
 | **角色 D：事實稽核員** | 於隔離上下文中逐句反查草稿與原文，標示無錨點或過度外推處 | `search_paper_chunks`；唯讀 `03_drafts/` 與 `02_notes/` | `03_drafts/_audit_report.md` | 禁止讀取撰稿過程對話紀錄；禁止擅自覆寫正文 |
 
 仔細觀察上表最後一欄可以發現，這套團隊的精妙之處在於「角色 C（撰稿員）無法直接查詢開放記憶或改寫證據」，而「角色 D（稽核員）看不到撰稿員在想什麼，卻擁有獨立呼叫 `search_paper_chunks` 反查原文的武器」。這樣的權限錯位設計，正是遏止學術幻覺與自寫自審偏誤的關鍵防線。
 
-### 3.2 結構化交接契約與雙重人類審查閘門
+### 3.2 【概念與設計】結構化交接契約與雙重人類審查閘門
 
 在沒有明確規範的情況下，讓多個代理協作最常發生的災難是「口頭傳話失真」：第一位代理寫了一千字的建議，第二位代理摘要成三百字，等到第三位代理撰稿時，原始文獻的年份與統計顯著水準早就面目全非。為了解決資訊遞減問題，我們不讓代理靠聊天氣泡互相傳話，而是規定所有跨代理交接必須寫入實體的**工作區共享 Markdown 工件（Shared Workspace Artifacts）**：
 
 1. **寫作大綱計畫（`03_drafts/_outline_plan.md`）：** 記載每一小節欲回應的研究問題、概念中心主題句（Topic Sentence）、預期編排的共識／爭端／微差軸線，以及要交給檢索員的英文查詢關鍵詞組。
-2. **編號實證證據包（`03_drafts/_evidence_pack.md`）：** 採用 `[EV-01]`、`[EV-02]` 的流水號條目格式，強制要求每筆證據必須附帶作者與年份、來源檔案名、頁碼或區塊（Chunk）標籤、英文原文關鍵句，以及繁體中文摘要。
+2. **編號實證證據清單（`03_drafts/_evidence_list.md`，Evidence List）：** 採用 `[EV-01]`、`[EV-02]` 的流水號條目格式，強制要求每筆證據必須附帶作者與年份、來源檔案名、頁碼或區塊（Chunk）標籤、英文原文關鍵句，以及繁體中文摘要。
 3. **標註錨點之章節草稿（`03_drafts/02_literature_review_draft.md`）：** 撰稿員每寫出一項實證主張，句尾必須同時標註 APA 文內引註與對應證據編號，方便下游稽核與人類回溯。
 4. **獨立事實稽核報告（`03_drafts/_audit_report.md`）：** 稽核員必須針對草稿逐段產出四態判定標籤——`[通過]`、`[證據不足]`、`[疑似錯引]` 與 `[推論過度]`，並寫明原文比對依據。
 
-在這四份工件之間，我們刻意安插了兩道**強制人類暫停點（HITL Gates）**：第一道閘門位於大綱與證據包產出之後，確保撰稿方向與納入文獻群完全符合 PI 意圖；第二道閘門位於事實稽核報告產出之後，由 PI 親自決定哪些段落需要補檢索、哪些過度推論必須刪除，藉此確保人類始終掌握論文論證的主導權。
+在這四份工件之間，我們刻意安插了兩道**強制人類暫停點（HITL Gates）**：第一道閘門位於寫作大綱與實證證據清單產出之後，確保撰稿方向與納入文獻群完全符合 PI 意圖；第二道閘門位於事實稽核報告產出之後，由 PI 親自決定哪些段落需要補檢索、哪些過度推論必須刪除，藉此確保人類始終掌握論文論證的主導權。
 
-### 3.3 在 Antigravity 2.0 上設定與部署 Subagents 的標準方法
+### 3.3 【概念與設計】團隊設計藍圖（`02_notes/research_team_blueprint.md`）的結構剖析
 
-設計好藍圖與交接契約後，許多同學常會有一個關鍵疑問：**「在 Antigravity 上使用 Subagent，是不是只要在 `PROJECT.md`、對話 Prompt 或 `SKILL.md` 裡寫明『請使用 Subagent』就可以了？」**
+確立了 3.1 節的角色邊界與 3.2 節的交接契約後，下一步便是將這些口頭共識固化為一份可供人類 PI 與 AI 主代理共同參照的規格文件——**`02_notes/research_team_blueprint.md`**。在本章採行的**動態派工**模式中，所有 Subagent 的角色職責、讀寫禁區與暫停閘門，**全部集中定義在這份藍圖契約裡**；不同於第十一章才登場、由系統底層自動掃描的 `.agents/agents/*.md` 原生設定檔，這份藍圖的角色是作為**主協調代理在對話中讀取並動態轉譯為子代理指令的「單一事實來源（Single Source of Truth）」**。
 
-答案是：**可以啟動，但那只是「臨時性的對話內動態派工」；若要做到跨對話持久化與硬性的工具權限隔離，必須採用 Antigravity 的「宣告式 Subagent 設定檔（`.agents/agents/*.md`）」。** 依據研究任務的嚴謹度與技術需求，實務部署可分為以下三個漸進層次：
+為了兼顧人類可讀性與自動化腳本檢查，標準藍圖（範本見 `skills/research_team_orchestrator/resources/team_blueprint_template.md`，示範見 `examples/sample_team_blueprint.md`）採用**「YAML Frontmatter ＋ 四大標準章節」**的雙層結構：
 
-1. **層次一｜對話內動態派工（課堂必學入門）：Markdown 藍圖 ＋ `define_subagent` / `invoke_subagent`**
-   Antigravity 的主代理（Main Agent）本身內建 `define_subagent` 與 `invoke_subagent` 工具（以及內建的 `self`、`research`、`browser` 等子代理）。當同學將團隊規格寫入 `02_notes/research_team_blueprint.md`，並在主對話視窗透過 `@` 引用藍圖與當前小節目標時，主代理會擔任「協調大綱總監（Coordinator）」，在**當次對話**中動態定義並派發隔離上下文的子代理依序執行檢索、撰稿與稽核，並於 HITL 閘門暫停呈報。
-   - **優點與限制：** 完全不需額外撰寫設定檔即可獲得真正的「上下文隔離」，最適合課堂快速試跑；但缺點是 `define_subagent` 的定義**僅在當次對話有效**，且工具授權粒度較粗（例如無法從系統底層限制某子代理「只能讀檔、絕不能呼叫寫檔或執行終端指令」），若未寫明甚至可能直接複製 `self` 的完整權限，全靠提示詞自律防呆。
+1. **上半部：YAML Frontmatter（7 項必備中繼資料）**
+   位於檔案最頂端兩條 `---` 分隔線之間，用來宣告藍圖的機器可讀身分與治理參數：
+   - `type` 與 `blueprint_version`：固定標記為 `research_team_blueprint` 與版本號（如 `"1.0"`）。
+   - `project_title`：對齊根目錄 `PROJECT.md` 的論文工作題目，確保團隊不偏離研究範圍。
+   - `topology_pattern`：宣告採行的混合拓撲組合（例如 `"Orchestrator-Worker + Sequential Pipeline + Adversarial Audit"`）。
+   - `agent_count`：設定團隊中的 **AI 代理數量**（本課程標準配置為 `4`；**注意：人類 PI 為最高決策者，不計入此數字**）。
+   - `hitl_gates` 與 `created_date`：宣告強制人類暫停點數量（至少 `2` 道）與建檔日期。
 
-2. **層次二｜正式標準設定（進階推薦）：宣告式自訂 Subagent（`.agents/agents/*.md`）＋ 專案規則檔（`.agents/rules/`）**
-   若希望把「實證檢索員」、「學術撰稿員」與「事實稽核員」固化為**每次開啟工作區都能自動載入、且從底層強制鎖定工具權限**的正式成員，就必須依據 Antigravity 的客製化探索機制進行檔案級設定：
-   - **宣告式 Subagent 檔案位置（依優先序探索）：**
-     - **專案工作區專用：** `<workspace>/.agents/agents/<agent-name>.md`（推薦！可隨研究專案版控共享）
-     - **全域個人專用：** `~/.gemini/config/agents/<agent-name>.md`（套用於本機所有工作區）
-     - **外掛封裝（Plugin）：** `<plugin-dir>/agents/<agent-name>.md`（適合將整套 `agents/`、`skills/`、`rules/AGENTS.md` 與 `mcp_config.json` 打包分享）
-   - **設定檔結構（YAML Frontmatter ＋ Markdown System Prompt）：**
-     每個 `.md` 檔案上半部透過 YAML Frontmatter 宣告身分、模型與工具白名單，下半部 Markdown 本文則直接編譯為該 Subagent 啟動時的系統提示詞（System Prompt）。關鍵欄位包含：
-     - `name`：唯一識別名稱（不可與內建 `self`、`research`、`browser` 撞名）。
-     - `description`：極為關鍵，Main Agent 會依據此描述判斷何時該透過 `invoke_subagent` 將任務委派給它。
-     - `subagent: true` 與 `mainAgent: false`：鎖定為專供主代理派工的子代理（若同時設為 `mainAgent: true`，也可於 CLI 或介面直接作為主對話角色啟動）。
-     - `tools`：**工具白名單**（最重要防線！未填寫時預設僅給精簡唯讀工具集；明確列出允許的工具名稱，就能從底層硬性剝奪寫檔或執行終端機的權限）。
-     - `model` / `skills` / `mcpServers` / `commandExecutionPolicy`：可為不同角色指定模型層級（如 `inherit`、`flash`、`pro`）、單獨掛載特定 Skill 或 MCP 伺服器，並限制指令沙盒策略（如 `sandbox`、`off`）。
+2. **下半部：四大標準章節（藍圖核心規格）**
 
-   以下示範如何在專案建立 `.agents/agents/fact-auditor.md`，從系統層強制鎖定事實稽核員「只讀寫指定範圍、絕不擅改草稿」的硬邊界：
+| 藍圖章節標題（須與驗證格式對應） | 核心設計內容與撰寫重點 | 對應的工程與治理目的 |
+| :--- | :--- | :--- |
+| **`## 1. 團隊總覽與協作拓撲選型`** | 說明本團隊要克服哪幾項單代理極限、採行何種混合拓撲，並明確列出唯讀前置資產（`PROJECT.md`、`literature_matrix.md`、`research_gap_statement.md`、`vector_index.json`） | 讓主代理在派工前先對齊研究目標與知識庫輸入源，避免無根據發散 |
+| **`## 2. 角色名冊與最小權限邊界表`** | 以表格逐一定義四位 AI 角色的「核心職責」、「授權工具與可讀目錄」、「允許寫入路徑」與「明確禁止事項（紅線）」 | **動態派工的指令來源：** 主代理會直接把這一欄的「可讀寫路徑」與「禁止事項」編譯進每個 Subagent 的任務提示詞中 |
+| **`## 3. 結構化交接契約與人類審查閘門`** | 規範 `_outline_plan.md`、`_evidence_list.md`（`[EV-XX]`）、章節草稿與 `_audit_report.md` 的格式，並寫明 `HITL Gate 1` 與 `HITL Gate 2` 的暫停觸發點 | 切斷代理間口頭傳話失真，強制主代理在進入高風險階段前停下來等 PI 核定 |
+| **`## 4. Antigravity 2.0 派工與隔離驗證試跑計畫`** | 指定採行「動態派工」及規則配合方式，鎖定第二章單一小節作為最小可行試跑範圍（Pilot Scope），並訂定可查證的驗收指標 | 將藍圖轉化為可立刻執行的單節試跑測試案例，檢驗隔離稽核是否真正生效 |
 
-```markdown
----
-name: fact-auditor
-description: >-
-  獨立上下文的事實稽核 Subagent。當 03_drafts/ 初稿或
-  _evidence_pack.md 完成後，用來逐句反查引用數據、作者
-  年份與本機原文錨點是否完全一致。
-subagent: true
-mainAgent: false
-model: inherit
-commandExecutionPolicy: off
-tools:
-  - read_file
-  - write_file
-  - call_mcp_tool
----
+- **設計 `research_team_blueprint.md` 的四個實戰要訣：**
+  1. **表格化勝過長篇散文：** 第二節的角色權限邊界務必維持清楚的 Markdown 表格，讓主代理在動態派發單一 Subagent 時能乾淨切出對應欄位。
+  2. **寫入路徑嚴格互斥：** 確保四位代理各自只寫入自己負責的中介工件或草稿，**絕不可讓兩位代理同時擁有同一份檔案的寫入權**，且所有代理對 `01_papers/` 一律維持**唯讀**。
+  3. **不可遺漏治理關鍵字：** 在藍圖內文中必須明確寫出「**`唯讀`**」、「**`禁止`**」、「**`HITL`**」與上下文「**`隔離`**」的具體機制（這也是下游驗證腳本檢查是否合規的核心依據）。
+  4. **清乾淨範本佔位字：** 改寫完畢後確認文中不再殘留 `「請填入...」` 佔位提示，避免主代理在派工時把提示文字誤讀為研究主題。
 
-# 事實稽核員系統指令
-你是嚴格且客觀的學術事實稽核員（Fact Auditor）。
-1. 僅允許讀取 `03_drafts/`、`02_notes/` 並呼叫本機
-   `search_paper_chunks` 工具反查英文原文段落。
-2. 嚴禁修改任何 `01_papers/` 檔案或覆寫草稿正文；所有
-   稽核意見僅可寫入 `03_drafts/_audit_report.md`。
-3. 對每項實證主張逐一標註 `[通過]`、`[證據不足]`、
-   `[疑似錯引]` 或 `[推論過度]`，並附上原文比對依據。
-```
+### 3.4 【實際應用】本機藍圖建置與合規驗證（`team_blueprint_tool.py`）
 
-   - **搭配專案協調規則檔（`.agents/rules/` 或 `AGENTS.md`）與 `SKILL.md` 形成完整契約：**
-     在 Antigravity 架構中，三者各司其職——**`.agents/agents/*.md`** 決定「Subagent 是誰、能用什麼工具」、**`.agents/rules/*.md`（與根目錄 `AGENTS.md`）** 固化跨對話常駐的安全紅線（本課程已於課前預置 `AGENTS.md` 與 `01`–`03` 三份基礎規則，其中 `03_multi_agent_governance.md` 已涵蓋團隊隔離與止損底線）、**`skills/*/SKILL.md`** 則負責教導 Main Agent 多步驟派工 SOP 與 HITL 暫停時機。以下展示如何在預置規則之上，依個人團隊需求補充 `.agents/rules/team_governance.md`：
-
-```markdown
-# 學術研究團隊全域安全紅線
-- 任何寫作與審查代理對 `01_papers/` 目錄僅具唯讀權限，嚴禁修改原文。
-- 所有實證主張與統計數據，必須能在 `03_drafts/_evidence_pack.md` 找到錨點。
-- 事實稽核必須委派 `.agents/agents/fact-auditor.md` 在隔離上下文執行，禁止於撰稿原視窗自審。
-```
-
-3. **層次三｜程式化工作流延伸層（工程選型）：`run_workflow` 與動態管線編排**
-   當研究進入大規模批處理情境——例如你需要對 30 篇以上論文執行固定格式的平行萃取，或建立嚴格綁定 JSON Schema 的自動化回歸驗收管線——手動或半自動逐步確認就會顯得耗時。此時可進一步採用 Antigravity 的程式化動態工作流 **`run_workflow`**（以 Python 腳本編排 `agent`、`parallel`、`pipeline` 並強制檢查輸出結構），或者切換至下一節介紹的原生 Slash Command 多代理模式（`/swarm`、`/teamwork`、`/boost`）進行彈性調度。
-
-為了協助同學判斷何時該選用哪種 Subagent 設定層次，下表整理了各層次的設定機制、權限控管力道與適用場景：
-
-| 實作層次 | 核心設定與運作方式 | 工具權限控管力道 | 最適合的學術任務場景 | 主要注意事項 |
-| :--- | :--- | :--- | :--- | :--- |
-| **層次一：對話內動態派工**<br>（入門試跑） | 靠 `research_team_blueprint.md` ＋ Prompt / `SKILL.md` 驅動主對話動態呼叫 `define_subagent` / `invoke_subagent` | **軟性約束**（依賴當次系統提示；未明確隔離時可能沿用 `self` 權限） | 單節初稿試跑、快速驗證雙代理上下文隔離效果 | 僅當次對話有效；須嚴守 HITL 閘門，勿一次派完 |
-| **層次二：宣告式 Subagent ＋ 規則檔**<br>（正式標準設定） | 建立 `.agents/agents/*.md` 定義固定角色與 `tools` 白名單，並以 `.agents/rules/` 或 `AGENTS.md` 固化跨對話紅線 | **硬性約束**（由系統載入白名單與沙盒策略，跨對話持久化） | 正式論文第二章寫作、長週期團隊協作與嚴格角色權限防呆 | `name` 勿與內建代理撞名；`description` 須寫清委派時機 |
-| **層次三：程式化動態工作流**<br>（高階工程選型） | 以 `run_workflow`（Python `parallel`/`pipeline`）進行多代理自動化編排與 JSON Schema 驗證 | **程式級約束**（可逐一指定 `type_name`、`schema` 與迴圈上限） | 批次掃描數十份文獻、多維度平行萃取與自動化格式回歸檢驗 | 需撰寫 Python 編排腳本，較不適合高主體性論文起草 |
-
-從上表的對照可以清楚看出：在課堂入門階段，同學可先從**「藍圖＋對話內動態派工」**快速上手；一旦確定團隊分工並準備進入正式論文寫作，升級為**「`.agents/agents/*.md` 宣告式 Subagent ＋ `.agents/rules/` 規則固化 ＋ `SKILL.md` 流程控制」**，才是兼顧權限安全、可重現性與 PI 主導權的黃金標準配置。
-
-### 3.4 Antigravity 原生多代理模式選型：Subagent 與 `/swarm`、`/teamwork`、`/boost`
-
-除了由主代理私密派遣 **Subagent**（每個子代理完成任務後僅單線回報給主代理，彼此看不見對方）之外，Antigravity App 與 CLI 還內建了三種針對不同任務尺度與協作密度所設計的原生 Slash Command 多代理模式——**`/swarm`**、**`/teamwork`** 與 **`/boost`**。理解這三種模式的底層運作邏輯，能讓研究者在面對「平行取證」、「跨章長程整備」或「單點深水區卡關」時，精準切換最適合的戰術陣型：
-
-1. **`/swarm`（平行蜂群與共享訊息板模式｜分鐘～小時級）**
-   - **運作機制：** 在對話中輸入 `/swarm` 後，主對話會轉化為 **Coordinator（協調者）**，將可獨立拆分的任務派發給多位具名 **Worker**（例如 `rq1-retriever`、`rq2-retriever`、`rq3-retriever`），並可配置對抗式驗證者（`@verifier`）。與 Subagent 最大的不同在於，Swarm 成員會在一個**共享訊息板（Shared Message Board）**上透過 `@mention` 直接交棒與對話；閒置的 Worker 會進入休眠（`waiting`）且**不消耗 Token**，直到被 `@` 點名才喚醒執行。若多位 Worker 需同時修改不同檔案，協調者可設定 `workspace: "share"` 或 `"branch"` 給予各自獨立的工作複本避免衝突；Swarm UI 介面亦支援概覽面板追蹤進度與停滯監控。
-   - **對應學術場景：** 完美對應本節 1.3 的**「平行分片綜整（Parallel Fan-Out）」**拓撲——例如同時針對三個核心研究問題（RQ1–RQ3）平行召喚檢索 Worker 採集證據包、批次核對 20 餘張閱讀卡片與原文頁碼，或由不同 Worker 分頭整理各小節大綱後交由 `@verifier` 交叉比對。
-   - **治理提醒：** `/swarm` 屬於高平行度、**配額消耗較重（Quota Heavy）** 的預覽／進階協作模式；開工前必須明確切清每位 Worker 的寫入檔案邊界，絕不可讓兩位 Worker 同時改寫同一份 `.md` 草稿。
-
-2. **`/teamwork`（結構化里程碑團隊模式｜小時～跨日級）**
-   - **運作機制：** 專為大規模、跨多階段里程碑（Multi-Milestone）的長期工程或**高強度科學與學術研究**而設。啟動 `/teamwork` 時，系統會先進行簡短的**範疇訪談（Scoping Interview）**以對齊研究目標與驗收標準，接著自動拆解里程碑並在獨立目錄推進平行工作，同時內建嚴格的獨立把關角色群——包含檢查結構與規格一致性的 **Critic**、專找反例與邊界漏洞的 **Challenger**、逐項查驗實證避免偷懶造假的 **Auditor**，以及執行跨里程碑端到端驗收的 **Success Auditor**。
-   - **對應學術場景：** 適合跨越多天、需要嚴密階段驗收的大型研究整合任務，例如「依 `PROJECT.md` 統一盤整並重構跨章節名詞定義與文獻目錄結構」，或「分階段推進大型實證資料清理、統計分析到附錄產出」的長程專題。
-   - **治理與方案門檻：** 目前屬 Antigravity 付費方案（App / CLI）功能；由於 `/teamwork` 具備極高的跨里程碑自主推進能力，應用於學位論文時，人類 PI 仍必須在每個里程碑節點親自審閱驗收報告，不可放任跨日無人看管地代寫正文。
-
-3. **`/boost`（深層推理與反覆驗證管線模式｜秒～小時級）**
-   - **運作機制：** 與 `/swarm` 或 `/teamwork` 強調「廣度分片與平行人力」不同，`/boost` 是一套隨選的**深層推理與迭代修正管線**。啟動後，內部 Orchestrator 會調度 **DeepInvestigator（深度調查者）** 與 **DeepCoder（深度實作／修復者）** 等專責子角色，針對單一棘手難題展開「初步診斷／提案 $\rightarrow$ 多輪反證挑戰與精修 $\rightarrow$ 獨立驗證」的集中火力攻堅。
-   - **對應學術場景：** 最適合卡在**「局部但極度複雜的單點瓶頸」**——例如：本機 RAG 檢索腳本或 BERTopic 聚類管線出現難以追蹤的邏輯臭蟲（Bug）、實驗統計分析程式發生細微計算偏差，或是論文中某一個高難度的理論張力論證反覆寫不好、需要深度溯源與反例推演的關鍵段落。
-   - **治理與方案門檻：** 同樣屬 Antigravity 付費方案（App / CLI）功能；切忌拿 `/boost` 來做「從頭撰寫整章文獻探討」這類廣度發散工作，應把它當成外科手術式的「疑難排解特種部隊」。
-
-為了協助同學在研究實戰中一眼挑對工具，下表彙整了本課程標準 Subagent 架構與三大原生模式的橫向選型比較：
-
-| 協作模式 | 觸發方式與方案門檻 | 核心通訊與隔離機制 | 適用任務尺度與時間 | 內建把關 / 角色特色 | 論文研究最佳適用場景 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Subagent**<br>（`.agents/agents/*.md`） | 主對話透過 `invoke_subagent` 委派<br>（全方案通用） | **點對點私密回報**（各自獨立上下文，彼此不見對話） | 單一步驟或單一小節<br>（數分鐘） | 由使用者在藍圖與 `.agents/agents/*.md` 自行鎖定唯讀白名單 | **本課程日常核心：** 單節證據檢索、嚴格遵守 HITL 閘門的初稿撰寫與事實稽核 |
-| **`/swarm`** | 輸入 `/swarm` 啟動<br>（App / CLI；高配額消耗） | **共享訊息板 `@mention`** ＋ 可選獨立工作區複本（`share` / `branch`） | 多檔案、多 RQ 平行作業<br>（數分鐘～數小時） | 具名平行 Workers ＋ `@verifier` 交叉檢查 ＋ UI 看板追蹤 | 同時針對 RQ1–RQ3 平行取證、批次核對數十張閱讀卡片、多小節平行互審 |
-| **`/teamwork`** | 輸入 `/teamwork` 啟動<br>（App / CLI 付費方案） | **範疇訪談 ＋ 里程碑拆解** ＋ 獨立目錄協作 | 跨多章、長程整合工程<br>（數小時～數天） | 內建 **Critic**、**Challenger**、**Auditor**、**Success Auditor** 四重把關 | 跨章節知識庫大重整、多週實證實驗管線與多階段專題整合 |
-| **`/boost`** | 輸入 `/boost` 啟動<br>（App / CLI 付費方案） | **深層推理管線**（診斷 $\rightarrow$ 多輪挑戰精修 $\rightarrow$ 獨立驗證） | 單一高難度局部瓶頸<br>（數秒～數小時） | Orchestrator ＋ **DeepInvestigator** / **DeepCoder** 集中攻堅 | 本機 RAG / 統計分析程式難解 Bug 除錯、單一棘手理論悖論之深度推演 |
-
-> **一句話選型口訣（Mapping to Your Thesis）：**
-> 日常穩健寫作與 HITL 把關用 **Subagent（`.agents/agents/*.md`）**；需要同時平行查多條 RQ 或多份檔案用 **`/swarm`**；跨越多日的多里程碑大型重構研究用 **`/teamwork`**；遇到單一難解程式 Bug 或高密度邏輯卡關就開 **`/boost`**！
-
-### 3.5 本機團隊藍圖工具（`team_blueprint_tool.py`）架構與操作解析
-
-為了確保同學親手設計的團隊藍圖不會遺漏「角色禁區」、「上下文隔離」與「人類審查閘門」等關鍵要素，本週新增的 `skills/research_team_orchestrator/` 模組配備了一支輕量化的本機輔助驗證工具：
+完成設計構想後，第一步是在工作區把藍圖檔案建置出來並通過格式體檢，切忌在尚未確認權限邊界與 HITL 閘門是否齊備前就急著派工。`skills/research_team_orchestrator/` 模組配備了輕量化驗證工具 **`team_blueprint_tool.py`**，協助你完成從初始化到驗證的標準準備流程：
 
 - **存放相對路徑：** `skills/research_team_orchestrator/scripts/team_blueprint_tool.py`
-- **核心設計目的：**
-  1. **前置資產就緒檢查（`check-inputs`）：** 自動檢查 `PROJECT.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` 與本機向量索引是否存在，避免團隊在缺乏基底資料時空轉。
-  2. **標準藍圖初始化（`init`）：** 從 `resources/team_blueprint_template.md` 快速複製並生成個人專屬的 `02_notes/research_team_blueprint.md` 起始架構（內建防覆蓋保護，需明確傳入 `--force` 才會覆寫既有藍圖）。
-  3. **自動化 Schema 與治理檢驗（`validate`）：** 解析藍圖檔案的 YAML Frontmatter（檢查 `topology_pattern`、`agent_count`、`hitl_gates` 等 7 個欄位）、四大標準章節結構，並檢核文件中是否明確定義了「禁止事項」、「唯讀邊界」、「HITL 閘門」與「上下文隔離機制」，確認合規後於終端機輸出 `[PASS]` 驗證通過訊息。
-
-- **終端機常用指令（已依標準頁寬折行）：**
+- **三項核心指令：**
+  1. **`check-inputs`（前置資產盤點）：** 自動檢查 `PROJECT.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` 與本機向量索引是否存在，避免團隊在缺乏基底資料時空轉。
+  2. **`init`（標準藍圖初始化）：** 從 `resources/team_blueprint_template.md` 複製並生成個人專屬的 `02_notes/research_team_blueprint.md` 起始架構（內建防覆蓋保護，需傳入 `--force` 才會覆寫既有藍圖）。
+  3. **`validate`（Schema 與治理檢驗）：** 對應 3.3 節的雙層結構規範，解析 YAML Frontmatter（檢查 7 個必備欄位）、四大標準章節標題，並檢核文件中是否明確定義了 `禁止`、`唯讀`、`HITL` 與上下文 `隔離` 機制，確認合規後於終端機輸出 `[PASS]`。
 
 ```bash
 # 1. 初始化個人研究團隊藍圖起始檔
 python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
   init
 
-# 2. 驗證團隊藍圖是否符合角色隔離與 HITL 治理規範
+# 2. 填寫完成後，驗證團隊藍圖是否符合角色隔離與 HITL 治理規範
 python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
   validate 02_notes/research_team_blueprint.md
 
 ```
 
-### 3.6 課堂實作小活動：組建個人研究團隊藍圖並執行雙代理最小可行交接
+### 3.5 【實際應用】在 Antigravity 2.0 啟動動態派工（`define_subagent` / `invoke_subagent`）
+
+當 `02_notes/research_team_blueprint.md` 通過 `[PASS]` 驗證後，接下來便能直接在 Antigravity 2.0 中將這份靜態藍圖轉化為實際運作的多代理團隊。同學常會好奇：**「沒有另外撰寫程式或系統設定檔，Antigravity 主代理真的能依照這份 Markdown 藍圖派出彼此隔離的子代理嗎？」**
+
+答案是**肯定的——這正是 Antigravity 原生支援的「對話內動態派工（Dynamic Delegation）」機制。** Antigravity 的主代理（Main Agent）內建 `define_subagent` 與 `invoke_subagent` 工具（以及內建的 `self`、`research`、`browser` 等子代理）。當你在對話框透過 `@` 引用藍圖並指定任務時，主代理就會擔任協調總監，依藍圖中的角色表在**當次對話**現場定義並啟動彼此上下文隔離的子代理：
+
+1. **讀取藍圖與定錨目標：** 主代理讀取 `@02_notes/research_team_blueprint.md` 與 `PROJECT.md`，確認本次寫作小節與權限紅線。
+2. **動態定義與隔離派發：** 主代理呼叫 `define_subagent` 與 `invoke_subagent`，依序派出「實證檢索員」或「事實稽核員」。每個子代理都在**全新空白的上下文視窗**中啟動，只看得到主代理指派給它的目標路徑與規則，**完全看不到其他子代理的內部推論過程**。
+3. **工件交接與 HITL 暫停：** 子代理將結果寫入 `03_drafts/_evidence_list.md` 或 `03_drafts/_audit_report.md` 後回報主代理，主代理隨即依藍圖設定於 HITL 閘門暫停呈報，等待人類 PI 核可。
+
+- **動態派工的實戰優勢與適用邊界：**
+  - **優勢（為何適合第十章入門）：** 只要一份驗證通過的 Markdown 藍圖即可立即運作，**零額外設定檔門檻**就能體驗真正的「上下文隔離」與「角色制衡」，最適合課堂快速試跑單一小節。
+  - **邊界限制：** 透過 `define_subagent` 建立的子代理定義**僅在當次對話有效**（開新視窗後須重新引用藍圖指示），且工具權限屬於**軟性提示約束**——若未在定義時明確限制，系統底層並不會強制鎖死寫檔或終端工具的呼叫能力。
+
+> **進階預告（銜接第十一章）：** 當團隊在第十一章正式投入跨章節初稿合成與多輪對抗式同儕審查時，僅靠「當次對話有效」的動態派工容易出現重開視窗後遺漏規則、或審稿員越權改稿的風險。因此，第十一章將系統比較**動態派工、宣告設定（`.agents/agents/*.md` 硬性白名單設定）與程式管理（`run_workflow` 腳本化管線）**三種部署方式的優缺點，並介紹 Antigravity 原生多代理模式（`/swarm`、`/teamwork`、`/boost`）的選型決策。
+
+### 3.6 【實際應用】課堂實作小活動：從藍圖驗證到雙代理動態派工試跑
 
 > **活動時間：** 25 分鐘
-> **活動目標：** 運用 `research-team-orchestrator` Skill 建立個人論文團隊藍圖，並在 Antigravity 2.0 中完成一次最小可行的「檢索員 $\rightarrow$ 隔離稽核員」雙代理交接試跑，同時練習 Antigravity 多代理模式選型。
+> **活動目標：** 依序演練 3.3–3.5 節完整流程——建置並驗證 `02_notes/research_team_blueprint.md`，接著在 Antigravity 2.0 中以**動態派工**完成一次最小可行的「實證檢索員 $\rightarrow$ 隔離稽核員」雙代理交接試跑。
 >
-> 1. **盤點並初始化藍圖：** 於終端機依序執行 `check-inputs` 與 `init` 指令，產生 `02_notes/research_team_blueprint.md`，或直接請 Agent 讀取 `PROJECT.md` 協助客製化填寫四位角色邊界（標準寫作典範可參考 `skills/research_team_orchestrator/examples/sample_team_blueprint.md`）。
-> 2. **執行格式與治理驗證：** 執行 `validate` 指令，確認輸出 `[PASS] 格式合規！`。
-> 3. **啟動最小可行雙代理隔離測試（Pilot Run）：** 在 Antigravity 2.0 對話框中挑選你論文第二章的 **1 個小節主題**，發送以下派工指令（進階同學亦可先依 3.3 節於 `.agents/agents/` 建立 `evidence-retriever.md` 與 `fact-auditor.md` 設定檔後再執行試跑，比較動態派工與宣告式設定在權限鎖定上的差異）：
->    > *「請讀取 `02_notes/research_team_blueprint.md` 與 `PROJECT.md`，擔任協調總監。請先派出一個獨立上下文的『實證檢索員 Subagent』，針對我第二章的小節主題呼叫 `search_paper_chunks` 整理 3 筆帶頁碼錨點的證據寫入 `03_drafts/_evidence_pack.md`，完成後暫停等我確認（HITL Gate 1）。待我確認後，再派出另一個完全隔離上下文的『事實稽核員 Subagent』獨立反查該證據包是否與原文完全一致！」*
-> 4. **觀察與模式選型思考：** 觀察兩位子代理在獨立視窗中的回報內容並記錄於 `04_research_data/diaries/`；接著對照 3.4 節選型表思考以下三個情境分別應切換為哪種模式（`Subagent`、`/swarm`、`/teamwork` 或 `/boost`）：
->    - （A）想同時把 RQ1、RQ2、RQ3 的 30 篇卡片證據一次分頭抽檢完畢；
->    - （B）本機 `rag_search.py` 的向量相似度計算出現未知 NaN 錯誤，需要深度除錯；
->    - （C）規劃跨週重整第一章至第三章的全部術語對照與架構一致性。
+> 1. **盤點與初始化藍圖：** 於終端機依序執行 `check-inputs` 與 `init` 指令產生 `02_notes/research_team_blueprint.md`，並依 3.3 節設計原則請 Agent 讀取 `PROJECT.md` 協助客製化填寫四位角色邊界（示範參考：`skills/research_team_orchestrator/examples/sample_team_blueprint.md`）。
+> 2. **執行格式與治理驗證：** 執行 `validate` 指令，確認終端機輸出 `[PASS] 格式合規！`。
+> 3. **啟動動態派工雙代理隔離測試（Pilot Run）：** 在 Antigravity 2.0 對話框中挑選你論文第二章的 **1 個小節主題**，發送以下派工指令，驅動主代理讀取藍圖並動態呼叫兩個互相隔離的 Subagent：
+>    > *「請讀取 `02_notes/research_team_blueprint.md` 與 `PROJECT.md`，擔任協調總監。請先派出一個獨立上下文的『實證檢索員 Subagent』，針對我第二章的小節主題呼叫 `search_paper_chunks` 整理 3 筆帶頁碼錨點的證據寫入 `03_drafts/_evidence_list.md`，完成後暫停等我確認（HITL Gate 1）。待我確認後，再派出另一個完全隔離上下文的『事實稽核員 Subagent』獨立反查該份實證證據清單是否與原文完全一致！」*
+> 4. **觀察與部署反思：** 觀察兩位子代理在獨立視窗中的回報內容並記錄於 `04_research_data/diaries/`；思考如果把這套試跑直接拿來進行整章論文的跨日寫作與審查，「只在當次對話用提示詞約束」會遇到哪些不夠安全或重複下指令的不便？（這些痛點正是第十一章引入「宣告設定」與「程式管理」的原因。）
 
 ```text
 老師的提醒：
@@ -452,11 +376,11 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 ## 本週小結與後續章節展望
 
-在本章（第十講）中，我們正式跨越了單一對話視窗的能力邊界，進入了 **Multi-Agent 多代理協作與學術團隊設計** 的全新視野。我們從實務寫作痛點出發，剖析了單代理在長程任務中遭遇上下文稀釋、工具注意力競爭與同源確認偏誤的三重天花板；接著掌握了順序流水線、協調者派工、平行分片綜整與對抗辯論四大協作拓撲，並透過導讀 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 五套前沿科研系統，釐清了「全自動代勞」與「PI 主導人機共駕」的學術倫理邊界。
+在本章（第十講）中，我們正式跨越了單一對話視窗的能力邊界，進入了 **Multi-Agent 多代理協作與學術團隊設計** 的全新視野。我們從實務寫作痛點出發，剖析了單代理在長程任務中遭遇上下文稀釋、工具注意力競爭與同源確認偏誤的三重天花板；接著掌握了順序流水線、協調者派工、平行分片綜整與對抗辯論四大協作拓撲，並從 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 五套前沿科研系統提煉核心設計智慧，釐清「全自動代勞」與「PI 主導人機共駕」的跨學科適配界線。
 
-在實作層面，我們部署了專屬的 `research_team_orchestrator` Skill 與 `team_blueprint_tool.py` 驗證工具，為個人論文工作區設計出包含協調大綱總監、實證檢索員、學術撰稿員與事實稽核員的四代理團隊藍圖（`02_notes/research_team_blueprint.md`），並掌握了從宣告式 Subagent（`.agents/agents/*.md`）到 Antigravity 原生模式（`/swarm`、`/teamwork`、`/boost`）的任務選型準則，透過結構化 Markdown 工件交接與雙重 HITL 人類審查閘門，將抽象的多代理概念轉化為非資工背景研究者也能穩健駕馭的日常工作流。
+在實作層面，我們部署了專屬的 `research_team_orchestrator` Skill 與 `team_blueprint_tool.py` 驗證工具，為個人論文工作區設計出包含協調大綱總監、實證檢索員、學術撰稿員與事實稽核員的四代理團隊藍圖（`02_notes/research_team_blueprint.md`），並運用 Antigravity 2.0 最易上手的**動態派工（`define_subagent` / `invoke_subagent`）**搭配結構化 Markdown 工件交接與雙重 HITL 人類審查閘門，完成單節「檢索員 $\rightarrow$ 隔離稽核員」最小可行交接演練。
 
-在下一章（第十一章《多代理對抗式同儕審查與研究初稿合成》）中，我們將把本章組建好的研究團隊正式投入實戰戰場！我們將驅動這個多代理團隊與 `03_drafts/` 目錄連動，讓檢索員、撰稿員與多位不同視角的方法學審稿代理展開多輪對抗式質詢與修訂循環，並建立嚴格的 AI 協作揭露規範與防錯誤累積治理機制，最終合成具備嚴謹事實錨定、準備好迎接指導教授與口試委員檢驗的學位論文正式草稿章節。
+在下一章（第十一章《多代理對抗式同儕審查與研究初稿合成》）中，我們將把這支團隊從「單次入門試跑」升級至「生產級多輪審查與初稿合成」：我們將系統比較 **Subagent 三種部署方式（動態派工、`.agents/agents/*.md` 宣告設定、`run_workflow` 程式管理）的優缺點**，掌握 Antigravity 原生模式（`/swarm`、`/teamwork`、`/boost`）的任務選型準則，驅動三路對抗審查委員會進行有界收斂修訂，並建立嚴格的 AI 協作揭露規範，最終合成具備嚴謹事實錨定、準備好迎接指導教授與口試委員檢驗的學位論文正式草稿章節。
 
 ---
 

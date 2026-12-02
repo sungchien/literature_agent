@@ -75,13 +75,13 @@ skills/research_team_orchestrator/
 ### 第三步：定義角色名冊與最小權限邊界（Role Roster & Least-Privilege Boundaries）
 參照 `@Resource(resources/team_blueprint_template.md)` 與 `@Example(examples/sample_team_blueprint.md)`，設計「PI 主導之四核心角色」或依研究方法客製微調：
 1. **協調與大綱總監（Orchestrator / Outline Planner）：** 讀取規格與筆記，拆解段落目標；禁止直接捏造引文細節。
-2. **實證檢索員（Evidence Retriever）：** 僅綁定 `search_paper_chunks` 與 `02_notes/cards/` 讀取權限；輸出精確帶出處的證據包；禁止改寫正式草稿。
-3. **學術撰稿員（Academic Drafter）：** 僅讀取大綱與證據包，寫入 `03_drafts/`；嚴禁補充證據包以外的未查證文獻。
+2. **實證檢索員（Evidence Retriever）：** 僅綁定 `search_paper_chunks` 與 `02_notes/cards/` 讀取權限；輸出精確帶出處的實證證據清單；禁止改寫正式草稿。
+3. **學術撰稿員（Academic Drafter）：** 僅讀取大綱與實證證據清單，寫入 `03_drafts/`；嚴禁補充實證證據清單以外的未查證文獻。
 4. **事實稽核與方法審稿人（Fact Auditor & Method Critic）：** 必須與撰稿員隔離對話上下文，直接比對 `03_drafts/` 與 `search_paper_chunks` 原文，輸出客觀稽核報告。
 
 ### 第四步：訂定結構化交接契約與人類審查閘門（Handoff Protocol & HITL Gates）
-1. 禁止代理之間只以口頭長段落傳話；必須指定實體 Markdown 交接檔案（例如 `03_drafts/_outline_plan.md`、`03_drafts/_evidence_pack.md`、`03_drafts/_audit_report.md`）。
-2. 至少設定兩道**強制人類暫停點（HITL Gates）**：大綱與證據包核定閘門、稽核衝突裁決閘門。在人類 PI 核可前，不得自動進入下一高風險階段。
+1. 禁止代理之間只以口頭長段落傳話；必須指定實體 Markdown 交接檔案（例如 `03_drafts/_outline_plan.md`、`03_drafts/_evidence_list.md`、`03_drafts/_audit_report.md`）。
+2. 至少設定兩道**強制人類暫停點（HITL Gates）**：大綱與實證證據清單核定閘門、稽核衝突裁決閘門。在人類 PI 核可前，不得自動進入下一高風險階段。
 
 ### 第五步：寫入團隊設計藍圖（Persistence to `02_notes/research_team_blueprint.md`）
 將完整的團隊拓撲選型、角色權限表、交接契約、HITL 閘門與雙代理最小可行試跑計畫，正式寫入 `02_notes/research_team_blueprint.md`。

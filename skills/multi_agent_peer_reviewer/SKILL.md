@@ -24,7 +24,7 @@ tags:
 
 ## Skill 目的
 
-本 Skill 承接第十章 `research-team-orchestrator` 所建立的四代理組織設計（`02_notes/research_team_blueprint.md`）與交接工件（`03_drafts/_outline_plan.md`、`03_drafts/_evidence_pack.md`），專責執行**執行期與驗收期（Runtime & Audit-time）**之多代理對抗式審查與初稿合成治理。
+本 Skill 承接第十章 `research-team-orchestrator` 所建立的四代理組織設計（`02_notes/research_team_blueprint.md`）與交接工件（`03_drafts/_outline_plan.md`、`03_drafts/_evidence_list.md`），專責執行**執行期與驗收期（Runtime & Audit-time）**之多代理對抗式審查與初稿合成治理。
 
 透過將審查拆分為三個彼此隔離上下文的對抗視角——**事實稽核審稿人（Fact Auditor）**、**方法學審稿人（Methodological Reviewer）**與**概念結構編輯（Synthesis & Rhetorical Editor）**——並結合明確的回合收斂停止條件（Stopping Criteria）、人類總主持人（PI）終局裁決（HITL Final Sign-Off）以及標準化 **AI 協作使用揭露聲明**，確保 `03_drafts/` 初稿兼具嚴謹實證錨定與學術誠信透明度。
 
@@ -62,8 +62,8 @@ skills/multi_agent_peer_reviewer/
 
 啟動本 Skill 後，請按順序執行以下六個步驟：
 
-### 第一步：盤點前置藍圖、證據包與待審草稿（Pre-Review & Synthesis Check）
-1. 確認第十章產出之 `02_notes/research_team_blueprint.md` 與 `03_drafts/_evidence_pack.md` 已就位；若尚未建立正式草稿，先依 `PROJECT.md (v1.0)`、`02_notes/literature_matrix.md` 與 `02_notes/research_gap_statement.md` 執行「證據包驅動合成」，產出 `03_drafts/01_introduction_draft.md` 或 `03_drafts/02_literature_review_draft.md`（每項實證主張須附帶 `[EV-XX]` 與 APA 引註）。
+### 第一步：盤點前置藍圖、實證證據清單與待審草稿（Pre-Review & Synthesis Check）
+1. 確認第十章產出之 `02_notes/research_team_blueprint.md` 與 `03_drafts/_evidence_list.md` 已就位；若尚未建立正式草稿，先依 `PROJECT.md (v1.0)`、`02_notes/literature_matrix.md` 與 `02_notes/research_gap_statement.md` 執行「實證證據清單驅動合成（Evidence-List-Grounded Synthesis）」，產出 `03_drafts/01_introduction_draft.md` 或 `03_drafts/02_literature_review_draft.md`（每項實證主張須附帶 `[EV-XX]` 與 APA 引註）。
 2. 執行 `@Script(scripts/draft_audit_tool.py)` 掃描待審草稿的引註與證據標記覆蓋狀況：
    ```bash
    python skills/multi_agent_peer_reviewer/scripts/draft_audit_tool.py scan-draft 03_drafts/02_literature_review_draft.md
@@ -71,7 +71,7 @@ skills/multi_agent_peer_reviewer/
 
 ### 第二步：啟動三路隔離對抗審查委員會（Three-Pronged Isolated Peer Review）
 參照 `@Resource(resources/peer_review_rubric.md)`，必須在**隔離撰稿對話脈絡**的獨立子代理或新對話中，依序或平行執行三路審查：
-1. **事實稽核審稿人（Fact Auditor）：** 僅讀取草稿與 `search_paper_chunks`／`_evidence_pack.md`，逐段核對統計數字、樣本數、年份與研究對象，標註 `[通過]`、`[證據不足]`、`[疑似錯引]` 或 `[推論過度]`。
+1. **事實稽核審稿人（Fact Auditor）：** 僅讀取草稿與 `search_paper_chunks`／`_evidence_list.md`，逐段核對統計數字、樣本數、年份與研究對象，標註 `[通過]`、`[證據不足]`、`[疑似錯引]` 或 `[推論過度]`。
 2. **方法學審稿人（Methodological Reviewer）：** 對照 `02_notes/literature_matrix.md` 與 `02_notes/research_gap_statement.md`，檢查是否將短時實驗結果過度外推為長程效應，或忽略異質文類限制。
 3. **概念結構編輯（Synthesis & Rhetorical Editor）：** 檢核段落是否退化為「作者中心流水帳」、主題句是否清楚呈現共識／爭端／微差，並確認符合 CARS 四步轉折與 APA 第七版規範。
 
@@ -97,6 +97,6 @@ python skills/multi_agent_peer_reviewer/scripts/draft_audit_tool.py validate-dis
 
 ## 嚴格執行紀律（Governance Rules）
 
-1. **禁止未經證據包之「憑空補寫」（Zero Unanchored Synthesis）：** 撰稿與修訂過程中若發現證據不足，必須退回檢索員調用 `search_paper_chunks`，嚴禁撰稿代理靠預訓練常識補齊文獻數據。
+1. **禁止未經實證證據清單之「憑空補寫」（Zero Unanchored Synthesis）：** 撰稿與修訂過程中若發現證據不足，必須退回檢索員調用 `search_paper_chunks`，嚴禁撰稿代理靠預訓練常識補齊文獻數據。
 2. **防範錯誤級聯與迴音室偏誤：** 三位審稿代理必須彼此隔離且隔離於撰稿代理之自我辯護脈絡；所有退回修改必須可回溯至具體段落與原文錨點。
 3. **誠實揭露與人類全權負責：** AI 多代理系統僅為輔助工具，不可列為作者；最終提交之每項引用與數據均須經人類 PI 核實並承擔完全學術責任。
