@@ -22,7 +22,8 @@
 | **第七章** | [07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md) | 複用本機 768 維嵌入向量，結合 BERTopic 與 c-TF-IDF 演算法自動提取跨篇主題聚落，計算語意相似度建構互動式網路圖，突破 RAG 檢索隧道效應並診斷文獻結構洞。 | BERTopic, UMAP, HDBSCAN, HTML5 Canvas Network | `02_notes/topic_chunk_network.html`, `02_notes/topic_landscape.md` |
 | **第八章** | [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md) | 翻轉作者流水帳為概念中心矩陣，整合單篇卡片與主題網路，透過雙層次比較矩陣橫向對齊異質文類，提煉跨篇文獻之學術共識、實證爭端與情境微差，奠定立論實證基石。 | Webster & Watson 概念矩陣, Garrard 矩陣法 | `skills/literature_matrix_synthesizer/`, `02_notes/literature_matrix.md` |
 | **第九章** | [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md) | 破除「過去沒人做」之偽空白迷思，運用問題化理論診斷四大真學術空白，導入 Swales CARS 模型四步公式立論，透過 Agent 口試委員三路壓力測試，閉環升級定錨版規格書。 | Sandberg & Alvesson 問題化, Swales CARS 模型 | `skills/research_gap_challenger/`, `research_gap_statement.md` |
-| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲並導讀 SciAgents、Agent Laboratory、Co-Scientist 與 PaperOrchestra，設計 PI 主導四代理團隊藍圖與交接契約。 | Multi-Agent Topologies, Context Isolation, HITL Gates | `skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
+| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲與核心科研設計智慧，設計 PI 主導四代理團隊藍圖、Subagent 隔離設定與 Antigravity 原生模式選型。 | Multi-Agent Topologies, Context Isolation, HITL Gates | `skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
+| **第十章（補充）** | [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md) | 課前預習導讀手冊：深入剖析 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist*、*PaperOrchestra* 與 *Zheng et al. (2025)* 之適用學科、研究性質與教育邊界。 | Literature Taxonomy, Pedagogical Adaptation | 課前系統對照筆記與倫理紅線清單 |
 
 ---
 
@@ -41,7 +42,8 @@
 - [07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md)：向量重用、c-TF-IDF 主題建模與互動式語意區塊網路圖拓撲分析。
 - [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md)：Webster & Watson 概念中心矩陣、異質文類橫向對齊與三態綜整。
 - [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md)：真偽學術空白鑑別、CARS 四步修辭公式與口試極限對抗壓力測試。
-- [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)：單代理極限診斷、四大協作拓撲、科研系統典範導讀與 PI 主導四代理團隊藍圖設計。
+- [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)：單代理極限診斷、四大協作拓撲、PI 主導四代理團隊藍圖設計與 Antigravity 多代理實戰。
+- [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)：第十章課前預習手冊，深入剖析五大前沿科研系統與綜合評述之學科適用性與教育邊界。
 
 ### 2. 研究規格書、代理規則與歷史演進 (Project Specs, Rules & History)
 - [AGENTS.md](AGENTS.md)：課前預置全域代理鐵律（啟動必讀 `PROJECT.md`、`01_papers/` 唯讀保護、防幻覺底線）。
@@ -146,6 +148,7 @@ flowchart LR
    - **完成里程碑**：碩士學位論文計畫書第一章（緒論）與第二章（文獻探討）完成實證錨定，正式達成開題準備閉環。
 
 7. **階段六：團隊協作：Multi-Agent 學術研究團隊設計與交接治理（研讀第十章）**
+   - **課前預習**：[10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md)（熟悉五大前沿系統角色與適用學科邊界）
    - **必讀講義**：[10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md)
    - **學習目的**：剖析單代理上下文稀釋與同源確認偏誤，掌握四大協作拓撲並導讀前沿科研多代理系統，部署 `research_team_orchestrator` 設計 PI 主導的四代理團隊藍圖（`research_team_blueprint.md`）、工件交接契約與雙重 HITL 審查閘門。
    - **產出資產**：通過 `team_blueprint_tool.py validate` 檢驗之個人研究團隊藍圖，並於 Antigravity 2.0 完成「檢索員 $\rightarrow$ 隔離稽核員」雙代理試跑演練，銜接後續多代理對抗審查與 `03_drafts/` 草稿合成。
