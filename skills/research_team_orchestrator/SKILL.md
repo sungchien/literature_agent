@@ -35,7 +35,7 @@ tags:
 ```text
 skills/research_team_orchestrator/
 │
-├── SKILL.md                               # 核心流程入口（六步 SOP 與治理守則）
+├── SKILL.md                               # 核心流程入口（七步 SOP 與治理守則）
 ├── resources/
 │   ├── team_blueprint_template.md         # 團隊藍圖空白 Schema 範本
 │   └── orchestration_criteria.md          # 拓撲選型、權限隔離與工作流決策規準
@@ -59,10 +59,10 @@ skills/research_team_orchestrator/
 
 ## 嚴格執行工作流程（SOP）
 
-啟動本 Skill 後，請按順序執行以下六個步驟：
+啟動本 Skill 後，請按順序執行以下七個步驟：
 
 ### 第一步：盤點前置研究資產（Input Readiness Audit）
-1. 執行或參照 `@Script(scripts/team_blueprint_tool.py)` 的 `check-inputs` 子命令，確認工作區已具備 `PROJECT.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` 與 `01_papers/vector_index.json`。
+1. 執行或參照 `@Script(scripts/team_blueprint_tool.py)` 的 `check-inputs` 子命令，確認工作區已具備 `PROJECT.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` 與 `01_papers/vector_index.json`；若 `02_notes/research_team_blueprint.md` 尚未建立，可先執行 `init` 產生起始範本。
 2. 讀取 `PROJECT.md` 中的研究問題（RQ1–RQ3）與工具調用規範，確認工作區採用的本機 MCP 工具（如 `search_paper_chunks`）。
 
 ### 第二步：協作拓撲選型（Topology Pattern Selection）
@@ -86,12 +86,18 @@ skills/research_team_orchestrator/
 ### 第五步：寫入團隊設計藍圖（Persistence to `02_notes/research_team_blueprint.md`）
 將完整的團隊拓撲選型、角色權限表、交接契約、HITL 閘門與雙代理最小可行試跑計畫，正式寫入 `02_notes/research_team_blueprint.md`。
 
-### 第六步：執行藍圖驗證與最小可行雙代理試跑（Validation & Pilot Run）
-1. 執行驗證腳本確認規格完整性：
-   ```bash
-   python skills/research_team_orchestrator/scripts/team_blueprint_tool.py validate
-   ```
-2. 驗證通過後，在對話中向人類 PI 簡報團隊設計，並詢問是否針對論文某一個小節，立即派出隔離上下文的檢索子代理與稽核子代理進行最小可行交接演練。
+### 第六步：執行藍圖格式與治理驗證（Blueprint Validation）
+執行驗證腳本確認 `02_notes/research_team_blueprint.md` 具備完整 YAML Frontmatter、四大標準章節與治理關鍵字（`禁止`、`唯讀`、`HITL`、`隔離`）：
+```bash
+python skills/research_team_orchestrator/scripts/team_blueprint_tool.py validate 02_notes/research_team_blueprint.md
+```
+若檢核未通過，須依據錯誤訊息修正缺漏欄位或清除殘留的「請填入」佔位字並重新驗證，直到輸出 `[PASS]` 為止。
+
+### 第七步：啟動最小可行雙代理隔離試跑（Isolated Pilot Run）
+藍圖通過驗證後，以 `02_notes/research_team_blueprint.md` 與 `PROJECT.md` 作為單一事實來源，針對人類 PI 指定的單一小節主題進行隔離雙代理交接演練：
+1. 透過 `define_subagent`／`invoke_subagent` 派出獨立上下文的**實證檢索員 Subagent**，呼叫 `search_paper_chunks` 整理帶頁碼錨點的證據寫入 `03_drafts/_evidence_list.md`。
+2. 檢索完成後立即於 **HITL Gate 1** 暫停，向人類 PI 簡報證據清單並等待確認。
+3. 取得人類 PI 核可後，派出另一個完全隔離上下文的**事實稽核員 Subagent** 獨立反查該份實證證據清單是否與原文一致，並將查核結果寫入 `03_drafts/_audit_report.md`。
 
 ---
 
