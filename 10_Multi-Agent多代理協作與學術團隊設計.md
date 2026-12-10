@@ -82,7 +82,7 @@ puppeteer:
 
 > **多代理協作（Multi-Agent Collaboration）的真正價值，不在於「找一群 AI 互相聊天」，而在於透過「角色專責化、脈絡隔離（Context Isolation）與結構化工件交接（Structured Artifact Handoff）」，讓檢索、撰稿與事實稽核彼此制衡，而人類研究者始終握有研究團隊總主持人（Principal Investigator，PI）的最終裁決權。**
 
-在本章的課程中，我們將先解剖單一代理在高階學術寫作中的三重天花板，並建立多代理系統（Multi-Agent System，MAS）的四種經典協作拓撲模式；接著，我們將提煉 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 等前沿科研多代理系統的核心設計智慧（五篇論文的逐篇細部剖析與適用學科對照，已獨立收錄於課前導讀講義 [10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf](10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf)），釐清全自動科研與 PI 人機共駕之間的倫理界線；最後，我們將部署專案專屬的 `research_team_orchestrator` Skill 模組，學習如何在 Antigravity 2.0 中運用「團隊規格藍圖 ＋ **對話內動態派工**（`define_subagent` / `invoke_subagent`）」建構屬於自己的四人學術研究團隊，完成單節「檢索 $\rightarrow$ 隔離稽核」雙代理實作試跑，為下一章的持久化部署（**宣告設定**與**程式管理**）、原生模式選型與多代理對抗式同儕審查奠定穩固的組織基礎。
+在本章的課程中，我們將先解剖單一代理在高階學術寫作中的三重天花板，並建立多代理系統（Multi-Agent System，MAS）的四種經典協作拓撲模式；接著，我們將提煉 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 等前沿科研多代理系統的核心設計智慧（五篇論文的逐篇細部剖析與適用學科對照，已獨立收錄於課前導讀講義 [10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf](10_補充_前沿科研Multi-Agent論文導讀與學科適配.pdf)），釐清全自動科研與 PI 人機共駕之間的倫理界線；最後，我們將部署專案專屬的 `research_team_orchestrator` Skill 模組，學習如何在 Antigravity 2.0 中運用「團隊規格藍圖 ＋ **對話內動態派工**（`define_subagent` / `invoke_subagent`）」建構屬於自己的四人學術研究團隊，完成單節「大綱規劃 $\rightarrow$ 實證檢索與補證 $\rightarrow$ 撰稿與人審調整 $\rightarrow$ 隔離事實稽核」四代理全流程動態派工試跑，為下一章的持久化部署（**宣告設定**與**程式管理**）、原生模式選型與多代理對抗式同儕審查奠定穩固的組織基礎。
 
 ---
 
@@ -129,16 +129,17 @@ my_thesis_workspace/
 
 ```
 
-### 2. 本機前置盤點與藍圖起始檔建置（`team_blueprint_tool.py`）
+### 2. 本機前置盤點、藍圖建置與合規驗證（`team_blueprint_tool.py`）
 
-在展開多代理架構設計與派工之前，建議先透過 `skills/research_team_orchestrator/` 模組配備的輕量化本機工具 **`team_blueprint_tool.py`**，完成前置資產盤點與藍圖起始架構的建立：
+在展開多代理架構設計與派工之前，建議先透過 `skills/research_team_orchestrator/` 模組配備的輕量化本機工具 **`team_blueprint_tool.py`**，完成前置資產盤點、藍圖起始架構建立與合規驗證：
 
 - **存放相對路徑：** `skills/research_team_orchestrator/scripts/team_blueprint_tool.py`
 - **課前準備核心指令：**
   1. **`check-inputs`（課前前置資產盤點）：** 自動掃描工作區根目錄與 `02_notes/`、`01_papers/` 及 `03_drafts/` 目錄，檢查 `PROJECT.md`、`02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` 與本機向量索引是否存在，並在終端機以純文字標籤（`[就緒]`、`[缺失]`、`[尚未建立]`）回報各項前置檔案的完整性，避免團隊在缺乏基底資料時空轉。
-  2. **`init`（標準藍圖初始化）：** 從 `resources/team_blueprint_template.md` 複製並生成個人專屬的 `02_notes/research_team_blueprint.md` 起始架構（內建防覆蓋保護，需傳入 `--force` 才會覆寫既有藍圖），方便在進入第三節設計時直接填寫。
+  2. **`init`（標準藍圖初始化）：** 從 `resources/team_blueprint_template.md` 複製並生成個人專屬的 `02_notes/research_team_blueprint.md` 起始架構（內建防覆蓋保護，需傳入 `--force` 才會覆寫既有藍圖），方便依 `PROJECT.md` 與 `examples/sample_team_blueprint.md` 客製化填寫。
+  3. **`validate`（藍圖 Schema 與治理合規驗證）：** 檢查 `02_notes/research_team_blueprint.md` 是否具備 YAML Frontmatter（7 項必備中繼資料）、四大標準章節標題、`禁止`、`唯讀`、`HITL`、`隔離` 等治理關鍵字，以及是否已清除所有「請填入」佔位字；若缺漏則依錯誤訊息補齊並覆檢至回傳 `[PASS]`（亦可透過 `research-team-orchestrator` Skill 依 `SKILL.md` 第 1–6 步引導 Agent 協助完成）。
 
-請於課前先在終端機依序執行前置盤點與藍圖起始檔初始化：
+請於課前先在終端機依序執行前置盤點、藍圖初始化，並在客製化填寫後完成合規驗證：
 
 ```bash
 # 1. 課前盤點工作區前置研究資產是否齊備
@@ -148,6 +149,10 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 # 2. 初始化個人研究團隊藍圖起始檔（產生 02_notes/research_team_blueprint.md）
 python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
   init
+
+# 3. 依 PROJECT.md 填寫完畢後，驗證藍圖格式與治理規則是否通過 [PASS]
+python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
+  validate 02_notes/research_team_blueprint.md
 
 ```
 
@@ -261,7 +266,7 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 ## 第三節：設計你的 PI 主導學術研究團隊——藍圖契約與動態派工實戰
 
-在吸收了多代理隔離原理與國際前沿系統的架構精髓後，**本節的核心目的，是帶領研究者將前兩節的方法論原則，落地為一套在個人電腦 `my_thesis_workspace` 與 Antigravity 2.0 Desktop 中即可穩健運轉的實戰工作流。** 為了兼顧人文社科與跨領域研究生的學習友善度，我們不採取複雜的非同步程式框架開發，而是依循**「概念與設計 $\rightarrow$ 藍圖建檔 $\rightarrow$ 動態派工實作」**的三步節奏展開：先確立**人類總主持人（PI）主導的四代理分工與工件契約**（3.1–3.2 節），接著剖析 **`02_notes/research_team_blueprint.md` 團隊藍圖**的結構規範（3.3 節），最後在 Antigravity 2.0 中認識**對話內動態派工**原理，並透過課堂實作活動完成藍圖格式驗證與單節雙代理隔離試跑（3.4–3.5 節）。
+在吸收了多代理隔離原理與國際前沿系統的架構精髓後，**本節的核心目的，是帶領研究者將前兩節的方法論原則，落地為一套在個人電腦 `my_thesis_workspace` 與 Antigravity 2.0 Desktop 中即可穩健運轉的實戰工作流。** 為了兼顧人文社科與跨領域研究生的學習友善度，我們不採取複雜的非同步程式框架開發，而是依循**「概念與設計 $\rightarrow$ 藍圖建檔 $\rightarrow$ 動態派工實作」**的三步節奏展開：先確立**人類總主持人（PI）主導的四代理分工與工件契約**（3.1–3.2 節），接著剖析 **`02_notes/research_team_blueprint.md` 團隊藍圖**的結構規範（3.3 節），最後在 Antigravity 2.0 中認識**對話內動態派工**原理，並透過課堂實作活動完成藍圖格式驗證與單節四代理全流程隔離試跑（3.4–3.5 節）。
 
 ### 3.1 PI 主導之四代理學術寫作與稽核架構
 
@@ -328,8 +333,8 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 答案是**肯定的——這正是 Antigravity 原生支援的「對話內動態派工（Dynamic Delegation）」機制。** Antigravity 的主代理（Main Agent）內建 `define_subagent` 與 `invoke_subagent` 工具（以及內建的 `self`、`research`、`browser` 等子代理）。當你在對話框透過 `@` 引用藍圖並指定任務時，主代理就會擔任協調總監，依藍圖中的角色表在**當次對話**現場定義並啟動彼此上下文隔離的子代理：
 
 1. **讀取藍圖與定錨目標：** 主代理讀取 `@02_notes/research_team_blueprint.md` 與 `PROJECT.md`，確認本次寫作小節與權限紅線。
-2. **動態定義與隔離派發：** 主代理呼叫 `define_subagent` 與 `invoke_subagent`，依序派出「實證檢索員」或「事實稽核員」。每個子代理都在**全新空白的上下文視窗**中啟動，只看得到主代理指派給它的目標路徑與規則，**完全看不到其他子代理的內部推論過程**。
-3. **工件交接與 HITL 暫停：** 子代理將結果寫入 `03_drafts/_evidence_list.md` 或 `03_drafts/_audit_report.md` 後回報主代理，主代理隨即依藍圖設定於 HITL 閘門暫停呈報，等待人類 PI 核可。
+2. **動態定義與隔離派發：** 主代理呼叫 `define_subagent` 與 `invoke_subagent`，依序派出「實證檢索員」、「學術撰稿員」與「事實稽核員」。每個子代理都在**全新空白的上下文視窗**中啟動，只看得到主代理指派給它的目標路徑與規則，**完全看不到其他子代理的內部推論過程**。
+3. **工件交接與 HITL 暫停：** 各代理依序將成果寫入 `03_drafts/_outline_plan.md`、`_evidence_list.md`、`02_literature_review_draft.md` 與 `_audit_report.md` 後回報主代理，主代理隨即依藍圖設定於人類審查節點暫停呈報，等待人類 PI 審查、補證或調整後再推進下一步。
 
 - **動態派工的實戰優勢與適用邊界：**
   - **優勢（為何適合第十章入門）：** 只要一份驗證通過的 Markdown 藍圖即可立即運作，**零額外設定檔門檻**就能體驗真正的「上下文隔離」與「角色制衡」，最適合課堂快速試跑單一小節。
@@ -337,42 +342,50 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 > **進階預告（銜接第十一章）：** 當團隊在第十一章正式投入跨章節初稿合成與多輪對抗式同儕審查時，僅靠「當次對話有效」的動態派工容易出現重開視窗後遺漏規則、或審稿員越權改稿的風險。因此，第十一章將系統比較**動態派工、宣告設定（`.agents/agents/*.md` 硬性白名單設定）與程式管理（`run_workflow` 腳本化管線）**三種部署方式的優缺點，並介紹 Antigravity 原生多代理模式（`/swarm`、`/teamwork`、`/boost`）的選型決策。
 
-### 3.5 課堂實作小活動：從藍圖驗證到雙代理動態派工試跑
+### 3.5 課堂實作小活動：PI 主導四代理單節寫作及隔離稽核實戰
 
-> **活動時間：** 25 分鐘
-> **活動目標：** 依序演練 3.3–3.4 節完整流程——透過 `skills/research_team_orchestrator/SKILL.md` 定義的 **Skill 機制**（讓 Antigravity 主代理自動載入標準化七步 SOP、範本資源與治理守則，而無須手動重打冗長規則），由同學以 PI 身分複製以下各步驟提示詞，引導 Agent 完成 `02_notes/research_team_blueprint.md` 建置填寫、執行 `validate` 體檢，並在 Antigravity 2.0 中以**動態派工**完成一次最小可行的「實證檢索員 $\rightarrow$ 隔離稽核員」雙代理交接試跑。
+> **活動時間：** 35 分鐘
+> **活動目標：** 依序演練 3.1–3.4 節的完整人機協作機制——在本章開頭已完成 `02_notes/research_team_blueprint.md` 前置建置與驗證的前提下，由人類總主持人（PI）輸入論文第二章的某一小節標題，在 Antigravity 2.0 中透過**動態派工**（`define_subagent`／`invoke_subagent`）依序串接**「協調與大綱總監規劃 $\rightarrow$ 人類審查 $\rightarrow$ 實證檢索員查證（證據薄弱時提示人類增補文獻） $\rightarrow$ 學術撰稿員起草 $\rightarrow$ 人類審查調整 $\rightarrow$ 隔離事實稽核員查驗引用」**，完成單一小節從大綱到事實驗證的閉環演練。
 >
-> 1. **盤點、初始化與填寫藍圖（觸發 `SKILL.md` 第 1–5 步）：**
->    本步驟利用 `skills/research_team_orchestrator/SKILL.md` 的標準工作流程機制，讓 Agent 自動依序執行資產盤點（`check-inputs`）、產生起始架構（`init`，若課前尚未執行），並讀取 `PROJECT.md` 與參照 `resources/team_blueprint_template.md`、`examples/sample_team_blueprint.md` 協助你客製化填寫四位角色邊界與交接契約。請在 Antigravity 2.0 對話框複製貼上以下提示詞，產出後由你依 3.3 節原則審閱確認：
->    > 請啟用 `research-team-orchestrator` Skill（依 `skills/research_team_orchestrator/SKILL.md` 第 1–5 步與 `examples/sample_team_blueprint.md` 示範），依序幫我完成以下步驟：
->    > 1. **盤點前置資產：** 執行 `team_blueprint_tool.py check-inputs`，確認工作區研究檔案是否齊備。
->    > 2. **建立藍圖起始檔：** 若 `02_notes/research_team_blueprint.md` 尚未建立，執行 `team_blueprint_tool.py init` 產生起始架構。
->    > 3. **客製化填寫藍圖：** 讀取 `PROJECT.md`，填寫四位角色的權限分工、檔案交接規則、兩道人類審查閘門（HITL）與第 4 節試跑計畫（每位角色寫入的檔案不能重疊，並清除所有「請填入」提示字）。
->    > 4. **簡報待我核可：** 完成後先向我說明設計重點，等我確認後再進行驗證。
-> 2. **執行 Schema 與治理驗證（觸發 `SKILL.md` 第 6 步）：**
->    同樣透過 `SKILL.md` 第六步規範，交由 Agent 呼叫 `team_blueprint_tool.py validate` 檢查 YAML Frontmatter（7 個必備欄位）、四大標準章節標題，以及 `禁止`、`唯讀`、`HITL`、`隔離` 等治理關鍵字；若發現缺漏，Agent 可直接協助補齊並覆檢至通過 `[PASS]`（同學亦可自行在終端機執行該指令複驗）。請複製貼上以下提示詞：
->    > 我已確認 `02_notes/research_team_blueprint.md` 的團隊設計，請依 `skills/research_team_orchestrator/SKILL.md` 第 6 步幫我完成驗證：
->    > 1. **執行合規檢查：** 執行 `python skills/research_team_orchestrator/scripts/team_blueprint_tool.py validate 02_notes/research_team_blueprint.md`。
->    > 2. **修正缺漏項目：** 若檢查未通過，依據錯誤訊息補齊缺漏欄位、治理關鍵字或清除殘留的「請填入」佔位字。
->    > 3. **重新驗證通過：** 修正後再次執行 `validate`，直到終端機回傳 `[PASS]` 並向我回報結果。
-> 3. **啟動動態派工雙代理隔離測試（觸發 `SKILL.md` 第 7 步）：**
->    依循 `SKILL.md` 第七步的最小可行雙代理試跑機制，並以通過驗證的 `02_notes/research_team_blueprint.md` 作為主協調代理動態派工（`define_subagent`／`invoke_subagent`）的單一事實來源。請將下方題目替換為你論文第二章的 **1 個小節主題**，複製貼上以下提示詞：
->    > 請依 `skills/research_team_orchestrator/SKILL.md` 第 7 步與 `02_notes/research_team_blueprint.md`、`PROJECT.md` 的規範擔任協調總監，針對我論文第二章的小節主題「【請填入你的小節主題】」，依序完成以下隔離雙代理試跑：
->    > 1. **派出實證檢索員：** 建立並派出一個獨立上下文的「實證檢索員 Subagent」，呼叫 `search_paper_chunks` 整理 3 筆帶頁碼錨點的證據，寫入 `03_drafts/_evidence_list.md`。
->    > 2. **人類審查暫停（HITL Gate 1）：** 檢索完成後先暫停並向我簡報，等我確認證據清單後再繼續。
->    > 3. **派出隔離稽核員：** 取得我核可後，再派出另一個完全隔離上下文的「事實稽核員 Subagent」，獨立反查該份實證證據清單是否與原文完全一致，並將查核結果寫入 `03_drafts/_audit_report.md`。
-> 4. **觀察與部署反思：** 觀察兩位子代理在獨立視窗中的回報內容並記錄於 `04_research_data/diaries/`；思考如果把這套試跑直接拿來進行整章論文的跨日寫作與審查，「只在當次對話用提示詞約束」會遇到哪些不夠安全或重複下指令的不便？（這些痛點正是第十一章引入「宣告設定」與「程式管理」的原因。）
+> 1. **輸入第二章小節標題，由「協調與大綱總監」規劃大綱並經人類審查：**
+>    請挑選你論文第二章的 **1 個小節標題** 填入下方括號中，指派主代理依據已就緒之 `02_notes/research_team_blueprint.md` 擔任「協調與大綱總監」產出結構化大綱。大綱寫入檔案後**必須暫停**，由你（PI）開啟 `03_drafts/_outline_plan.md` 審查主題句、論證軸線與研究問題對應是否妥適，確認定案後才可往下交付：
+>    > 請依 `02_notes/research_team_blueprint.md` 與 `PROJECT.md` 的規範擔任「協調與大綱總監」，針對我論文第二章的小節標題「【請填入你的第二章小節標題】」，完成以下規劃：
+>    > 1. **規劃小節大綱：** 唯讀 `PROJECT.md` 與 `02_notes/` 既有筆記資產（如 `literature_matrix.md`、`research_gap_statement.md`、`topic_landscape.md`），規劃本小節之核心定位、概念中心段落主題句、共識／張力／微差論證軸線與英文檢索查詢關鍵詞組，寫入 `03_drafts/_outline_plan.md`。
+>    > 2. **暫停等待人類審查：** 寫入完成後立即暫停並向我簡報大綱重點，待我審查核可或提出修訂意見後再進入下一階段。
+>
+> 2. **交付「實證檢索員」查證相關證據（若證據薄弱則提示人類增補文獻）：**
+>    大綱經你審查確認後，發送以下提示詞派出獨立上下文的「實證檢索員 Subagent」進行區塊級實證查證。**請特別注意其中的「證據薄弱警示與補證迴圈」：** 若檢索員發現某些關鍵論點缺乏直接實證文獻或數據支持，必須暫停並明確提示你缺口構面與建議增補的關鍵詞；此時你可運用第二、三章所學管道（透過 OpenAlex 檢索下載，或將外部搜尋之 PDF 放入 `01_papers/inbox/` 匯入、轉譯並更新本機 RAG 向量索引 `vector_index.json`）增補文獻後再重跑檢索，直到證據充分並由你確認放行：
+>    > 我已完成 `03_drafts/_outline_plan.md` 的大綱審查，請依藍圖規範進行動態派工：
+>    > 1. **派出實證檢索員 Subagent：** 建立一個獨立上下文的「實證檢索員」，僅讀取核定大綱與 `02_notes/cards/`，並呼叫 `search_paper_chunks` 查證撰寫本小節所需之相關證據，依 `[EV-01]`、`[EV-02]` 格式（含作者、年份、檔名、頁碼／區塊錨點與英文原文關鍵句）寫入 `03_drafts/_evidence_list.md`。
+>    > 2. **證據充分度診斷與補證提示：** 請檢索員逐項比對大綱論點之證據覆蓋度；若發現任何論點證據薄弱、命中段落不足或僅餘純觀點文獻，**請務必暫停並向我明確列出證據缺口與建議增補的文獻方向或英文關鍵詞，提示我增補相關文獻**，待我補齊文獻庫並更新索引後重新查證。
+>    > 3. **回報審查：** 證據清單完成後先暫停向我簡報各論點證據充分度，等我確認證據充分後再進入撰稿。
+>
+> 3. **證據充分後，由「學術撰稿員」撰寫小節內容，並經人類審查調整：**
+>    確認 `_evidence_list.md` 證據充分後，發送以下提示詞派出「學術撰稿員 Subagent」起草正文。草稿產出後**再次暫停**，請你親自打開 `03_drafts/02_literature_review_draft.md` 逐段審閱並動手調整（例如：修正論述轉折、強化研究者的學術聲音與問題脈絡、精簡冗詞），完成人為調整後再交付最終稽核：
+>    > 我已確認 `03_drafts/_evidence_list.md` 的證據充分無誤，請依藍圖規範繼續動態派工：
+>    > 1. **派出學術撰稿員 Subagent：** 建立一個獨立上下文的「學術撰稿員」，限定僅唯讀 `03_drafts/_outline_plan.md` 與 `03_drafts/_evidence_list.md`，嚴格依概念中心綜整法與 APA 第七版格式撰寫本小節正文，寫入 `03_drafts/02_literature_review_draft.md`（每項實證主張句尾須保留 `[EV-XX]` 證據編號，嚴禁補寫清單以外之數據或文獻）。
+>    > 2. **暫停供人類審查調整：** 撰寫完成後立即暫停，待我親自審查並調整草稿內容後，再通知你交付事實稽核。
+>
+> 4. **調整完後，交付「事實稽核員」查看論文草稿證據是否引用恰當：**
+>    當你完成草稿的審查與人工調整並存檔後，發送以下提示詞，要求主代理在**完全隔離的全新上下文**中派出「事實稽核員 Subagent」，檢查調整後的草稿是否每項主張皆引用恰當且忠於原文（特別留意人工調整後是否意外出現無錨點句子或推論過度）：
+>    > 我已完成 `03_drafts/02_literature_review_draft.md` 的審查與調整，請依藍圖規範進行隔離事實稽核：
+>    > 1. **派出隔離事實稽核員 Subagent：** 建立一個**完全隔離上下文**的「事實稽核員」（不得繼承大綱、檢索或撰稿過程的對話紀錄），直接讀取我調整後的 `03_drafts/02_literature_review_draft.md` 與 `03_drafts/_evidence_list.md`。
+>    > 2. **獨立反查原文與檢驗引用：** 呼叫 `search_paper_chunks` 獨立反查原始論文分塊，逐句查核草稿中的統計數值、樣本範圍、一手／二手引文主體與推論邊界是否引用恰當。
+>    > 3. **輸出四態稽核報告：** 將 `[通過]`、`[證據不足]`、`[疑似錯引]` 與 `[推論過度]` 之逐句比對結果與具體修正建議寫入 `03_drafts/_audit_report.md` 後向我回報。
+>
+> 5. **檢視稽核結果與部署反思：**
+>    閱讀 `03_drafts/_audit_report.md` 檢視是否有被揪出的過度推論或引用瑕疵（例如是否把前人轉引的調查誤植為當篇作者實測），將本次四代理協作與人機審查紀錄寫入 `04_research_data/diaries/`；同時思考若將這套流程擴大到整章跨日撰寫，「僅在當次對話靠提示詞動態約束」會遇到哪些重開視窗忘記規則或權限無法強制鎖死的痛點？（這些痛點正是第十一章引入「宣告設定」與「程式管理」的原因。）
 
 ```text
 老師的提醒：
 在操作 Antigravity 2.0 進行多代理協作時，請務必盯緊一個原則：
 「角色隔離」永遠比「語氣扮演」重要一百倍！
-如果你只是在同一個對話框裡寫：「請先幫我用 RAG 找三段話，然
-後在同一段對話裡自己檢查有沒有找錯」，模型極容易直接參考上文
-剛生成的摘要來應付檢查。只有當你明確要求主對話派出「獨立上下
+如果你只是在同一個對話框裡寫：「請先幫我寫好這一小節草稿，然
+後在同一段對話裡自己檢查證據有沒有引錯」，模型極容易順著上文
+的推論語氣幫自己圓場。只有當你明確要求主對話派出「獨立上下
 文的 Subagent」（或開立一個全新的乾淨視窗貼入草稿請它重新呼
-叫 search_paper_chunks），讓稽核員完全看不到前一手的推論藉口
-時，多代理架構的防錯威力才會真正爆發出來！
+叫 search_paper_chunks），讓事實稽核員完全看不到撰稿員的思考
+過程與辯解藉口時，多代理架構的防錯威力才會真正爆發出來！
 
 ```
 
@@ -382,7 +395,7 @@ python skills/research_team_orchestrator/scripts/team_blueprint_tool.py \
 
 在本章（第十講）中，我們正式跨越了單一對話視窗的能力邊界，進入了 **Multi-Agent 多代理協作與學術團隊設計** 的全新視野。我們從實務寫作痛點出發，剖析了單代理在長程任務中遭遇上下文稀釋、工具注意力競爭與同源確認偏誤的三重天花板；接著掌握了順序流水線、協調者派工、平行分片綜整與對抗辯論四大協作拓撲，並從 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist* 與 *PaperOrchestra* 五套前沿科研系統提煉核心設計智慧，釐清「全自動代勞」與「PI 主導人機共駕」的跨學科適配界線。
 
-在實作層面，我們部署了專屬的 `research_team_orchestrator` Skill 與 `team_blueprint_tool.py` 驗證工具，為個人論文工作區設計出包含協調大綱總監、實證檢索員、學術撰稿員與事實稽核員的四代理團隊藍圖（`02_notes/research_team_blueprint.md`），並運用 Antigravity 2.0 最易上手的**動態派工（`define_subagent` / `invoke_subagent`）**搭配結構化 Markdown 工件交接與雙重 HITL 人類審查閘門，完成單節「檢索員 $\rightarrow$ 隔離稽核員」最小可行交接演練。
+在實作層面，我們部署了專屬的 `research_team_orchestrator` Skill 與 `team_blueprint_tool.py` 驗證工具，為個人論文工作區設計出包含協調大綱總監、實證檢索員、學術撰稿員與事實稽核員的四代理團隊藍圖（`02_notes/research_team_blueprint.md`），並運用 Antigravity 2.0 最易上手的**動態派工（`define_subagent` / `invoke_subagent`）**搭配結構化 Markdown 工件交接與多道人類審查閘門，完成單節「大綱規劃 $\rightarrow$ 實證檢索與補證 $\rightarrow$ 初稿撰寫與人審調整 $\rightarrow$ 隔離事實稽核」完整動態派工演練。
 
 在下一章（第十一章《多代理對抗式同儕審查與研究初稿合成》）中，我們將把這支團隊從「單次入門試跑」升級至「生產級多輪審查與初稿合成」：我們將系統比較 **Subagent 三種部署方式（動態派工、`.agents/agents/*.md` 宣告設定、`run_workflow` 程式管理）的優缺點**，掌握 Antigravity 原生模式（`/swarm`、`/teamwork`、`/boost`）的任務選型準則，驅動三路對抗審查委員會進行有界收斂修訂，並建立嚴格的 AI 協作揭露規範，最終合成具備嚴謹事實錨定、準備好迎接指導教授與口試委員檢驗的學位論文正式草稿章節。
 
