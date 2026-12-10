@@ -45,38 +45,39 @@ puppeteer:
 
 ## 課前準備：部署主題建模與互動網路探索技能模組（`topic_network_explorer`）
 
-在進入理論與實戰之前，我們必須先擴充專案工作區的 `skills/` 技能庫，將第五週的靜態向量索引升級為具備「全局主題聚類」與「互動網路拓撲渲染」能力的分析引擎。
+在進入理論與實戰之前，我們必須先擴充專案工作區的 `.agents/skills/` 技能庫，將第五週的靜態向量索引升級為具備「全局主題聚類」與「互動網路拓撲渲染」能力的分析引擎。
 
 ### 1. 本週新增之專案目錄與檔案結構
 
-請確認你的專案根目錄下已建立 `skills/topic_network_explorer/` 模組，並檢查第五週產出的兩個向量基底檔案（`01_papers/vector_index.json` 與 `01_papers/vector_embeddings.npz`）是否就位：
+請確認你的專案根目錄下已建立 `.agents/skills/topic_network_explorer/` 模組，並檢查第五週產出的兩個向量基底檔案（`01_papers/vector_index.json` 與 `01_papers/vector_embeddings.npz`）是否就位：
 
 ```text
-literature_agent/                         # 專案根目錄
-├── 01_papers/                            # 文獻知識庫與向量索引區
-│   ├── vector_index.json                 # [第五週產出] 全庫語意區塊之元資料與全文索引
-│   ├── vector_embeddings.npz             # [第五週產出] (N_raw, D) 稠密嵌入向量矩陣
-│   └── topic_network_stats.json          # [本週產出] BERTopic 主題表徵、論文混合比與網路橋樑統計
-├── 02_notes/                             # 結構化研究筆記與視覺化工作台區
-│   ├── cards/                            # [第六週產出] 單篇七維度原子閱讀卡片庫
-│   ├── topic_chunk_network.html          # [本週產出] 自包含互動式跨篇語意區塊網路圖網頁
-│   └── topic_landscape.md                # [本週產出] 全庫主題版圖與跨篇網路拓撲分析報告
-└── skills/
-    └── topic_network_explorer/           # [本週新增] BERTopic 與區塊網路探索專屬 Skill
-        ├── SKILL.md                      # 技能核心邏輯與六步執行標準作業程序（SOP）
-        ├── resources/
-        │   ├── topic_landscape_template.md   # 全庫主題版圖報告之標準 Markdown 範本
-        │   └── bertopic_network_criteria.md  # BERTopic 數學管線、Top-K 稀疏化與結構洞判準
-        ├── examples/
-        │   └── sample_topic_landscape.md     # 全庫主題版圖與跨篇網路拓撲分析報告完整示範範例
-        └── scripts/
-            └── build_topic_network.py        # 執行 BERTopic 聚類、計算相似度網路與渲染 HTML 腳本
+literature_agent/                             # 專案根目錄
+├── 01_papers/                                # 文獻知識庫與向量索引區
+│   ├── vector_index.json                     # [第五週產出] 全庫語意區塊之元資料與全文索引
+│   ├── vector_embeddings.npz                 # [第五週產出] (N_raw, D) 稠密嵌入向量矩陣
+│   └── topic_network_stats.json              # [本週產出] BERTopic 主題表徵、論文混合比與網路橋樑統計
+├── 02_notes/                                 # 結構化研究筆記與視覺化工作台區
+│   ├── cards/                                # [第六週產出] 單篇七維度原子閱讀卡片庫
+│   ├── topic_chunk_network.html              # [本週產出] 自包含互動式跨篇語意區塊網路圖網頁
+│   └── topic_landscape.md                    # [本週產出] 全庫主題版圖與跨篇網路拓撲分析報告
+└── .agents/                                  # Antigravity 原生客製化設定目錄
+    └── skills/
+        └── topic_network_explorer/           # [本週新增] BERTopic 與區塊網路探索專屬 Skill
+            ├── SKILL.md                      # 技能核心邏輯與六步執行標準作業程序（SOP）
+            ├── resources/
+            │   ├── topic_landscape_template.md   # 全庫主題版圖報告之標準 Markdown 範本
+            │   └── bertopic_network_criteria.md  # BERTopic 數學管線、Top-K 稀疏化與結構洞判準
+            ├── examples/
+            │   └── sample_topic_landscape.md     # 全庫主題版圖與跨篇網路拓撲分析報告完整示範範例
+            └── scripts/
+                └── build_topic_network.py        # 執行 BERTopic 聚類、計算相似度網路與渲染 HTML 腳本
 
 ```
 
 ### 2. Python 套件安裝與環境依賴配置
 
-本週的自動化腳本 `skills/topic_network_explorer/scripts/build_topic_network.py` 採用 **「向量重用（Embedding Reuse）」** 與 **「自包含前端渲染（Zero-Server HTML5 Canvas）」** 兩大工程設計，直接讀取 `01_papers/vector_embeddings.npz` 中已算好的嵌入向量矩陣，因此不需要重新載入龐大的深度學習嵌入模型。在執行本週腳本前，請先確認你的 Python 虛擬環境已安裝以下科學計算與機器學習套件。下表彙整了本週管線所需的 Python 套件名稱、安裝層級與在演算法各階段所扮演的角色：
+本週的自動化腳本 `.agents/skills/topic_network_explorer/scripts/build_topic_network.py` 採用 **「向量重用（Embedding Reuse）」** 與 **「自包含前端渲染（Zero-Server HTML5 Canvas）」** 兩大工程設計，直接讀取 `01_papers/vector_embeddings.npz` 中已算好的嵌入向量矩陣，因此不需要重新載入龐大的深度學習嵌入模型。在執行本週腳本前，請先確認你的 Python 虛擬環境已安裝以下科學計算與機器學習套件。下表彙整了本週管線所需的 Python 套件名稱、安裝層級與在演算法各階段所扮演的角色：
 
 | 套件名稱 (`pip` 安裝名稱) | 安裝層級 | 建議版本 | 在本週 BERTopic 與網路圖管線中之核心職責 |
 | :--- | :--- | :--- | :--- |
@@ -172,7 +173,7 @@ $$W_{t, c} = \text{tf}_{t, c} \cdot \log\left(1 + \frac{A}{\text{tf}_t}\right)$$
 請打開終端機，確認工作目錄位於專案根目錄後，執行本週的建置腳本：
 
 ```powershell
-python skills/topic_network_explorer/scripts/build_topic_network.py build
+python .agents/skills/topic_network_explorer/scripts/build_topic_network.py build
 
 ```
 
@@ -251,15 +252,15 @@ $$\mathbf{S} = \mathbf{E}\mathbf{E}^T, \quad S_{i,j} = \cos(\theta_{i,j}) = \mat
 
 ## 第三節：驅動 Agent 探索主題網路：專屬 Skill（`topic-network-explorer`）與實戰演練
 
-為了讓 AI Agent 能夠遵循嚴謹的文獻計量學與圖論規範，自動幫我們完成「向量建模 $\rightarrow$ 互動網路建置 $\rightarrow$ 主題學理命名 $\rightarrow$ 跨篇橋樑與結構洞診斷 $\rightarrow$ 第八週矩陣分軸建議」的完整閉環，我們在 `skills/topic_network_explorer/` 目錄下封裝了第七週專屬技能。
+為了讓 AI Agent 能夠遵循嚴謹的文獻計量學與圖論規範，自動幫我們完成「向量建模 $\rightarrow$ 互動網路建置 $\rightarrow$ 主題學理命名 $\rightarrow$ 跨篇橋樑與結構洞診斷 $\rightarrow$ 第八週矩陣分軸建議」的完整閉環，我們在 `.agents/skills/topic_network_explorer/` 目錄下封裝了第七週專屬技能。
 
 ### 1. 專屬 Skill 架構與六步標準作業程序（SOP）解析
 
-在驅動 Agent 之前，讓我們先透過下表檢視 `skills/topic_network_explorer/` 模組內四個核心檔案的職責分工：
+在驅動 Agent 之前，讓我們先透過下表檢視 `.agents/skills/topic_network_explorer/` 模組內四個核心檔案的職責分工：
 
 | 模組檔案相對路徑 | 核心職責與設計目的 | 關鍵內容與檢核機制 |
 | :--- | :--- | :--- |
-| `skills/topic_network_explorer/SKILL.md` | **技能調度中樞與六步 SOP 契約** | 定義從載入第五週向量、執行腳本、詮釋 c-TF-IDF 主題、剖析雙類橋樑到診斷結構洞的強制流程。 |
+| `.agents/skills/topic_network_explorer/SKILL.md` | **技能調度中樞與六步 SOP 契約** | 定義從載入第五週向量、執行腳本、詮釋 c-TF-IDF 主題、剖析雙類橋樑到診斷結構洞的強制流程。 |
 | `resources/topic_landscape_template.md` | **主題版圖報告之標準 Schema 範本** | 規範 `02_notes/topic_landscape.md` 必備的 YAML Frontmatter 與四大核心分析章節結構。 |
 | `resources/bertopic_network_criteria.md` | **數學管線與圖論拓撲品質規準** | 詳列 c-TF-IDF 數學定義、主題學理命名三要素（禁直接照抄碎詞）、Top-$K$ 稀疏化與結構洞判準。 |
 | `scripts/build_topic_network.py` | **本機自動化建模、渲染與合規驗證腳本** | 提供 `build`（產出 JSON 統計與 HTML 互動網路圖）與 `validate`（檢驗報告合規性）兩大子命令。 |
@@ -274,17 +275,17 @@ $$\mathbf{S} = \mathbf{E}\mathbf{E}^T, \quad S_{i,j} = \cos(\theta_{i,j}) = \mat
 
 ### 2. 自動化腳本命令列操作與終端機輸出格式
 
-研究者可以隨時在終端機直接調用 `skills/topic_network_explorer/scripts/build_topic_network.py` 提供的兩大子命令（並可依個人文獻庫規模微調聚類與相似度參數）：
+研究者可以隨時在終端機直接調用 `.agents/skills/topic_network_explorer/scripts/build_topic_network.py` 提供的兩大子命令（並可依個人文獻庫規模微調聚類與相似度參數）：
 
 ```powershell
 # 1. 執行全庫語意區塊 BERTopic 建模、計算兩兩相似度網路並生成互動式 HTML 工作台
-python skills/topic_network_explorer/scripts/build_topic_network.py build
+python .agents/skills/topic_network_explorer/scripts/build_topic_network.py build
 
 # (進階參數：可依你蒐集的論文數量，自訂最小群集區塊數、最低餘弦相似度門檻與跨篇 Top-K 邊數)
-python skills/topic_network_explorer/scripts/build_topic_network.py build --min-cluster-size 15 --min-similarity 0.68 --top-k 4
+python .agents/skills/topic_network_explorer/scripts/build_topic_network.py build --min-cluster-size 15 --min-similarity 0.68 --top-k 4
 
 # 2. 對產出的全庫主題版圖報告執行自動化 Schema 與真實 chunk_id 錨點檢驗
-python skills/topic_network_explorer/scripts/build_topic_network.py validate 02_notes/topic_landscape.md
+python .agents/skills/topic_network_explorer/scripts/build_topic_network.py validate 02_notes/topic_landscape.md
 
 ```
 
@@ -320,7 +321,7 @@ python skills/topic_network_explorer/scripts/build_topic_network.py validate 02_
 
 ### 3. 全庫主題版圖報告（`topic_landscape.md`）之四大核心診斷維度解析
 
-當 Agent 根據你工作區的 `01_papers/topic_network_stats.json` 產出 `02_notes/topic_landscape.md`（可參照 `skills/topic_network_explorer/examples/sample_topic_landscape.md` 示範檔）時，你應重點檢視並運用報告中的四大分析維度：
+當 Agent 根據你工作區的 `01_papers/topic_network_stats.json` 產出 `02_notes/topic_landscape.md`（可參照 `.agents/skills/topic_network_explorer/examples/sample_topic_landscape.md` 示範檔）時，你應重點檢視並運用報告中的四大分析維度：
 
 #### （1）維度一：BERTopic 主題簇之學理詮釋與全庫結構分工
 報告第一章節會列出系統從你的文獻庫中無監督識別出的各個主題簇（`Topic 0`, `Topic 1`, ...）。Agent 會根據每個主題簇的 Top 10 c-TF-IDF 關鍵字與中心代表性段落（Representative Chunks），將原始關鍵字組合升格為嚴謹的學理命名：
@@ -377,7 +378,7 @@ python skills/topic_network_explorer/scripts/build_topic_network.py validate 02_
 
 當我們手中同時握有第六週的「單篇七維度原子閱讀卡片（`02_notes/cards/card_*.md`）」與本週的「全庫主題版圖與結構洞導航報告（`02_notes/topic_landscape.md`）」後，下週（第八週）我們將正式進入 **《第八章：跨篇文獻矩陣共構與概念導向綜整——從單篇卡片走向學術對話》**：
 - 我們將學習 **Garrard (2020) 矩陣式文獻檢閱法（The Matrix Method）** 與 **Webster & Watson (2002) 概念中心矩陣（Concept-Centric Matrix）**。
-- 我們將直接以本週 BERTopic 識別出的主題簇與結構洞作為第二層概念矩陣的分軸依據，搭配專屬技能 `literature-matrix-synthesizer`（`skills/literature_matrix_synthesizer/`），將作者中心的報流水帳徹底轉化為梳理「學術共識、實證爭端與情境微差」的高水準概念綜整（`02_notes/literature_matrix.md`），並在第九週完成學位論文研究空白鎖定與模擬口試委員極限防禦！
+- 我們將直接以本週 BERTopic 識別出的主題簇與結構洞作為第二層概念矩陣的分軸依據，搭配專屬技能 `literature-matrix-synthesizer`（`.agents/skills/literature_matrix_synthesizer/`），將作者中心的報流水帳徹底轉化為梳理「學術共識、實證爭端與情境微差」的高水準概念綜整（`02_notes/literature_matrix.md`），並在第九週完成學位論文研究空白鎖定與模擬口試委員極限防禦！
 
 ---
 

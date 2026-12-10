@@ -18,13 +18,13 @@
 | **第三章** | [03_外部自尋文獻匯入與學術元數據治理.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/03_外部自尋文獻匯入與學術元數據治理.md) | 建立 `01_papers/inbox/` 收件隔離機制，利用 PyMuPDF 探測 PDF 首頁與 DOI，並透過 CrossRef API 逆向解析元數據、自動正規化命名與去重，為非結構化外部文獻建立權威身分證。 | PyMuPDF, CrossRef API, DOI Regex, Metadata Ingestion | `01_papers/inbox/`, `external_papers_catalog.md` |
 | **第四章** | [04_學術文字工程_從PDF排版詛咒到純淨Markdown.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/04_學術文字工程_從PDF排版詛咒到純淨Markdown.md) | 破解 PDF 雙欄混排與繪圖指令詛咒，運用 `pymupdf4llm` 轉譯純淨 Markdown，結合正規表達式精準截斷參考文獻雜訊與清洗頁眉頁腳，為本機向量索引庫打造高密度語意文本。 | PyMuPDF, pymupdf4llm, Regex Boundary Detection | `01_papers/extracted_text/*.md` |
 | **第五章** | [05_本機RAG向量檢索_論文語意分塊與事實錨定.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/05_本機RAG向量檢索_論文語意分塊與事實錨定.md) | 剖析大模型長程遺忘與事實雜交盲點，採用學術結構感知分塊與 `bge-base-en-v1.5` 模型建立雙檔解耦向量索引，透過 MCP 工具 `search_paper_chunks` 實現毫秒級事實錨定。 | Sentence-Transformers, BGE-Base, Dual-File Index | `vector_index.json`, `vector_embeddings.npz` |
-| **第六章** | [06_單篇批判精讀與標準閱讀卡片化_學術知識的晶體化.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/06_單篇批判精讀與標準閱讀卡片化_學術知識的晶體化.md) | 擺脫被動摘要與文獻消化不良，將 Agent 塑化為對抗性審稿人，依照七維度標準 Schema 結構化萃取文獻盲點與對研究規格書之啟發，沉澱為原子閱讀卡片並由 Card Hub 管理。 | Skill 規範, Zettelkasten, Streamlit Card Hub | `skills/academic_reading_card/`, `02_notes/cards/card_*.md` |
+| **第六章** | [06_單篇批判精讀與標準閱讀卡片化_學術知識的晶體化.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/06_單篇批判精讀與標準閱讀卡片化_學術知識的晶體化.md) | 擺脫被動摘要與文獻消化不良，將 Agent 塑化為對抗性審稿人，依照七維度標準 Schema 結構化萃取文獻盲點與對研究規格書之啟發，沉澱為原子閱讀卡片並由 Card Hub 管理。 | Skill 規範, Zettelkasten, Streamlit Card Hub | `.agents/skills/academic_reading_card/`, `02_notes/cards/card_*.md` |
 | **第七章** | [07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/07_基於BERTopic之跨篇主題建模與語意區塊互動網路圖.md) | 複用本機 768 維嵌入向量，結合 BERTopic 與 c-TF-IDF 演算法自動提取跨篇主題聚落，計算語意相似度建構互動式網路圖，突破 RAG 檢索隧道效應並診斷文獻結構洞。 | BERTopic, UMAP, HDBSCAN, HTML5 Canvas Network | `02_notes/topic_chunk_network.html`, `02_notes/topic_landscape.md` |
-| **第八章** | [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md) | 翻轉作者流水帳為概念中心矩陣，整合單篇卡片與主題網路，透過雙層次比較矩陣橫向對齊異質文類，提煉跨篇文獻之學術共識、實證爭端與情境微差，奠定立論實證基石。 | Webster & Watson 概念矩陣, Garrard 矩陣法 | `skills/literature_matrix_synthesizer/`, `02_notes/literature_matrix.md` |
-| **第九章** | [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md) | 破除「過去沒人做」之偽空白迷思，運用問題化理論診斷四大真學術空白，導入 Swales CARS 模型四步公式立論，透過 Agent 口試委員三路壓力測試，閉環升級定錨版規格書。 | Sandberg & Alvesson 問題化, Swales CARS 模型 | `skills/research_gap_challenger/`, `research_gap_statement.md` |
-| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲與核心科研設計智慧，設計 PI 主導四代理團隊藍圖、工件契約並實作動態 Subagent 派工。 | Multi-Agent Topologies, Context Isolation, Dynamic Delegation | `skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
+| **第八章** | [08_跨篇文獻矩陣共構與概念導向綜整.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/08_跨篇文獻矩陣共構與概念導向綜整.md) | 翻轉作者流水帳為概念中心矩陣，整合單篇卡片與主題網路，透過雙層次比較矩陣橫向對齊異質文類，提煉跨篇文獻之學術共識、實證爭端與情境微差，奠定立論實證基石。 | Webster & Watson 概念矩陣, Garrard 矩陣法 | `.agents/skills/literature_matrix_synthesizer/`, `02_notes/literature_matrix.md` |
+| **第九章** | [09_學術空白鎖定與開題立論防禦.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/09_學術空白鎖定與開題立論防禦.md) | 破除「過去沒人做」之偽空白迷思，運用問題化理論診斷四大真學術空白，導入 Swales CARS 模型四步公式立論，透過 Agent 口試委員三路壓力測試，閉環升級定錨版規格書。 | Sandberg & Alvesson 問題化, Swales CARS 模型 | `.agents/skills/research_gap_challenger/`, `research_gap_statement.md` |
+| **第十章** | [10_Multi-Agent多代理協作與學術團隊設計.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_Multi-Agent多代理協作與學術團隊設計.md) | 剖析單代理上下文稀釋與自寫自審偏誤，掌握四大協作拓撲與核心科研設計智慧，設計 PI 主導四代理團隊藍圖、工件契約並實作動態 Subagent 派工。 | Multi-Agent Topologies, Context Isolation, Dynamic Delegation | `.agents/skills/research_team_orchestrator/`, `02_notes/research_team_blueprint.md` |
 | **第十章（補充）** | [10_補充_前沿科研Multi-Agent論文導讀與學科適配.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/10_補充_前沿科研Multi-Agent論文導讀與學科適配.md) | 課前預習導讀手冊：深入剖析 *SciAgents*、*The AI Scientist*、*Agent Laboratory*、*AI Co-Scientist*、*PaperOrchestra* 與 *Zheng et al. (2025)* 之適用學科、研究性質與跨學科適配邊界。 | Literature Taxonomy, Cross-Disciplinary Adaptation | 課前系統對照筆記與倫理紅線清單 |
-| **第十一章** | [11_多代理對抗式同儕審查與研究初稿合成.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/11_多代理對抗式同儕審查與研究初稿合成.md) | 比較動態派工、宣告設定與程式管理三種部署優缺點並落實 `.agents/agents/*.md` 白名單與原生模式選型（`/swarm`、`/teamwork`、`/boost`），執行三路隔離對抗審查、證據清單驅動合成與 AI 使用揭露。 | `.agents/agents/*.md`, `/swarm`, `/teamwork`, `/boost`, Disclosure | `skills/multi_agent_peer_reviewer/`, `03_drafts/_peer_review_report.md`, `ai_collaboration_disclosure.md` |
+| **第十一章** | [11_多代理對抗式同儕審查與研究初稿合成.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/11_多代理對抗式同儕審查與研究初稿合成.md) | 比較動態派工、宣告設定與程式管理三種部署優缺點並落實 `.agents/agents/*.md` 白名單與原生模式選型（`/swarm`、`/teamwork`、`/boost`），執行三路隔離對抗審查、證據清單驅動合成與 AI 使用揭露。 | `.agents/agents/*.md`, `/swarm`, `/teamwork`, `/boost`, Disclosure | `.agents/skills/multi_agent_peer_reviewer/`, `03_drafts/_peer_review_report.md`, `ai_collaboration_disclosure.md` |
 
 ---
 
@@ -71,33 +71,33 @@
 
 ### 5. 自訂 Agent 技能模組規格與範本 (Custom Agent Skills)
 - **單篇學術閱讀卡片化 (`academic_reading_card`)**
-  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/academic_reading_card/SKILL.md)：技能核心執行作業流程。
-  - [sample_reading_card.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/academic_reading_card/examples/sample_reading_card.md)：標準閱讀卡片示範典範。
-  - [card_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/academic_reading_card/resources/card_template.md)：七維空白卡片 Schema 規格。
-  - [review_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/academic_reading_card/resources/review_criteria.md)：對抗性審稿檢核評估表。
+  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/academic_reading_card/SKILL.md)：技能核心執行作業流程。
+  - [sample_reading_card.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/academic_reading_card/examples/sample_reading_card.md)：標準閱讀卡片示範典範。
+  - [card_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/academic_reading_card/resources/card_template.md)：七維空白卡片 Schema 規格。
+  - [review_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/academic_reading_card/resources/review_criteria.md)：對抗性審稿檢核評估表。
 - **主題網路拓撲探索 (`topic_network_explorer`)**
-  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/topic_network_explorer/SKILL.md)：主題建模與網路圖建構作業流程。
-  - [sample_topic_landscape.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/topic_network_explorer/examples/sample_topic_landscape.md)：主題版圖分析報告典範。
-  - [bertopic_network_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/topic_network_explorer/resources/bertopic_network_criteria.md)：數學降維與結構洞判準規準。
-  - [topic_landscape_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/topic_network_explorer/resources/topic_landscape_template.md)：主題分析報告空白範本。
+  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/topic_network_explorer/SKILL.md)：主題建模與網路圖建構作業流程。
+  - [sample_topic_landscape.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/topic_network_explorer/examples/sample_topic_landscape.md)：主題版圖分析報告典範。
+  - [bertopic_network_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/topic_network_explorer/resources/bertopic_network_criteria.md)：數學降維與結構洞判準規準。
+  - [topic_landscape_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/topic_network_explorer/resources/topic_landscape_template.md)：主題分析報告空白範本。
 - **跨篇文獻矩陣共構 (`literature_matrix_synthesizer`)**
-  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/literature_matrix_synthesizer/SKILL.md)：矩陣共構與概念導向綜整流程。
-  - [sample_literature_matrix.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/literature_matrix_synthesizer/examples/sample_literature_matrix.md)：雙層次文獻比較矩陣生產級典範。
-  - [matrix_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/literature_matrix_synthesizer/resources/matrix_template.md)：雙層次矩陣與三態分析空白範本。
-  - [synthesis_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/literature_matrix_synthesizer/resources/synthesis_criteria.md)：概念中心轉換與異質文類對齊規準。
+  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/literature_matrix_synthesizer/SKILL.md)：矩陣共構與概念導向綜整流程。
+  - [sample_literature_matrix.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/literature_matrix_synthesizer/examples/sample_literature_matrix.md)：雙層次文獻比較矩陣生產級典範。
+  - [matrix_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/literature_matrix_synthesizer/resources/matrix_template.md)：雙層次矩陣與三態分析空白範本。
+  - [synthesis_criteria.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/literature_matrix_synthesizer/resources/synthesis_criteria.md)：概念中心轉換與異質文類對齊規準。
 - **學術空白與口試防禦 (`research_gap_challenger`)**
-  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/research_gap_challenger/SKILL.md)：學術空白鎖定與口試極限對抗流程。
-  - [sample_gap_statement.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/research_gap_challenger/examples/sample_gap_statement.md)：完整學術空白陳述與口試答辯示範。
-  - [defense_rubric.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/research_gap_challenger/resources/defense_rubric.md)：真偽空白分類學與口試壓力測試規準。
-  - [gap_statement_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/research_gap_challenger/resources/gap_statement_template.md)：CARS 空白陳述與答辯實錄範本。
+  - [SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/research_gap_challenger/SKILL.md)：學術空白鎖定與口試極限對抗流程。
+  - [sample_gap_statement.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/research_gap_challenger/examples/sample_gap_statement.md)：完整學術空白陳述與口試答辯示範。
+  - [defense_rubric.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/research_gap_challenger/resources/defense_rubric.md)：真偽空白分類學與口試壓力測試規準。
+  - [gap_statement_template.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/research_gap_challenger/resources/gap_statement_template.md)：CARS 空白陳述與答辯實錄範本。
 - **多代理學術團隊協調 (`research_team_orchestrator`)**
-  - [SKILL.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/skills/research_team_orchestrator/SKILL.md)：多代理團隊藍圖設計、權限邊界設定與雙代理試跑 SOP。
-  - [sample_team_blueprint.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/skills/research_team_orchestrator/examples/sample_team_blueprint.md)：PI 主導之四代理學術寫作與稽核團隊示範藍圖。
-  - [orchestration_criteria.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/skills/research_team_orchestrator/resources/orchestration_criteria.md)：四大協作拓撲選型、角色隔離鐵律與工作流光譜規準。
-  - [team_blueprint_template.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/skills/research_team_orchestrator/resources/team_blueprint_template.md)：研究團隊設計藍圖與交接契約空白範本。
+  - [SKILL.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/.agents/skills/research_team_orchestrator/SKILL.md)：多代理團隊藍圖設計、權限邊界設定與雙代理試跑 SOP。
+  - [sample_team_blueprint.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/.agents/skills/research_team_orchestrator/examples/sample_team_blueprint.md)：PI 主導之四代理學術寫作與稽核團隊示範藍圖。
+  - [orchestration_criteria.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/.agents/skills/research_team_orchestrator/resources/orchestration_criteria.md)：四大協作拓撲選型、角色隔離鐵律與工作流光譜規準。
+  - [team_blueprint_template.md](file:///c:/Users/Leo/Documents/GitHub/literature_agent/.agents/skills/research_team_orchestrator/resources/team_blueprint_template.md)：研究團隊設計藍圖與交接契約空白範本。
 - **學術章節起草專家 (`chapter_writer` & `introduction_writer`)**
-  - [introduction_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/introduction_writer/SKILL.md)：緒論第一章撰寫專家規範。
-  - [chapter_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/skills/chapter_writer/SKILL.md)：論文專章深度寫作規格。
+  - [introduction_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/introduction_writer/SKILL.md)：緒論第一章撰寫專家規範。
+  - [chapter_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/chapter_writer/SKILL.md)：論文專章深度寫作規格。
 
 ---
 
