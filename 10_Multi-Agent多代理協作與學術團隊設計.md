@@ -131,11 +131,7 @@ my_thesis_workspace/
 
 ### 2. 本機前置盤點、藍圖建置與合規驗證（`team_blueprint_tool.py`）
 
-<<<<<<< Updated upstream
-在展開多代理架構設計與派工之前，建議先透過 `skills/research_team_orchestrator/` 模組配備的輕量化本機工具 **`team_blueprint_tool.py`**，完成前置資產盤點、藍圖起始架構建立與合規驗證：
-=======
 在展開多代理架構設計與派工之前，建議先透過 `.agents/skills/research_team_orchestrator/` 模組配備的輕量化本機工具 **`team_blueprint_tool.py`**，完成前置資產盤點與藍圖起始架構的建立：
->>>>>>> Stashed changes
 
 - **存放相對路徑：** `.agents/skills/research_team_orchestrator/scripts/team_blueprint_tool.py`
 - **課前準備核心指令：**
