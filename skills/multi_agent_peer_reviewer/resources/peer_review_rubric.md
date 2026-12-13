@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **事實稽核審稿人**<br>(Fact Auditor) | 每個統計值、年份、作者、樣本數與限制是否與原文一致？ | `03_drafts/_evidence_list.md`、`search_paper_chunks` | 標註 `[通過]`、`[證據不足]`、`[疑似錯引]`；遇錯引立即標紅並要求退回檢索 |
 | **方法學審稿人**<br>(Methodological Reviewer) | 是否忽略原研究情境邊界（如 2 小時實驗室、大學部樣本）而過度推論？ | `02_notes/literature_matrix.md`、`02_notes/research_gap_statement.md` | 標註 `[推論過度]`，指出具體調節變項或效度威脅缺口 |
-| **概念結構編輯**<br>(Synthesis Editor) | 是否退回「一人一段」流水帳？段落主題句與 CARS 轉折是否清晰？ | `PROJECT.md (v0.4)`、APA 第七版規範 | 標註 `[流水帳風險]` 或 `[結構斷裂]`，建議如何重排為概念中心論證 |
+| **概念結構編輯**<br>(Synthesis Editor) | 是否退回「一人一段」或依 `[EV-XX]` 逐條列舉之流水帳？同論點是否整合於同句並以轉折語比較差異？ | `PROJECT.md (v0.4)`、`02_notes/literature_matrix.md`（概念矩陣）、APA 第七版規範 | 標註 `[流水帳風險]` 或 `[結構斷裂]`，要求以群組引註與對比轉折重排為概念中心論證 |
 
 ---
 

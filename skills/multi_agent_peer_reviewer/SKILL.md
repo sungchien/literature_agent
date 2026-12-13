@@ -63,7 +63,7 @@ skills/multi_agent_peer_reviewer/
 啟動本 Skill 後，請按順序執行以下六個步驟：
 
 ### 第一步：盤點前置藍圖、實證證據清單與待審草稿（Pre-Review & Synthesis Check）
-1. 確認第十章產出之 `02_notes/research_team_blueprint.md` 與 `03_drafts/_evidence_list.md` 已就位；若尚未建立正式草稿，先依 `PROJECT.md (v1.0)`、`02_notes/literature_matrix.md` 與 `02_notes/research_gap_statement.md` 執行「實證證據清單驅動合成（Evidence-List-Grounded Synthesis）」，產出 `03_drafts/01_introduction_draft.md` 或 `03_drafts/02_literature_review_draft.md`（每項實證主張須附帶 `[EV-XX]` 與 APA 引註）。
+1. 確認第十章產出之 `02_notes/research_team_blueprint.md` 與按「論點／對比軸線」分組之 `03_drafts/_evidence_list.md` 已就位；若尚未建立正式草稿，先依 `PROJECT.md (v1.0)`、`02_notes/literature_matrix.md`（第二層概念中心與研究問題對映矩陣）與 `02_notes/research_gap_statement.md` 執行「實證證據清單驅動合成（Evidence-List-Grounded Synthesis）」，產出 `03_drafts/01_introduction_draft.md` 或 `03_drafts/02_literature_review_draft.md`（嚴格遵守反逐條列舉規則：同句整合複數文獻並以轉折語比較差異，每項實證主張須雙重標註 `[EV-XX]` 與 APA 引註）。
 2. 執行 `@Script(scripts/draft_audit_tool.py)` 掃描待審草稿的引註與證據標記覆蓋狀況：
    ```bash
    python skills/multi_agent_peer_reviewer/scripts/draft_audit_tool.py scan-draft 03_drafts/02_literature_review_draft.md
@@ -73,7 +73,7 @@ skills/multi_agent_peer_reviewer/
 參照 `@Resource(resources/peer_review_rubric.md)`，必須在**隔離撰稿對話脈絡**的獨立子代理或新對話中，依序或平行執行三路審查：
 1. **事實稽核審稿人（Fact Auditor）：** 僅讀取草稿與 `search_paper_chunks`／`_evidence_list.md`，逐段核對統計數字、樣本數、年份與研究對象，標註 `[通過]`、`[證據不足]`、`[疑似錯引]` 或 `[推論過度]`。
 2. **方法學審稿人（Methodological Reviewer）：** 對照 `02_notes/literature_matrix.md` 與 `02_notes/research_gap_statement.md`，檢查是否將短時實驗結果過度外推為長程效應，或忽略異質文類限制。
-3. **概念結構編輯（Synthesis & Rhetorical Editor）：** 檢核段落是否退化為「作者中心流水帳」、主題句是否清楚呈現共識／爭端／微差，並確認符合 CARS 四步轉折與 APA 第七版規範。
+3. **概念結構編輯（Synthesis & Rhetorical Editor）：** 檢核段落是否退化為「作者中心一人一段」或依 `[EV-XX]` 編號順序「一篇一句」逐條列舉的流水帳（發現時一律標記 **`[流水帳風險]`**）、是否善用概念中心對映矩陣將同論點文獻整合於同句群組引註並以轉折語對比差異，同時確認符合 CARS 四步轉折與 APA 第七版規範。
 
 ### 第三步：審查分流與收斂迴圈（Triage & Bounded Revision Loop）
 1. 將三路意見依嚴重度分流為「局部文字修訂（交由撰稿員修正）」與「實質證據缺口（退回檢索員呼叫 `search_paper_chunks` 補證）」。
@@ -82,6 +82,7 @@ skills/multi_agent_peer_reviewer/
 ### 第四步：人類 PI 終局裁決與親筆定調（HITL Final Sign-Off）
 1. 彙整審查衝突與未決意見至 `03_drafts/_peer_review_report.md` 後，**必須強制暫停**。
 2. 由人類 PI 決定理論取捨、刪改或保留特定主張，並親筆潤飾核心立論段以確立個人學術聲腔（Authorial Voice）。
+3. 確認定稿後，執行 `python scripts/remove_ev_tags.py 03_drafts/02_literature_review_draft.md` 批次移除所有暫時性 `[EV-XX]` 證據錨點，輸出純 APA 第七版格式之潔淨定稿。
 
 ### 第五步：產出標準化 AI 協作使用揭露聲明（AI Collaboration Disclosure）
 參照 `@Resource(resources/ai_disclosure_template.md)` 與 `@Example(examples/sample_peer_review_and_disclosure.md)`，執行初始化或協助撰寫 `03_drafts/ai_collaboration_disclosure.md`，如實登錄使用之工具與模型、多代理角色分工邊界、人類覆核與事實驗證機制。
