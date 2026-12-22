@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末學習回饋與教學實踐問卷｜AI Agent 學術研究與文獻探討實務</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky progress bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-brand {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .top-bar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .draft-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .draft-badge.visible {
+      opacity: 1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.25s ease;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #115e59 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.72rem;
+      line-height: 1.32;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hero-chip {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      display: none;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+
+    .demo-banner.visible {
+      display: block;
+    }
+
+    .demo-banner strong {
+      color: #78350f;
+    }
+
+    /* Section Nav */
+    .section-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .section-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .section-nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      color: var(--ink);
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Ethics Notice */
+    .ethics-box {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: #134e4a;
+    }
+
+    .ethics-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #0f766e;
+    }
+
+    .ethics-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .ethics-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field.field-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 3px;
+    }
+
+    .opt-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: -2px 0 10px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Choice Cards (Radio / Checkbox) */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice-item:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .choice-item input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .choice-item:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-text {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .choice-text small {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    /* Subheading inside Card */
+    .sub-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 26px 0 12px;
+      padding-left: 11px;
+      border-left: 3.5px solid var(--primary);
+    }
+
+    .sub-heading:first-of-type {
+      margin-top: 4px;
+    }
+
+    /* Module Rating Cards (Part 2) */
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .module-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--surface-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .module-item.field-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .module-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .module-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .module-desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .dual-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .scale-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .scale-box-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .scale-box-anchors {
+      font-weight: 400;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* 5-point segmented Likert buttons */
+    .likert-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .likert-pill {
+      position: relative;
+    }
+
+    .likert-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .likert-pill span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 6px 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .likert-pill span:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .likert-pill input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .likert-pill input:focus-visible + span {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Likert Row (Single statement) */
+    .likert-row {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .likert-row.field-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .likert-statement {
+      font-size: 0.92rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .likert-statement small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .scale-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Pre-Post Comparison Cards */
+    .prepost-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      background: var(--surface-subtle);
+      margin-bottom: 12px;
+    }
+
+    .prepost-item.field-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .prepost-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    /* NPS 0-10 Scale */
+    .nps-grid {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .nps-grid .likert-pill span {
+      min-height: 40px;
+      font-size: 0.86rem;
+    }
+
+    .nps-anchors {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Actions */
+    .actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: #115e59;
+    }
+
+    .error-summary {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .error-summary.visible {
+      display: block;
+    }
+
+    /* Success Panel */
+    .success-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .success-panel.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 1.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 2px solid #86efac;
+    }
+
+    .success-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+
+    .success-panel p {
+      color: var(--ink-secondary);
+      max-width: 560px;
+      margin: 0 auto 18px;
+      font-size: 0.95rem;
+    }
+
+    .receipt-box {
+      max-width: 520px;
+      margin: 18px auto 24px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .receipt-box div {
+      margin-bottom: 4px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 32px;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        padding: 26px 22px;
+      }
+      .hero h1 {
+        font-size: 1.38rem;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+      .grid-2,
+      .dual-scale-grid {
+        grid-template-columns: 1fr;
+      }
+      .likert-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .nps-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Progress Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-brand">
+        <span class="brand-dot"></span>
+        <span>AI Agent 學術研究與文獻探討實務｜期末回饋</span>
+      </div>
+      <div class="top-bar-meta">
+        <span id="draftBadge" class="draft-badge">已自動暫存草稿</span>
+        <span id="progressText">必填進度：0%</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">115-2 人工智慧協同文獻分析 · 期末教學回饋與研究問卷</div>
+      <h1>AI Agent 學術研究與文獻探討實務<br />期末學習回饋單（Ch 00 – Ch 10）</h1>
+      <p>
+        感謝你這學期一起從「傳統對話式 Chatbot」跨越到「自主研究代理人（AI Agent）」協同範式！
+        這份回饋單將幫助老師精進課程設計，同時作為本課程「高等教育教學實踐研究（SoTL）」之重要實證基礎。
+      </p>
+      <div class="hero-chips">
+        <span class="hero-chip">⏱ 預計填答時間：約 8–10 分鐘</span>
+        <span class="hero-chip">📚 涵蓋範圍：第 0 章 ～ 第 10 章</span>
+        <span class="hero-chip">💾 填答過程自動暫存於本機瀏覽器</span>
+      </div>
+    </section>
+
+    <!-- Demo Mode Banner (auto-shown if GAS_WEB_APP_URL is not configured yet) -->
+    <div id="demoBanner" class="demo-banner">
+      <strong>目前為預覽測試模式（尚未填入 Google Apps Script 網址）：</strong>
+      你可以先完整試填與測試介面，送出時資料會於瀏覽器端產生預覽與下載 JSON，不會上傳雲端。
+      完成部署後，請於本檔 <code>CONFIG.GAS_WEB_APP_URL</code> 貼入你的 Apps Script Web App 網址即可正式收件。
+    </div>
+
+    <!-- Quick Section Jump Nav -->
+    <nav class="section-nav" aria-label="問卷區塊導覽">
+      <a href="#part1">一、身分與知情同意</a>
+      <a href="#part2">二、章節與鷹架評估</a>
+      <a href="#part3">三、認知負荷與自我效能</a>
+      <a href="#part4">四、人機協作瓶頸</a>
+      <a href="#part5">五、整體滿意與開放回饋</a>
+    </nav>
+
+    <!-- Validation Error Banner -->
+    <div id="errorSummary" class="error-summary" role="alert"></div>
+
+    <!-- Main Form -->
+    <form id="feedbackForm" novalidate>
+
+      <!-- ================= PART 1 ================= -->
+      <section class="card" id="part1">
+        <div class="section-header">
+          <div class="section-kicker">Part 1 · Background &amp; Informed Consent</div>
+          <h2>一、基本背景、研究知情同意與學期投入</h2>
+          <p>填寫基本配對欄位，以利將本問卷與學期中每週研究日誌進行去識別化縱貫分析。</p>
+        </div>
+
+        <div class="ethics-box">
+          <h3>研究倫理與資料保護聲明</h3>
+          <ul>
+            <li><strong>成績獨立保障：</strong>無論你的評價內容正負向，或是否同意納入學術研究，<strong>均絕不影響</strong>本學期課程成績。</li>
+            <li><strong>配對與去識別化：</strong>蒐集學號與姓名僅供教師於分析階段配對各週研究日誌（<code>04_research_data/diaries/</code>）；完成配對後即轉為匿名代碼，任何發表或報告皆不會揭露個人身分。</li>
+            <li><strong>自主撤回權：</strong>你可隨時自由選擇「同意納入研究」或「僅供內部教學改善參考」。</li>
+          </ul>
+        </div>
+
+        <!-- Optional Passcode (hidden unless CONFIG.REQUIRE_PASSCODE is true) -->
+        <div class="field" id="passcodeField" style="display:none;">
+          <label class="field-label" for="course_passcode">課程驗證碼 <span class="req">*</span></label>
+          <p class="field-hint">請輸入老師於課堂公布的問卷填答驗證碼。</p>
+          <input type="text" id="course_passcode" name="course_passcode" placeholder="請輸入課程驗證碼" autocomplete="off" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field" data-required="text" data-name="student_id">
+            <label class="field-label" for="student_id">1. 學號 <span class="req">*</span></label>
+            <p class="field-hint">範例：M11309001（與每週研究日誌格式相同）</p>
+            <input type="text" id="student_id" name="student_id" placeholder="例如：M11309001" required />
+          </div>
+
+          <div class="field" data-required="text" data-name="student_name">
+            <label class="field-label" for="student_name">2. 姓名 <span class="req">*</span></label>
+            <p class="field-hint">僅供內部資料配對，後續分析全面去識別化。</p>
+            <input type="text" id="student_name" name="student_name" placeholder="請輸入你的姓名" required />
+          </div>
+        </div>
+
+        <div class="field" data-required="radio" data-name="research_consent">
+          <span class="field-label">3. 教學實踐研究（SoTL）資料使用知情同意 <span class="req">*</span></span>
+          <div class="choice-list">
+            <label class="choice-item">
+              <input type="radio" name="research_consent" value="agree" required />
+              <span class="choice-text">
+                <strong>同意納入研究分析</strong>
+                <small>我已閱讀上述說明，同意將本問卷及本學期研究日誌資料，於去識別化後納入教學實踐研究分析與學術發表。</small>
+              </span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="research_consent" value="course_only" required />
+              <span class="choice-text">
+                <strong>僅供課程教學改善參考（不同意納入學術發表）</strong>
+                <small>我的填答內容僅供授課教師內部調整課程之用，請勿納入對外研究分析或論文發表。</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" data-required="radio" data-name="prior_ai_exp">
+          <span class="field-label">4. 修課前，你對 AI 工具輔助學術研究的熟悉程度為何？ <span class="req">*</span></span>
+          <div class="choice-list">
+            <label class="choice-item">
+              <input type="radio" name="prior_ai_exp" value="1_none" required />
+              <span class="choice-text">幾乎沒使用過 AI 工具輔助研究</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="prior_ai_exp" value="2_chatbot" required />
+              <span class="choice-text">僅使用過網頁版對話式工具（如 ChatGPT、Gemini、Claude 一般問答）</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="prior_ai_exp" value="3_intermediate" required />
+              <span class="choice-text">曾搭配 AI 工具整理文獻或撰寫簡單程式，但未建置過 Agent / RAG 工作流</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="prior_ai_exp" value="4_advanced" required />
+              <span class="choice-text">修課前已具備 Python、API 串接或 AI Agent 實務開發經驗</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" data-required="number" data-name="weekly_avg_hours">
+            <label class="field-label" for="weekly_avg_hours">5. 本學期平均每週課外投入時數（小時） <span class="req">*</span></label>
+            <p class="field-hint">包含環境實作、文獻檢索、閱讀卡片與撰寫日誌，可填小數（如 3.5）。</p>
+            <input type="number" id="weekly_avg_hours" name="weekly_avg_hours" min="0" max="60" step="0.5" placeholder="例如：3.5" required />
+          </div>
+
+          <div class="field" data-required="select" data-name="proposal_progress">
+            <label class="field-label" for="proposal_progress">6. 目前碩士論文研究計畫書（Ch 1–2）進度 <span class="req">*</span></label>
+            <p class="field-hint">請選擇最符合你期末現況的階段。</p>
+            <select id="proposal_progress" name="proposal_progress" required>
+              <option value="">-- 請選擇目前進度 --</option>
+              <option value="draft_complete">已完成 Ch 1–2 初稿或完整章節架構，準備審查／口試</option>
+              <option value="matrix_gap_done">已完成跨篇文獻矩陣與學術空白鎖定，正撰寫正文中</option>
+              <option value="cards_rag_done">已建置本機文獻庫、RAG 與部分閱讀卡片，尚未完成跨篇綜整</option>
+              <option value="early_stage">仍在收斂研究題目、RQs 或持續補齊文獻階段</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PART 2 ================= -->
+      <section class="card" id="part2">
+        <div class="section-header">
+          <div class="section-kicker">Part 2 · Curriculum Modules &amp; Scaffolding (RQ1)</div>
+          <h2>二、各階段課程模組與教學鷹架評估（Ch 00 – Ch 10）</h2>
+          <p>請回顧本學期七大教學階段，分別評估各模組對你論文研究的「實質幫助度」以及操作時的「學習難度」。</p>
+        </div>
+
+        <h3 class="sub-heading">2.1 七大課程階段評估（1 = 非常低 ～ 5 = 非常高）</h3>
+        <div id="modulesContainer" class="module-list"></div>
+
+        <h3 class="sub-heading">2.2 教學設計與鷹架機制整體評估</h3>
+        <div class="scale-legend">
+          <span>1 ＝ 非常不同意</span>
+          <span>2 ＝ 不同意</span>
+          <span>3 ＝ 普通</span>
+          <span>4 ＝ 同意</span>
+          <span>5 ＝ 非常同意</span>
+        </div>
+        <div id="scaffoldingContainer"></div>
+      </section>
+
+      <!-- ================= PART 3 ================= -->
+      <section class="card" id="part3">
+        <div class="section-header">
+          <div class="section-kicker">Part 3 · Cognitive Load, Self-Efficacy &amp; Paradigm Shift (RQ2)</div>
+          <h2>三、認知負荷、研究自我效能與認知轉變</h2>
+          <p>本區指標與你每週填寫的研究日誌量表一致，並採用「修課前 vs. 修課後」回顧式自評，觀察整學期的成長軌跡。</p>
+        </div>
+
+        <h3 class="sub-heading">3.1 期末整體認知負荷（Cognitive Load）</h3>
+        <div class="scale-legend">
+          <span>1 ＝ 非常低</span>
+          <span>2 ＝ 偏低</span>
+          <span>3 ＝ 中等</span>
+          <span>4 ＝ 偏高</span>
+          <span>5 ＝ 非常高</span>
+        </div>
+        <div id="cognitiveLoadContainer"></div>
+
+        <h3 class="sub-heading">3.2 研究自我效能與動機：修課前（回顧）vs. 修課後（現在）</h3>
+        <p class="field-hint" style="margin-bottom:14px;">
+          請站在「現在」的視角，同時回顧「剛開學時（修課前）」與「期末此刻（修課後）」的自我評估（1 = 非常低 ～ 5 = 非常高）。
+        </p>
+        <div id="prePostContainer"></div>
+
+        <h3 class="sub-heading">3.3 人機角色認知與批判思維轉變</h3>
+        <div class="scale-legend">
+          <span>1 ＝ 非常不同意</span>
+          <span>2 ＝ 不同意</span>
+          <span>3 ＝ 普通</span>
+          <span>4 ＝ 同意</span>
+          <span>5 ＝ 非常同意</span>
+        </div>
+        <div id="shiftContainer"></div>
+      </section>
+
+      <!-- ================= PART 4 ================= -->
+      <section class="card" id="part4">
+        <div class="section-header">
+          <div class="section-kicker">Part 4 · Human-AI Collaboration Bottlenecks (RQ3)</div>
+          <h2>四、人機協作瓶頸與障礙診斷</h2>
+          <p>誠實記錄遭遇的卡關點，能幫助老師精準補強下一屆的講義防呆機制與引導範例。</p>
+        </div>
+
+        <div class="field" data-required="checkbox" data-name="tech_barriers">
+          <span class="field-label">1. 本學期最常遭遇的「技術與環境操作障礙」（可複選） <span class="req">*</span></span>
+          <div class="choice-list" id="techBarriersList"></div>
+          <div style="margin-top:10px;">
+            <input type="text" id="tech_barriers_other" name="tech_barriers_other" placeholder="若有勾選「其他」或想補充具體報錯情境，請在此簡述（選填）" />
+          </div>
+        </div>
+
+        <div class="field" data-required="checkbox" data-name="collab_barriers">
+          <span class="field-label">2. 與 AI Agent 協作產出文獻分析時，遭遇過的「認知與研究協作瓶頸」（可複選） <span class="req">*</span></span>
+          <div class="choice-list" id="collabBarriersList"></div>
+          <div style="margin-top:10px;">
+            <input type="text" id="collab_barriers_other" name="collab_barriers_other" placeholder="若有勾選「其他」或想補充具體協作困難，請在此簡述（選填）" />
+          </div>
+        </div>
+
+        <div class="field" data-required="radio" data-name="hallucination_freq">
+          <span class="field-label">3. 在使用本課程工作流（含本機 RAG 事實錨定與審稿規則）後，你發現 Agent 出現「文獻幻覺或事實偏誤」的頻率？ <span class="req">*</span></span>
+          <div class="choice-list">
+            <label class="choice-item">
+              <input type="radio" name="hallucination_freq" value="never" required />
+              <span class="choice-text">從未發現（檢索與引用皆與原文一致）</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="hallucination_freq" value="rarely" required />
+              <span class="choice-text">偶爾發現（整學期約 1–2 次，且能迅速揪出修正）</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="hallucination_freq" value="sometimes" required />
+              <span class="choice-text">時常發現（約 3–5 次，需要人工頻繁比對原文）</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="hallucination_freq" value="often" required />
+              <span class="choice-text">頻繁發現（超過 5 次，造成顯著核對負擔）</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="hallucination_freq" value="unsure" required />
+              <span class="choice-text">不確定（較少逐筆回頭核對論文原文）</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PART 5 ================= -->
+      <section class="card" id="part5">
+        <div class="section-header">
+          <div class="section-kicker">Part 5 · Overall Evaluation &amp; Qualitative Feedback</div>
+          <h2>五、整體滿意度與開放式質性回饋</h2>
+          <p>最後幾題的文字回饋，是老師改進課程與理解研究生學習歷程最珍貴的回饋！</p>
+        </div>
+
+        <div class="likert-row" data-required="radio" data-name="overall_satisfaction">
+          <div class="likert-statement">
+            1. 整體而言，你對本學期這門課程的滿意度為何？ <span class="req">*</span>
+            <small>1 ＝ 非常不滿意 ～ 5 ＝ 非常滿意</small>
+          </div>
+          <div class="likert-pills" data-likert="overall_satisfaction"></div>
+        </div>
+
+        <div class="field" data-required="radio" data-name="nps_recommend" style="margin-top:14px;">
+          <span class="field-label">2. 你有多願意向其他碩博士班同學推薦這門課程？ <span class="req">*</span></span>
+          <div class="nps-grid" id="npsContainer"></div>
+          <div class="nps-anchors">
+            <span>0 ＝ 完全不會推薦</span>
+            <span>10 ＝ 非常樂意推薦</span>
+          </div>
+        </div>
+
+        <div class="field" data-required="textarea" data-name="open_most_valuable">
+          <label class="field-label" for="open_most_valuable">
+            3. 【最有收穫的部分】整個學期（Ch 00–10）中，哪一個單元、概念或工具對你的論文推進幫助最大？為什麼？ <span class="req">*</span>
+          </label>
+          <p class="field-hint">例如：PROJECT.md 規格書、本機 RAG 事實錨定、七維閱讀卡片、BERTopic 網路圖、CARS 口試對抗、或 Multi-Agent 團隊設計等。</p>
+          <textarea id="open_most_valuable" name="open_most_valuable" placeholder="請分享具體經驗或對你研究最關鍵的轉折點……" required></textarea>
+        </div>
+
+        <div class="field" data-required="textarea" data-name="open_biggest_challenge">
+          <label class="field-label" for="open_biggest_challenge">
+            4. 【最卡關的經歷與改進建議】哪個單元讓你最感挫折，或你認為課程節奏、講義與工具設計有哪些地方可以改進？ <span class="req">*</span>
+          </label>
+          <p class="field-hint">歡迎直率提出建議（例如增加某章實作時間、簡化某項環境設定、補強中文文獻處理等）。</p>
+          <textarea id="open_biggest_challenge" name="open_biggest_challenge" placeholder="請描述遇到的困難與你期待的調整方式……" required></textarea>
+        </div>
+
+        <div class="field" data-name="open_role_reflection">
+          <label class="field-label" for="open_role_reflection">
+            5. 【人機協作心態轉變反思】回顧整學期，你覺得自己與 AI 協作做研究的心態、提問方式或批判習慣，發生了什麼最明顯的變化？
+            <span class="opt-tag">選填</span>
+          </label>
+          <textarea id="open_role_reflection" name="open_role_reflection" placeholder="例如：以前都把論文整篇丟給 ChatGPT 叫它摘要，現在會先看……"></textarea>
+        </div>
+
+        <div class="field" data-name="open_advice_next">
+          <label class="field-label" for="open_advice_next">
+            6. 【給下一屆學弟妹或授課教師的悄悄話】想給未來修課同學的建議，或任何其他想對老師說的話
+            <span class="opt-tag">選填</span>
+          </label>
+          <textarea id="open_advice_next" name="open_advice_next" placeholder="任何鼓勵、吐槽或延伸主題許願都非常歡迎！"></textarea>
+        </div>
+      </section>
+
+      <!-- Submit Bar -->
+      <div class="actions-bar">
+        <button type="button" id="clearDraftBtn" class="btn btn-ghost">清除本機暫存草稿</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">
+          <span id="submitBtnText">送出期末回饋單</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Screen -->
+    <section id="successPanel" class="success-panel" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h2 id="successTitle">感謝填寫！你的期末回饋已成功送出</h2>
+      <p id="successDesc">
+        資料已安全寫入課程 Google 試算表。祝你碩士論文研究計畫書定稿與後續口試一切順利！
+      </p>
+      <div class="receipt-box" id="receiptBox"></div>
+      <div class="success-actions">
+        <button type="button" id="downloadJsonBtn" class="btn btn-teal">下載個人填答備份（JSON）</button>
+        <button type="button" id="downloadMdBtn" class="btn btn-ghost">下載個人反思紀錄（Markdown）</button>
+      </div>
+    </section>
+
+    <footer>
+      AI Agent 學術研究與文獻探討實務（115-2 人工智慧協同文獻分析）· GitHub Pages × Google Sheets 期末回饋系統
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 教師部署設定區（Teacher Configuration）
+     * 1. 完成 Google Apps Script 部署後，將 Web App URL 貼到 GAS_WEB_APP_URL。
+     * 2. 若需防止非修課人員誤填，可將 REQUIRE_PASSCODE 改為 true，並在 Code.gs 設定相同驗證碼。
+     * =========================================================================
+     */
+    const CONFIG = {
+      GAS_WEB_APP_URL: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
+      REQUIRE_PASSCODE: false,
+      COURSE_CODE: "115-2_literature_agent",
+      STORAGE_KEY: "literature_agent_final_feedback_v1"
+    };
+
+    /* ================= Questionnaire Definitions ================= */
+    const MODULES = [
+      {
+        id: "s0",
+        badge: "階段零 · Ch 00–01",
+        title: "環境建置、AI Agent 觀念與 PROJECT.md 規格驅動",
+        desc: "Anaconda thesis_env 部署、Antigravity 2.0、AGENTS.md 規則基建與個人研究規格書撰寫"
+      },
+      {
+        id: "s1",
+        badge: "階段一 · Ch 02–03",
+        title: "雙軌文獻採集與學術元數據治理",
+        desc: "OpenAlex API 自動檢索、PRISMA 兩位數追蹤、MCP 工具封裝與 CrossRef 外部 PDF 匯入去重"
+      },
+      {
+        id: "s2",
+        badge: "階段二 · Ch 04–05",
+        title: "學術文字降噪工程與本機 RAG 向量檢索",
+        desc: "pymupdf4llm 雙欄 PDF 轉純淨 Markdown、結構分塊、本機向量索引與 search_paper_chunks 事實錨定"
+      },
+      {
+        id: "s3",
+        badge: "階段三 · Ch 06",
+        title: "單篇批判精讀與標準閱讀卡片化",
+        desc: "對抗性審稿人思維、七維度標準閱讀卡片 Skill 與 Streamlit Card Hub 工作台管理"
+      },
+      {
+        id: "s4",
+        badge: "階段四 · Ch 07–08",
+        title: "BERTopic 宏觀主題拓撲與跨篇概念文獻矩陣",
+        desc: "跨篇語意區塊互動網路圖（結構洞診斷）、Webster & Watson 概念中心比較矩陣與三態綜整"
+      },
+      {
+        id: "s5",
+        badge: "階段五 · Ch 09",
+        title: "學術空白鎖定與口試極限立論防禦",
+        desc: "真偽學術空白問題化、Swales CARS 四步公式、Agent 口試委員三路壓力測試與 PROJECT.md 閉環升級"
+      },
+      {
+        id: "s6",
+        badge: "階段六 · Ch 10",
+        title: "Multi-Agent 多代理協作與學術團隊設計",
+        desc: "單代理極限診斷、前沿科研多代理論文導讀、PI 主導四代理團隊藍圖與動態派工（Subagent）試跑"
+      }
+    ];
+
+    const SCAFFOLDING_ITEMS = [
+      {
+        name: "scaf_pacing",
+        text: "課程由階段零至階段六的漸進式推進節奏，有助於我循序建立文獻探討能力。"
+      },
+      {
+        name: "scaf_project_md",
+        text: "透過 PROJECT.md 與 AGENTS.md 進行上下文規格驅動，比一般聊天問答更能讓 AI 對齊我的研究主題。"
+      },
+      {
+        name: "scaf_skills_mcp",
+        text: "課程預置的 Skills、標準範本與 MCP 工具鏈有效降低了技術門檻，讓我能聚焦於學術判斷。"
+      },
+      {
+        name: "scaf_topic_fit",
+        text: "本課程設計的研究工作流與分析架構，能良好適配我個人的碩士論文學科領域與研究題目。"
+      }
+    ];
+
+    const COGNITIVE_LOAD_ITEMS = [
+      {
+        name: "cl_mental_effort",
+        text: "心智投入度（Mental Effort）",
+        sub: "本學期理解課程概念與操作 AI Agent 工具鏈所耗費的心力程度"
+      },
+      {
+        name: "cl_frustration",
+        text: "挫折與焦慮感（Frustration Level）",
+        sub: "期末階段遇到環境報錯、文獻整理或寫作卡關時的整體負面感受"
+      },
+      {
+        name: "cl_task_complexity",
+        text: "任務難度認知（Task Complexity）",
+        sub: "本課程整體從文獻採集、RAG、矩陣綜整到團隊設計的任務複雜度"
+      }
+    ];
+
+    const PRE_POST_ITEMS = [
+      {
+        key: "eff_topic",
+        label: "研究題目與文獻邊界的清晰度（Topic Clarity）"
+      },
+      {
+        key: "eff_agent",
+        label: "指揮並與 AI Agent 協作研究的能力與信心（Agent Collaboration）"
+      },
+      {
+        key: "eff_rq",
+        label: "界定核心研究問題（RQs）與論證學術空白的信心（RQ Confidence）"
+      },
+      {
+        key: "eff_search",
+        label: "系統化文獻檢索、批判精讀與概念導向綜整的能力（Literature Synthesis）"
+      },
+      {
+        key: "eff_motiv",
+        label: "推進碩士論文研究計畫書撰寫的動機與掌控感（Research Motivation）"
+      }
+    ];
+
+    const SHIFT_ITEMS = [
+      {
+        name: "shift_paradigm",
+        text: "相較於過去使用一般聊天機器人，我現在更能以「研究主導者／規格設計者」的角色駕馭 AI Agent。"
+      },
+      {
+        name: "shift_critical",
+        text: "本課程的對抗性審稿、本機事實錨定與口試壓力測試，強化了我對文獻與 AI 產出的批判驗證習慣。"
+      },
+      {
+        name: "shift_continue",
+        text: "課程結束後，我會持續在碩士論文撰寫或未來研究專案中沿用本課程建立的工作區與方法。"
+      }
+    ];
+
+    const TECH_BARRIERS = [
+      "Python / Anaconda 虛擬環境（thesis_env）或套件安裝報錯",
+      "本機路徑解析問題（中文路徑、空格、權限或找不到檔案）",
+      "Antigravity / MCP 工具授權、伺服器啟動或設定異常",
+      "OpenAlex / CrossRef API 檢索或 PDF 轉譯 Markdown 格式異常",
+      "本機電腦硬體效能受限（向量嵌入或 BERTopic 執行緩慢／記憶體不足）",
+      "幾乎沒有遭遇明顯技術障礙（環境與工具運作大致順暢）",
+      "其他技術障礙（請於下方欄位簡述）"
+    ];
+
+    const COLLAB_BARRIERS = [
+      "學術幻覺識別困難：難以即時察覺 Agent 過度推論、斷章取義或跨篇混用細節",
+      "批判反思不足：容易直接採信 Agent 流暢的統整文字，忽略獨立思考",
+      "過度依賴傾向：一旦工具失效或回答失焦，自己較難獨立銜接分析",
+      "規格定義困難：不知如何將模糊想法轉化為精準的 PROJECT.md 條件或提示詞",
+      "領域與語料適配落差：自身研究（如中文文獻、質性研究、特定領域）與英文 API 流程銜接不易",
+      "多代理協作複雜度：在 Ch 10 設計多代理分工、上下文隔離與交接契約時較難掌握",
+      "幾乎沒有遭遇明顯協作瓶頸（人機分工清晰順暢）",
+      "其他協作瓶頸（請於下方欄位簡述）"
+    ];
+
+    /* ================= Dynamic DOM Rendering ================= */
+    function buildLikertPillsHtml(name, count = 5, start = 1) {
+      let html = "";
+      for (let i = start; i < start + count; i++) {
+        html += `
+          <label class="likert-pill">
+            <input type="radio" name="${name}" value="${i}" required />
+            <span>${i}</span>
+          </label>`;
+      }
+      return html;
+    }
+
+    function renderDynamicFields() {
+      // Passcode toggle
+      if (CONFIG.REQUIRE_PASSCODE) {
+        const pf = document.getElementById("passcodeField");
+        pf.style.display = "block";
+        pf.setAttribute("data-required", "text");
+        pf.setAttribute("data-name", "course_passcode");
+        document.getElementById("course_passcode").required = true;
+      }
+
+      // Demo banner check
+      if (!isConfigured()) {
+        document.getElementById("demoBanner").classList.add("visible");
+      }
+
+      // 2.1 Modules
+      const modulesEl = document.getElementById("modulesContainer");
+      modulesEl.innerHTML = MODULES.map(m => `
+        <div class="module-item" data-required="dual-radio" data-names="mod_${m.id}_help,mod_${m.id}_diff">
+          <div class="module-title"><span class="module-badge">${m.badge}</span>${m.title} <span class="req">*</span></div>
+          <div class="module-desc">${m.desc}</div>
+          <div class="dual-scale-grid">
+            <div class="scale-box">
+              <div class="scale-box-label">
+                <span>研究實質幫助度</span>
+                <span class="scale-box-anchors">1 幾乎無幫助 ～ 5 非常有幫助</span>
+              </div>
+              <div class="likert-pills">${buildLikertPillsHtml(`mod_${m.id}_help`)}</div>
+            </div>
+            <div class="scale-box">
+              <div class="scale-box-label">
+                <span>學習難度與負擔</span>
+                <span class="scale-box-anchors">1 非常輕鬆 ～ 5 非常吃力</span>
+              </div>
+              <div class="likert-pills">${buildLikertPillsHtml(`mod_${m.id}_diff`)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // 2.2 Scaffolding
+      document.getElementById("scaffoldingContainer").innerHTML = SCAFFOLDING_ITEMS.map((item, idx) => `
+        <div class="likert-row" data-required="radio" data-name="${item.name}">
+          <div class="likert-statement">${idx + 1}. ${item.text} <span class="req">*</span></div>
+          <div class="likert-pills">${buildLikertPillsHtml(item.name)}</div>
+        </div>
+      `).join("");
+
+      // 3.1 Cognitive Load
+      document.getElementById("cognitiveLoadContainer").innerHTML = COGNITIVE_LOAD_ITEMS.map((item, idx) => `
+        <div class="likert-row" data-required="radio" data-name="${item.name}">
+          <div class="likert-statement">
+            ${idx + 1}. ${item.text} <span class="req">*</span>
+            <small>${item.sub}</small>
+          </div>
+          <div class="likert-pills">${buildLikertPillsHtml(item.name)}</div>
+        </div>
+      `).join("");
+
+      // 3.2 Pre-Post Self-Efficacy
+      document.getElementById("prePostContainer").innerHTML = PRE_POST_ITEMS.map((item, idx) => `
+        <div class="prepost-item" data-required="dual-radio" data-names="${item.key}_pre,${item.key}_post">
+          <div class="prepost-title">${idx + 1}. ${item.label} <span class="req">*</span></div>
+          <div class="dual-scale-grid">
+            <div class="scale-box">
+              <div class="scale-box-label">
+                <span>修課前（開學初自評）</span>
+                <span class="scale-box-anchors">1 非常低 ～ 5 非常高</span>
+              </div>
+              <div class="likert-pills">${buildLikertPillsHtml(`${item.key}_pre`)}</div>
+            </div>
+            <div class="scale-box">
+              <div class="scale-box-label">
+                <span>修課後（期末現在）</span>
+                <span class="scale-box-anchors">1 非常低 ～ 5 非常高</span>
+              </div>
+              <div class="likert-pills">${buildLikertPillsHtml(`${item.key}_post`)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // 3.3 Shift
+      document.getElementById("shiftContainer").innerHTML = SHIFT_ITEMS.map((item, idx) => `
+        <div class="likert-row" data-required="radio" data-name="${item.name}">
+          <div class="likert-statement">${idx + 1}. ${item.text} <span class="req">*</span></div>
+          <div class="likert-pills">${buildLikertPillsHtml(item.name)}</div>
+        </div>
+      `).join("");
+
+      // 4.1 Tech Barriers
+      document.getElementById("techBarriersList").innerHTML = TECH_BARRIERS.map(opt => `
+        <label class="choice-item">
+          <input type="checkbox" name="tech_barriers" value="${escapeHtml(opt)}" />
+          <span class="choice-text">${escapeHtml(opt)}</span>
+        </label>
+      `).join("");
+
+      // 4.2 Collab Barriers
+      document.getElementById("collabBarriersList").innerHTML = COLLAB_BARRIERS.map(opt => `
+        <label class="choice-item">
+          <input type="checkbox" name="collab_barriers" value="${escapeHtml(opt)}" />
+          <span class="choice-text">${escapeHtml(opt)}</span>
+        </label>
+      `).join("");
+
+      // 5.1 Overall Satisfaction
+      document.querySelector('[data-likert="overall_satisfaction"]').innerHTML = buildLikertPillsHtml("overall_satisfaction");
+
+      // 5.2 NPS 0-10
+      document.getElementById("npsContainer").innerHTML = buildLikertPillsHtml("nps_recommend", 11, 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isConfigured() {
+      return (
+        CONFIG.GAS_WEB_APP_URL &&
+        CONFIG.GAS_WEB_APP_URL.startsWith("https://script.google.com/") &&
+        !CONFIG.GAS_WEB_APP_URL.includes("PASTE_YOUR_")
+      );
+    }
+
+    /* ================= Data Collection & Validation ================= */
+    const form = document.getElementById("feedbackForm");
+    let lastSubmittedPayload = null;
+    let draftToastTimer = null;
+
+    function collectFormData() {
+      const data = {
+        course_code: CONFIG.COURSE_CODE,
+        client_submitted_at: new Date().toISOString(),
+        submission_id: generateSubmissionId()
+      };
+
+      // Single-value inputs & selects & textareas
+      const elements = form.querySelectorAll("input[name], select[name], textarea[name]");
+      const checkboxGroups = {};
+
+      elements.forEach(el => {
+        const name = el.name;
+        if (el.type === "radio") {
+          if (el.checked) data[name] = el.value;
+          else if (!(name in data)) data[name] = "";
+        } else if (el.type === "checkbox") {
+          if (!checkboxGroups[name]) checkboxGroups[name] = [];
+          if (el.checked) checkboxGroups[name].push(el.value);
+        } else {
+          data[name] = el.value.trim();
+        }
+      });
+
+      Object.keys(checkboxGroups).forEach(k => {
+        data[k] = checkboxGroups[k].join(" | ");
+      });
+
+      if (!CONFIG.REQUIRE_PASSCODE) {
+        data.course_passcode = "";
+      }
+
+      return data;
+    }
+
+    function generateSubmissionId() {
+      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const ts = Date.now().toString(36).toUpperCase().slice(-5);
+      return `FB-${ts}-${rand}`;
+    }
+
+    function checkBlockCompletion(el) {
+      const type = el.getAttribute("data-required");
+      if (type === "text" || type === "textarea" || type === "number" || type === "select") {
+        const name = el.getAttribute("data-name");
+        const input = form.querySelector(`[name="${name}"]`);
+        return input && input.value.trim() !== "";
+      }
+      if (type === "radio") {
+        const name = el.getAttribute("data-name");
+        return Boolean(form.querySelector(`input[name="${name}"]:checked`));
+      }
+      if (type === "dual-radio") {
+        const names = el.getAttribute("data-names").split(",");
+        return names.every(n => Boolean(form.querySelector(`input[name="${n}"]:checked`)));
+      }
+      if (type === "checkbox") {
+        const name = el.getAttribute("data-name");
+        return form.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
+      }
+      return true;
+    }
+
+    function updateProgress() {
+      const requiredBlocks = Array.from(form.querySelectorAll("[data-required]"));
+      let completed = 0;
+      requiredBlocks.forEach(block => {
+        const ok = checkBlockCompletion(block);
+        if (ok) {
+          completed++;
+          block.classList.remove("field-error");
+        }
+      });
+      const pct = requiredBlocks.length ? Math.round((completed / requiredBlocks.length) * 100) : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `必填進度：${completed} / ${requiredBlocks.length}（${pct}%）`;
+    }
+
+    function validateAll() {
+      const requiredBlocks = Array.from(form.querySelectorAll("[data-required]"));
+      const missing = [];
+      requiredBlocks.forEach(block => {
+        if (!checkBlockCompletion(block)) {
+          block.classList.add("field-error");
+          missing.push(block);
+        } else {
+          block.classList.remove("field-error");
+        }
+      });
+
+      const summary = document.getElementById("errorSummary");
+      if (missing.length > 0) {
+        summary.textContent = `尚有 ${missing.length} 個必填題項未完成（已用紅框標示），請補齊後再送出。`;
+        summary.classList.add("visible");
+        missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      summary.classList.remove("visible");
+      return true;
+    }
+
+    /* ================= LocalStorage Draft Persistence ================= */
+    function saveDraft() {
+      try {
+        const snapshot = {};
+        form.querySelectorAll("input[name], select[name], textarea[name]").forEach(el => {
+          if (el.type === "radio") {
+            if (el.checked) snapshot[el.name] = el.value;
+          } else if (el.type === "checkbox") {
+            if (!Array.isArray(snapshot[el.name])) snapshot[el.name] = [];
+            if (el.checked) snapshot[el.name].push(el.value);
+          } else {
+            snapshot[el.name] = el.value;
+          }
+        });
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(snapshot));
+        const badge = document.getElementById("draftBadge");
+        badge.classList.add("visible");
+        clearTimeout(draftToastTimer);
+        draftToastTimer = setTimeout(() => badge.classList.remove("visible"), 2200);
+      } catch (_) {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        if (!raw) return;
+        const snapshot = JSON.parse(raw);
+        Object.entries(snapshot).forEach(([name, val]) => {
+          const els = form.querySelectorAll(`[name="${name}"]`);
+          if (!els.length) return;
+          if (els[0].type === "radio") {
+            els.forEach(r => { r.checked = (r.value === val); });
+          } else if (els[0].type === "checkbox" && Array.isArray(val)) {
+            els.forEach(c => { c.checked = val.includes(c.value); });
+          } else {
+            els[0].value = val || "";
+          }
+        });
+      } catch (_) {
+        // Ignore corrupted draft
+      }
+    }
+
+    /* ================= Submission ================= */
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (!validateAll()) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const payload = collectFormData();
+
+      submitBtn.disabled = true;
+      submitBtnText.innerHTML = '<span class="spinner"></span> 正在送出資料…';
+
+      try {
+        if (!isConfigured()) {
+          // Local preview mode
+          await new Promise(r => setTimeout(r, 450));
+          lastSubmittedPayload = payload;
+          showSuccessScreen(payload, true);
+          return;
+        }
+
+        // Send as text/plain to avoid CORS preflight with Google Apps Script
+        const response = await fetch(CONFIG.GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "cors",
+          redirect: "follow",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let result = { status: "ok" };
+        try {
+          result = await response.json();
+        } catch (_) {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        }
+
+        if (result.status !== "ok") {
+          throw new Error(result.message || "伺服器回傳未知錯誤，請確認驗證碼或聯繫授課教師。");
+        }
+
+        lastSubmittedPayload = payload;
+        localStorage.removeItem(CONFIG.STORAGE_KEY);
+        showSuccessScreen(payload, false);
+
+      } catch (err) {
+        const summary = document.getElementById("errorSummary");
+        summary.innerHTML = `<strong>送出失敗：</strong>${escapeHtml(err.message || "網路連線異常")}。<br />你的填答內容仍已暫存於瀏覽器，請稍後再試一次，或先點選下方聯絡授課教師。`;
+        summary.classList.add("visible");
+        summary.scrollIntoView({ behavior: "smooth", block: "center" });
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "重新送出期末回饋單";
+      }
+    }
+
+    function showSuccessScreen(payload, isDemo) {
+      form.style.display = "none";
+      document.querySelector(".section-nav").style.display = "none";
+      document.getElementById("errorSummary").classList.remove("visible");
+
+      const panel = document.getElementById("successPanel");
+      const title = document.getElementById("successTitle");
+      const desc = document.getElementById("successDesc");
+      const receipt = document.getElementById("receiptBox");
+
+      if (isDemo) {
+        title.textContent = "預覽測試完成（資料尚未上傳雲端）";
+        desc.textContent = "目前為尚未串接 Google Apps Script 的預覽模式。你可以點選下方按鈕下載 JSON / Markdown 檢視實際欄位格式。";
+      }
+
+      const consentLabel = payload.research_consent === "agree"
+        ? "同意納入去識別化教學實踐研究分析"
+        : "僅供課程內部教學改善參考";
+
+      receipt.innerHTML = `
+        <div><strong>收執編號：</strong>${escapeHtml(payload.submission_id)}</div>
+        <div><strong>填答學號／姓名：</strong>${escapeHtml(payload.student_id)} / ${escapeHtml(payload.student_name)}</div>
+        <div><strong>研究知情同意：</strong>${consentLabel}</div>
+        <div><strong>送出時間：</strong>${new Date(payload.client_submitted_at).toLocaleString("zh-TW")}</div>
+      `;
+
+      panel.classList.add("visible");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* ================= Backup Downloads ================= */
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function buildMarkdownBackup(p) {
+      return [
+        `# 期末學習回饋個人備份 (${p.student_id} ${p.student_name})`,
+        ``,
+        `- **收執編號**：${p.submission_id}`,
+        `- **送出時間**：${new Date(p.client_submitted_at).toLocaleString("zh-TW")}`,
+        `- **研究知情同意**：${p.research_consent === "agree" ? "同意納入去識別化教學實踐研究" : "僅供課程內部教學改善參考"}`,
+        `- **每週課外投入時數**：${p.weekly_avg_hours} 小時`,
+        `- **整體滿意度 / 推薦意願 (NPS)**：${p.overall_satisfaction}/5 ｜ ${p.nps_recommend}/10`,
+        ``,
+        `## 一、最有收穫的部分`,
+        p.open_most_valuable || "（未填寫）",
+        ``,
+        `## 二、最卡關的經歷與改進建議`,
+        p.open_biggest_challenge || "（未填寫）",
+        ``,
+        `## 三、人機協作心態轉變反思`,
+        p.open_role_reflection || "（未填寫）",
+        ``,
+        `## 四、給下一屆同學或授課教師的建議`,
+        p.open_advice_next || "（未填寫）"
+      ].join("\n");
+    }
+
+    /* ================= Bootstrap ================= */
+    renderDynamicFields();
+    restoreDraft();
+    updateProgress();
+
+    form.addEventListener("input", () => {
+      saveDraft();
+      updateProgress();
+    });
+
+    form.addEventListener("change", () => {
+      saveDraft();
+      updateProgress();
+    });
+
+    form.addEventListener("submit", handleSubmit);
+
+    document.getElementById("clearDraftBtn").addEventListener("click", () => {
+      if (!confirm("確定要清除所有已填寫的本機暫存草稿並重設表單嗎？")) return;
+      localStorage.removeItem(CONFIG.STORAGE_KEY);
+      form.reset();
+      document.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      document.getElementById("errorSummary").classList.remove("visible");
+      updateProgress();
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      if (!lastSubmittedPayload) return;
+      downloadFile(
+        `final_feedback_${lastSubmittedPayload.student_id || "backup"}.json`,
+        JSON.stringify(lastSubmittedPayload, null, 2),
+        "application/json;charset=utf-8"
+      );
+    });
+
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      if (!lastSubmittedPayload) return;
+      downloadFile(
+        `final_feedback_${lastSubmittedPayload.student_id || "backup"}.md`,
+        buildMarkdownBackup(lastSubmittedPayload),
+        "text/markdown;charset=utf-8"
+      );
+    });
+  </script>
+</body>
+</html>
