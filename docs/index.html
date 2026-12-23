@@ -28,6 +28,7 @@
       --danger-soft: #fef2f2;
       --success: #15803d;
       --success-soft: #f0fdf4;
+      --na-active: #475569;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -63,7 +64,7 @@
     }
 
     .top-bar-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -127,7 +128,7 @@
 
     /* Layout */
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 28px 20px 72px;
     }
@@ -368,6 +369,21 @@
       margin: -2px 0 10px;
     }
 
+    .soft-warn {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.8rem;
+    }
+
+    .soft-warn.visible {
+      display: block;
+    }
+
     input[type="text"],
     input[type="number"],
     input[type="password"],
@@ -393,9 +409,14 @@
     }
 
     textarea {
-      min-height: 104px;
+      min-height: 96px;
       resize: vertical;
       line-height: 1.6;
+    }
+
+    textarea.reason-input {
+      min-height: 68px;
+      font-size: 0.9rem;
     }
 
     /* Choice Cards (Radio / Checkbox) */
@@ -528,6 +549,8 @@
       font-weight: 600;
       color: var(--ink-secondary);
       margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .scale-box-anchors {
@@ -536,11 +559,15 @@
       color: var(--ink-muted);
     }
 
-    /* 5-point segmented Likert buttons */
+    /* 5-point & 5+NA segmented Likert buttons */
     .likert-pills {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
+    }
+
+    .likert-pills.with-na {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(66px, 1.35fr);
     }
 
     .likert-pill {
@@ -559,7 +586,7 @@
       align-items: center;
       justify-content: center;
       min-height: 38px;
-      padding: 6px 4px;
+      padding: 5px 4px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: #ffffff;
@@ -569,6 +596,8 @@
       cursor: pointer;
       transition: all 0.14s ease;
       user-select: none;
+      text-align: center;
+      line-height: 1.2;
     }
 
     .likert-pill span:hover {
@@ -581,6 +610,29 @@
       border-color: var(--primary);
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .likert-pill.na-pill span {
+      border-style: dashed;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 5px;
+    }
+
+    .likert-pill.na-pill span:hover {
+      border-color: var(--na-active);
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+
+    .likert-pill.na-pill input:checked + span {
+      border-style: solid;
+      background: var(--na-active);
+      border-color: var(--na-active);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(71, 85, 105, 0.25);
     }
 
     .likert-pill input:focus-visible + span {
@@ -599,6 +651,10 @@
       grid-template-columns: 1fr 270px;
       gap: 16px;
       align-items: center;
+    }
+
+    .likert-row.has-na {
+      grid-template-columns: 1fr 330px;
     }
 
     .likert-row.field-error {
@@ -655,24 +711,86 @@
       color: var(--ink);
     }
 
-    /* NPS 0-10 Scale */
-    .nps-grid {
-      display: grid;
-      grid-template-columns: repeat(11, minmax(0, 1fr));
-      gap: 5px;
+    /* Top-3 Ranking Cards (Part 5) */
+    .ranking-group {
+      margin-bottom: 26px;
     }
 
-    .nps-grid .likert-pill span {
-      min-height: 40px;
-      font-size: 0.86rem;
-    }
-
-    .nps-anchors {
+    .rank-list {
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .rank-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      background: var(--surface-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .rank-card.field-error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .rank-header {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 6px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .rank-badge.rank-2 {
+      background: #2563eb;
+    }
+
+    .rank-badge.rank-3 {
+      background: #475569;
+    }
+
+    .rank-badge.chal-1 {
+      background: #b45309;
+    }
+
+    .rank-badge.chal-2 {
+      background: #d97706;
+    }
+
+    .rank-badge.chal-3 {
+      background: #64748b;
+    }
+
+    .rank-sublabel {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin: 10px 0 5px;
+      display: block;
+    }
+
+    .other-input-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .other-input-wrap.visible {
+      display: block;
     }
 
     /* Actions */
@@ -844,7 +962,7 @@
     }
 
     /* Responsive */
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .hero {
         padding: 26px 22px;
       }
@@ -858,12 +976,10 @@
       .dual-scale-grid {
         grid-template-columns: 1fr;
       }
-      .likert-row {
+      .likert-row,
+      .likert-row.has-na {
         grid-template-columns: 1fr;
         gap: 10px;
-      }
-      .nps-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
     }
   </style>
@@ -917,7 +1033,7 @@
       <a href="#part2">二、章節與鷹架評估</a>
       <a href="#part3">三、認知負荷與自我效能</a>
       <a href="#part4">四、人機協作瓶頸</a>
-      <a href="#part5">五、整體滿意與開放回饋</a>
+      <a href="#part5">五、關鍵排序與質性回饋</a>
     </nav>
 
     <!-- Validation Error Banner -->
@@ -1006,23 +1122,14 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="field" data-required="number" data-name="weekly_avg_hours">
-            <label class="field-label" for="weekly_avg_hours">5. 本學期平均每週課外投入時數（小時） <span class="req">*</span></label>
-            <p class="field-hint">包含環境實作、文獻檢索、閱讀卡片與撰寫日誌，可填小數（如 3.5）。</p>
-            <input type="number" id="weekly_avg_hours" name="weekly_avg_hours" min="0" max="60" step="0.5" placeholder="例如：3.5" required />
-          </div>
-
-          <div class="field" data-required="select" data-name="proposal_progress">
-            <label class="field-label" for="proposal_progress">6. 目前碩士論文研究計畫書（Ch 1–2）進度 <span class="req">*</span></label>
-            <p class="field-hint">請選擇最符合你期末現況的階段。</p>
-            <select id="proposal_progress" name="proposal_progress" required>
-              <option value="">-- 請選擇目前進度 --</option>
-              <option value="draft_complete">已完成 Ch 1–2 初稿或完整章節架構，準備審查／口試</option>
-              <option value="matrix_gap_done">已完成跨篇文獻矩陣與學術空白鎖定，正撰寫正文中</option>
-              <option value="cards_rag_done">已建置本機文獻庫、RAG 與部分閱讀卡片，尚未完成跨篇綜整</option>
-              <option value="early_stage">仍在收斂研究題目、RQs 或持續補齊文獻階段</option>
-            </select>
+        <div class="field" data-required="number" data-name="weekly_total_hours">
+          <label class="field-label" for="weekly_total_hours">5. 本學期包含課內與課外平均每週投入時數（小時） <span class="req">*</span></label>
+          <p class="field-hint">
+            每週課堂固定為 <strong>3 小時</strong>，請將「課堂 3 小時 ＋ 課外自行實作、文獻檢索、閱讀卡片與撰寫日誌」合計填寫（可填小數；例如課外再花 2.5 小時，請填 <code>5.5</code>）。
+          </p>
+          <input type="number" id="weekly_total_hours" name="weekly_total_hours" min="0" max="80" step="0.5" placeholder="例如：5.5（含課堂 3 小時＋課外 2.5 小時）" required />
+          <div id="hoursSoftWarn" class="soft-warn">
+            溫馨提醒：本題為「課內 3 小時＋課外時數」合計；若你忘記加上課堂 3 小時請修正（若因請假等原因平均低於 3 小時，仍可直接填寫送出）。
           </div>
         </div>
       </section>
@@ -1032,10 +1139,10 @@
         <div class="section-header">
           <div class="section-kicker">Part 2 · Curriculum Modules &amp; Scaffolding (RQ1)</div>
           <h2>二、各階段課程模組與教學鷹架評估（Ch 00 – Ch 10）</h2>
-          <p>請回顧本學期七大教學階段，分別評估各模組對你論文研究的「實質幫助度」以及操作時的「學習難度」。</p>
+          <p>請回顧本學期七大教學階段，分別評估各模組對你論文研究的「實質幫助度」以及操作時的「學習難度」。若某模組尚未實際操作或無法判斷，請直接選取最右側選項。</p>
         </div>
 
-        <h3 class="sub-heading">2.1 七大課程階段評估（1 = 非常低 ～ 5 = 非常高）</h3>
+        <h3 class="sub-heading">2.1 七大課程階段評估（1 = 非常低 ～ 5 = 非常高，另提供「尚未操作／不適用」）</h3>
         <div id="modulesContainer" class="module-list"></div>
 
         <h3 class="sub-heading">2.2 教學設計與鷹架機制整體評估</h3>
@@ -1045,6 +1152,7 @@
           <span>3 ＝ 普通</span>
           <span>4 ＝ 同意</span>
           <span>5 ＝ 非常同意</span>
+          <span><strong>不清楚／無法判斷</strong>（不計入均分）</span>
         </div>
         <div id="scaffoldingContainer"></div>
       </section>
@@ -1138,58 +1246,32 @@
       <!-- ================= PART 5 ================= -->
       <section class="card" id="part5">
         <div class="section-header">
-          <div class="section-kicker">Part 5 · Overall Evaluation &amp; Qualitative Feedback</div>
-          <h2>五、整體滿意度與開放式質性回饋</h2>
-          <p>最後幾題的文字回饋，是老師改進課程與理解研究生學習歷程最珍貴的回饋！</p>
+          <div class="section-kicker">Part 5 · Top-3 Rankings &amp; Qualitative Reflection</div>
+          <h2>五、關鍵單元排序與質性反思回饋</h2>
+          <p>請從本學期（Ch 00–10）的核心單元、概念與工具清單中選出代表性前三名並簡述理由（每名 1–2 句即可），幫助老師聚焦精進課程並深化質性分析。</p>
         </div>
 
-        <div class="likert-row" data-required="radio" data-name="overall_satisfaction">
-          <div class="likert-statement">
-            1. 整體而言，你對本學期這門課程的滿意度為何？ <span class="req">*</span>
-            <small>1 ＝ 非常不滿意 ～ 5 ＝ 非常滿意</small>
-          </div>
-          <div class="likert-pills" data-likert="overall_satisfaction"></div>
+        <!-- Q1: Top 3 Most Valuable (All 3 required) -->
+        <div class="ranking-group">
+          <h3 class="sub-heading">1. 【最有收穫的單元、概念或工具 Top 3】 <span class="req">*</span></h3>
+          <p class="field-hint">請依對你論文研究與文獻深化的幫助程度，由高到低選出<strong>前三名</strong>（第 1–3 名皆必填，不可重複選取同一選項），並分別簡要說明理由。</p>
+          <div id="topValuableContainer" class="rank-list"></div>
         </div>
 
-        <div class="field" data-required="radio" data-name="nps_recommend" style="margin-top:14px;">
-          <span class="field-label">2. 你有多願意向其他碩博士班同學推薦這門課程？ <span class="req">*</span></span>
-          <div class="nps-grid" id="npsContainer"></div>
-          <div class="nps-anchors">
-            <span>0 ＝ 完全不會推薦</span>
-            <span>10 ＝ 非常樂意推薦</span>
-          </div>
+        <!-- Q2: Top 3 Most Challenging / Needs Improvement (Rank 1 required, Rank 2-3 optional) -->
+        <div class="ranking-group">
+          <h3 class="sub-heading">2. 【最卡關或最需要改進的單元、概念或工具 Top 3】</h3>
+          <p class="field-hint">請選出你在學習上最感挫折，或認為課程節奏、講義與工具最值得調整的項目。<strong>第 1 名必填，第 2、3 名可視自身情況選填</strong>（若有選擇該名次，請一併簡述卡關情境或改進建議）。</p>
+          <div id="topChallengeContainer" class="rank-list"></div>
         </div>
 
-        <div class="field" data-required="textarea" data-name="open_most_valuable">
-          <label class="field-label" for="open_most_valuable">
-            3. 【最有收穫的部分】整個學期（Ch 00–10）中，哪一個單元、概念或工具對你的論文推進幫助最大？為什麼？ <span class="req">*</span>
-          </label>
-          <p class="field-hint">例如：PROJECT.md 規格書、本機 RAG 事實錨定、七維閱讀卡片、BERTopic 網路圖、CARS 口試對抗、或 Multi-Agent 團隊設計等。</p>
-          <textarea id="open_most_valuable" name="open_most_valuable" placeholder="請分享具體經驗或對你研究最關鍵的轉折點……" required></textarea>
-        </div>
-
-        <div class="field" data-required="textarea" data-name="open_biggest_challenge">
-          <label class="field-label" for="open_biggest_challenge">
-            4. 【最卡關的經歷與改進建議】哪個單元讓你最感挫折，或你認為課程節奏、講義與工具設計有哪些地方可以改進？ <span class="req">*</span>
-          </label>
-          <p class="field-hint">歡迎直率提出建議（例如增加某章實作時間、簡化某項環境設定、補強中文文獻處理等）。</p>
-          <textarea id="open_biggest_challenge" name="open_biggest_challenge" placeholder="請描述遇到的困難與你期待的調整方式……" required></textarea>
-        </div>
-
+        <!-- Q3: Role Reflection (Optional) -->
         <div class="field" data-name="open_role_reflection">
           <label class="field-label" for="open_role_reflection">
-            5. 【人機協作心態轉變反思】回顧整學期，你覺得自己與 AI 協作做研究的心態、提問方式或批判習慣，發生了什麼最明顯的變化？
+            3. 【人機協作心態轉變反思】回顧整學期，你覺得自己與 AI 協作做研究的心態、提問方式或批判習慣，發生了什麼最明顯的變化？
             <span class="opt-tag">選填</span>
           </label>
           <textarea id="open_role_reflection" name="open_role_reflection" placeholder="例如：以前都把論文整篇丟給 ChatGPT 叫它摘要，現在會先看……"></textarea>
-        </div>
-
-        <div class="field" data-name="open_advice_next">
-          <label class="field-label" for="open_advice_next">
-            6. 【給下一屆學弟妹或授課教師的悄悄話】想給未來修課同學的建議，或任何其他想對老師說的話
-            <span class="opt-tag">選填</span>
-          </label>
-          <textarea id="open_advice_next" name="open_advice_next" placeholder="任何鼓勵、吐槽或延伸主題許願都非常歡迎！"></textarea>
         </div>
       </section>
 
@@ -1207,7 +1289,7 @@
       <div class="success-icon">✓</div>
       <h2 id="successTitle">感謝填寫！你的期末回饋已成功送出</h2>
       <p id="successDesc">
-        資料已安全寫入課程 Google 試算表。祝你碩士論文研究計畫書定稿與後續口試一切順利！
+        資料已安全寫入課程 Google 試算表。祝你後續碩士論文精修與學位口試一切順利！
       </p>
       <div class="receipt-box" id="receiptBox"></div>
       <div class="success-actions">
@@ -1230,11 +1312,13 @@
      * =========================================================================
      */
     const CONFIG = {
-      GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyGCuOpUmz1iXb_RE9gdk-VQ65cs6a7OSpFbSs2jFmt_m_tezkQknW6D3CqQGBtTEVB-g/exec",
+      GAS_WEB_APP_URL: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
       REQUIRE_PASSCODE: false,
       COURSE_CODE: "115-2_literature_agent",
-      STORAGE_KEY: "literature_agent_final_feedback_v1"
+      STORAGE_KEY: "literature_agent_final_feedback_v2"
     };
+
+    const OTHER_OPTION_VALUE = "__OTHER__";
 
     /* ================= Questionnaire Definitions ================= */
     const MODULES = [
@@ -1338,7 +1422,7 @@
       },
       {
         key: "eff_motiv",
-        label: "推進碩士論文研究計畫書撰寫的動機與掌控感（Research Motivation）"
+        label: "推進碩士論文寫作與文獻深化修訂的動機與掌控感（Research Motivation）"
       }
     ];
 
@@ -1378,8 +1462,23 @@
       "其他協作瓶頸（請於下方欄位簡述）"
     ];
 
+    const RANKING_OPTIONS = [
+      "Ch 00–01：thesis_env 虛擬環境建置與 Antigravity 2.0 基礎操作",
+      "Ch 01：PROJECT.md 與 AGENTS.md 上下文規格驅動",
+      "Ch 02：OpenAlex API 自動檢索、PRISMA 追蹤與 MCP 工具封裝",
+      "Ch 03：外部 PDF 收件箱（inbox/）與 CrossRef API 元數據治理",
+      "Ch 04：pymupdf4llm 學術文字降噪與純淨 Markdown 轉譯",
+      "Ch 05：本機 RAG 語意分塊與 search_paper_chunks 事實錨定",
+      "Ch 06：對抗性審稿思維、七維標準閱讀卡片與 Card Hub 工作台",
+      "Ch 07：BERTopic 主題建模與跨篇語意區塊互動網路圖",
+      "Ch 08：Webster & Watson 概念中心文獻矩陣與三態綜整",
+      "Ch 09：真偽學術空白問題化、Swales CARS 模型與口試三路壓力測試",
+      "Ch 10：Multi-Agent 學術團隊藍圖設計與動態 Subagent 派工"
+    ];
+
     /* ================= Dynamic DOM Rendering ================= */
-    function buildLikertPillsHtml(name, count = 5, start = 1) {
+    function buildLikertPillsHtml(name, opts = {}) {
+      const { count = 5, start = 1, naLabel = null } = opts;
       let html = "";
       for (let i = start; i < start + count; i++) {
         html += `
@@ -1388,7 +1487,61 @@
             <span>${i}</span>
           </label>`;
       }
+      if (naLabel) {
+        html += `
+          <label class="likert-pill na-pill" title="${escapeHtml(naLabel)}">
+            <input type="radio" name="${name}" value="NA" required />
+            <span>${escapeHtml(naLabel)}</span>
+          </label>`;
+      }
       return html;
+    }
+
+    function buildRankingOptionsHtml() {
+      const items = RANKING_OPTIONS.map(opt =>
+        `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`
+      ).join("");
+      return `
+        <option value="">-- 請選擇單元、概念或工具 --</option>
+        ${items}
+        <option value="${OTHER_OPTION_VALUE}">其他（請自行填寫）</option>
+      `;
+    }
+
+    function buildRankingCardsHtml(groupPrefix, configList) {
+      const optionsHtml = buildRankingOptionsHtml();
+      return configList.map(cfg => {
+        const selectName = `${groupPrefix}_${cfg.rank}_select`;
+        const otherName = `${groupPrefix}_${cfg.rank}_other`;
+        const reasonName = `${groupPrefix}_${cfg.rank}_reason`;
+        const reqAttr = cfg.required
+          ? `data-required="rank-card" data-rank-required="true"`
+          : `data-rank-optional="true"`;
+        const badgeTag = cfg.required
+          ? `<span class="req">*</span>`
+          : `<span class="opt-tag">選填</span>`;
+
+        return `
+          <div class="rank-card" ${reqAttr} data-rank-group="${groupPrefix}" data-rank-index="${cfg.rank}">
+            <div class="rank-header">
+              <span class="rank-badge ${cfg.badgeClass}">第 ${cfg.rank} 名</span>
+              <span style="font-size:0.8rem;color:var(--ink-muted);">${cfg.required ? "必填項目與理由" : "選填（有選項目則須附簡短理由）"}</span>
+            </div>
+
+            <label class="rank-sublabel" for="${selectName}">選擇項目 ${badgeTag}</label>
+            <select id="${selectName}" name="${selectName}" data-rank-select="${groupPrefix}">
+              ${optionsHtml}
+            </select>
+
+            <div class="other-input-wrap" id="${otherName}_wrap">
+              <input type="text" id="${otherName}" name="${otherName}" placeholder="請自行填寫具體單元、概念或工具名稱（例如：每週研究日誌、講義範例等）" />
+            </div>
+
+            <label class="rank-sublabel" for="${reasonName}">${cfg.reasonLabel} ${badgeTag}</label>
+            <textarea class="reason-input" id="${reasonName}" name="${reasonName}" placeholder="${escapeHtml(cfg.reasonPlaceholder)}"></textarea>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderDynamicFields() {
@@ -1406,7 +1559,7 @@
         document.getElementById("demoBanner").classList.add("visible");
       }
 
-      // 2.1 Modules
+      // 2.1 Modules (with NA: 尚未操作／不適用)
       const modulesEl = document.getElementById("modulesContainer");
       modulesEl.innerHTML = MODULES.map(m => `
         <div class="module-item" data-required="dual-radio" data-names="mod_${m.id}_help,mod_${m.id}_diff">
@@ -1418,24 +1571,24 @@
                 <span>研究實質幫助度</span>
                 <span class="scale-box-anchors">1 幾乎無幫助 ～ 5 非常有幫助</span>
               </div>
-              <div class="likert-pills">${buildLikertPillsHtml(`mod_${m.id}_help`)}</div>
+              <div class="likert-pills with-na">${buildLikertPillsHtml(`mod_${m.id}_help`, { naLabel: "尚未操作/不適用" })}</div>
             </div>
             <div class="scale-box">
               <div class="scale-box-label">
                 <span>學習難度與負擔</span>
                 <span class="scale-box-anchors">1 非常輕鬆 ～ 5 非常吃力</span>
               </div>
-              <div class="likert-pills">${buildLikertPillsHtml(`mod_${m.id}_diff`)}</div>
+              <div class="likert-pills with-na">${buildLikertPillsHtml(`mod_${m.id}_diff`, { naLabel: "尚未操作/不適用" })}</div>
             </div>
           </div>
         </div>
       `).join("");
 
-      // 2.2 Scaffolding
+      // 2.2 Scaffolding (with NA: 不清楚／無法判斷)
       document.getElementById("scaffoldingContainer").innerHTML = SCAFFOLDING_ITEMS.map((item, idx) => `
-        <div class="likert-row" data-required="radio" data-name="${item.name}">
+        <div class="likert-row has-na" data-required="radio" data-name="${item.name}">
           <div class="likert-statement">${idx + 1}. ${item.text} <span class="req">*</span></div>
-          <div class="likert-pills">${buildLikertPillsHtml(item.name)}</div>
+          <div class="likert-pills with-na">${buildLikertPillsHtml(item.name, { naLabel: "不清楚/無法判斷" })}</div>
         </div>
       `).join("");
 
@@ -1497,11 +1650,43 @@
         </label>
       `).join("");
 
-      // 5.1 Overall Satisfaction
-      document.querySelector('[data-likert="overall_satisfaction"]').innerHTML = buildLikertPillsHtml("overall_satisfaction");
+      // 5.1 Top 3 Most Valuable (All 3 required)
+      document.getElementById("topValuableContainer").innerHTML = buildRankingCardsHtml("top_val", [
+        {
+          rank: 1, required: true, badgeClass: "",
+          reasonLabel: "選擇第 1 名的理由（1–2 句即可）",
+          reasonPlaceholder: "例如：解決了我過去整理文獻時最困擾的……"
+        },
+        {
+          rank: 2, required: true, badgeClass: "rank-2",
+          reasonLabel: "選擇第 2 名的理由（1–2 句即可）",
+          reasonPlaceholder: "說明此單元、概念或工具如何幫助你的論文深化……"
+        },
+        {
+          rank: 3, required: true, badgeClass: "rank-3",
+          reasonLabel: "選擇第 3 名的理由（1–2 句即可）",
+          reasonPlaceholder: "說明此項帶來哪些具體收穫或啟發……"
+        }
+      ]);
 
-      // 5.2 NPS 0-10
-      document.getElementById("npsContainer").innerHTML = buildLikertPillsHtml("nps_recommend", 11, 0);
+      // 5.2 Top 3 Most Challenging (Rank 1 required; Rank 2 & 3 optional)
+      document.getElementById("topChallengeContainer").innerHTML = buildRankingCardsHtml("top_chal", [
+        {
+          rank: 1, required: true, badgeClass: "chal-1",
+          reasonLabel: "卡關情境或具體改進建議（1–2 句即可）",
+          reasonPlaceholder: "例如：操作步驟在某處容易報錯、建議增加範例說明或拉長實作時間……"
+        },
+        {
+          rank: 2, required: false, badgeClass: "chal-2",
+          reasonLabel: "卡關情境或具體改進建議（選填；若有選擇第 2 名則必填）",
+          reasonPlaceholder: "若有第 2 個覺得卡關或可改進之處，請簡述原因與建議……"
+        },
+        {
+          rank: 3, required: false, badgeClass: "chal-3",
+          reasonLabel: "卡關情境或具體改進建議（選填；若有選擇第 3 名則必填）",
+          reasonPlaceholder: "若有第 3 個覺得卡關或可改進之處，請簡述原因與建議……"
+        }
+      ]);
     }
 
     function escapeHtml(str) {
@@ -1520,10 +1705,60 @@
       );
     }
 
+    /* ================= Ranking UI Helpers ================= */
+    function syncRankingSelects(groupPrefix) {
+      const selects = Array.from(document.querySelectorAll(`select[data-rank-select="${groupPrefix}"]`));
+      const chosenValues = selects
+        .map(s => s.value)
+        .filter(v => v && v !== OTHER_OPTION_VALUE);
+
+      selects.forEach(sel => {
+        const myVal = sel.value;
+        Array.from(sel.options).forEach(opt => {
+          if (!opt.value || opt.value === OTHER_OPTION_VALUE) {
+            opt.disabled = false;
+          } else {
+            opt.disabled = (opt.value !== myVal && chosenValues.includes(opt.value));
+          }
+        });
+
+        // Toggle "Other" text input visibility
+        const rankIdx = sel.id.split("_")[2]; // top_val_1_select -> "1"
+        const otherWrap = document.getElementById(`${groupPrefix}_${rankIdx}_other_wrap`);
+        if (otherWrap) {
+          otherWrap.classList.toggle("visible", myVal === OTHER_OPTION_VALUE);
+        }
+      });
+    }
+
+    function syncAllRankings() {
+      syncRankingSelects("top_val");
+      syncRankingSelects("top_chal");
+    }
+
+    function checkHoursSoftWarning() {
+      const input = document.getElementById("weekly_total_hours");
+      const warn = document.getElementById("hoursSoftWarn");
+      const val = parseFloat(input.value);
+      const show = input.value.trim() !== "" && !isNaN(val) && val >= 0 && val < 3;
+      warn.classList.toggle("visible", show);
+    }
+
     /* ================= Data Collection & Validation ================= */
     const form = document.getElementById("feedbackForm");
     let lastSubmittedPayload = null;
     let draftToastTimer = null;
+
+    function resolveRankItemValue(groupPrefix, rank) {
+      const sel = document.getElementById(`${groupPrefix}_${rank}_select`);
+      const other = document.getElementById(`${groupPrefix}_${rank}_other`);
+      if (!sel || !sel.value) return "";
+      if (sel.value === OTHER_OPTION_VALUE) {
+        const custom = other ? other.value.trim() : "";
+        return custom ? `其他：${custom}` : "其他";
+      }
+      return sel.value;
+    }
 
     function collectFormData() {
       const data = {
@@ -1532,12 +1767,14 @@
         submission_id: generateSubmissionId()
       };
 
-      // Single-value inputs & selects & textareas
       const elements = form.querySelectorAll("input[name], select[name], textarea[name]");
       const checkboxGroups = {};
 
       elements.forEach(el => {
         const name = el.name;
+        // Skip internal helper inputs for ranking selects/others (assembled below)
+        if (/^top_(val|chal)_[123]_(select|other)$/.test(name)) return;
+
         if (el.type === "radio") {
           if (el.checked) data[name] = el.value;
           else if (!(name in data)) data[name] = "";
@@ -1553,6 +1790,15 @@
         data[k] = checkboxGroups[k].join(" | ");
       });
 
+      // Assemble Top-3 ranking items
+      ["top_val", "top_chal"].forEach(prefix => {
+        [1, 2, 3].forEach(rank => {
+          data[`${prefix}_${rank}_item`] = resolveRankItemValue(prefix, rank);
+          const reasonEl = document.getElementById(`${prefix}_${rank}_reason`);
+          data[`${prefix}_${rank}_reason`] = reasonEl ? reasonEl.value.trim() : "";
+        });
+      });
+
       if (!CONFIG.REQUIRE_PASSCODE) {
         data.course_passcode = "";
       }
@@ -1564,6 +1810,33 @@
       const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
       const ts = Date.now().toString(36).toUpperCase().slice(-5);
       return `FB-${ts}-${rand}`;
+    }
+
+    function checkRankCardValidity(card, isRequired) {
+      const prefix = card.getAttribute("data-rank-group");
+      const rank = card.getAttribute("data-rank-index");
+      const sel = document.getElementById(`${prefix}_${rank}_select`);
+      const other = document.getElementById(`${prefix}_${rank}_other`);
+      const reason = document.getElementById(`${prefix}_${rank}_reason`);
+
+      const selVal = sel ? sel.value : "";
+      const otherVal = other ? other.value.trim() : "";
+      const reasonVal = reason ? reason.value.trim() : "";
+
+      if (isRequired) {
+        if (!selVal) return false;
+        if (selVal === OTHER_OPTION_VALUE && !otherVal) return false;
+        if (!reasonVal) return false;
+        return true;
+      } else {
+        // Optional card: valid if completely empty, OR if filled consistently
+        const hasAny = Boolean(selVal || reasonVal || (selVal === OTHER_OPTION_VALUE && otherVal));
+        if (!hasAny) return true;
+        if (!selVal) return false;
+        if (selVal === OTHER_OPTION_VALUE && !otherVal) return false;
+        if (!reasonVal) return false;
+        return true;
+      }
     }
 
     function checkBlockCompletion(el) {
@@ -1585,6 +1858,9 @@
         const name = el.getAttribute("data-name");
         return form.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
       }
+      if (type === "rank-card") {
+        return checkRankCardValidity(el, true);
+      }
       return true;
     }
 
@@ -1598,6 +1874,14 @@
           block.classList.remove("field-error");
         }
       });
+
+      // Clear error styling on optional rank cards once fixed
+      form.querySelectorAll("[data-rank-optional]").forEach(card => {
+        if (checkRankCardValidity(card, false)) {
+          card.classList.remove("field-error");
+        }
+      });
+
       const pct = requiredBlocks.length ? Math.round((completed / requiredBlocks.length) * 100) : 0;
       document.getElementById("progressFill").style.width = `${pct}%`;
       document.getElementById("progressText").textContent = `必填進度：${completed} / ${requiredBlocks.length}（${pct}%）`;
@@ -1606,6 +1890,7 @@
     function validateAll() {
       const requiredBlocks = Array.from(form.querySelectorAll("[data-required]"));
       const missing = [];
+
       requiredBlocks.forEach(block => {
         if (!checkBlockCompletion(block)) {
           block.classList.add("field-error");
@@ -1615,9 +1900,20 @@
         }
       });
 
+      // Validate partially filled optional rank cards (Rank 2 & 3 of Top Challenges)
+      const optionalRankCards = Array.from(form.querySelectorAll("[data-rank-optional]"));
+      optionalRankCards.forEach(card => {
+        if (!checkRankCardValidity(card, false)) {
+          card.classList.add("field-error");
+          missing.push(card);
+        } else {
+          card.classList.remove("field-error");
+        }
+      });
+
       const summary = document.getElementById("errorSummary");
       if (missing.length > 0) {
-        summary.textContent = `尚有 ${missing.length} 個必填題項未完成（已用紅框標示），請補齊後再送出。`;
+        summary.textContent = `尚有 ${missing.length} 個題項未填寫完整（已用紅框標示；若選填了第 2、3 名項目，請一併補上簡短理由），請補齊後再送出。`;
         summary.classList.add("visible");
         missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
         return false;
@@ -1685,14 +1981,12 @@
 
       try {
         if (!isConfigured()) {
-          // Local preview mode
           await new Promise(r => setTimeout(r, 450));
           lastSubmittedPayload = payload;
           showSuccessScreen(payload, true);
           return;
         }
 
-        // Send as text/plain to avoid CORS preflight with Google Apps Script
         const response = await fetch(CONFIG.GAS_WEB_APP_URL, {
           method: "POST",
           mode: "cors",
@@ -1720,7 +2014,7 @@
 
       } catch (err) {
         const summary = document.getElementById("errorSummary");
-        summary.innerHTML = `<strong>送出失敗：</strong>${escapeHtml(err.message || "網路連線異常")}。<br />你的填答內容仍已暫存於瀏覽器，請稍後再試一次，或先點選下方聯絡授課教師。`;
+        summary.innerHTML = `<strong>送出失敗：</strong>${escapeHtml(err.message || "網路連線異常")}。<br />你的填答內容仍已暫存於瀏覽器，請稍後再試一次，或先聯繫授課教師。`;
         summary.classList.add("visible");
         summary.scrollIntoView({ behavior: "smooth", block: "center" });
         submitBtn.disabled = false;
@@ -1772,40 +2066,48 @@
     }
 
     function buildMarkdownBackup(p) {
+      const valLines = [1, 2, 3].map(r =>
+        `- **第 ${r} 名**：${p[`top_val_${r}_item`] || "（未填寫）"}\n  - 理由：${p[`top_val_${r}_reason`] || "（未填寫）"}`
+      );
+      const chalLines = [1, 2, 3]
+        .filter(r => p[`top_chal_${r}_item`])
+        .map(r => `- **第 ${r} 名**：${p[`top_chal_${r}_item`]}\n  - 說明與建議：${p[`top_chal_${r}_reason`] || "（未填寫）"}`);
+
       return [
         `# 期末學習回饋個人備份 (${p.student_id} ${p.student_name})`,
         ``,
         `- **收執編號**：${p.submission_id}`,
         `- **送出時間**：${new Date(p.client_submitted_at).toLocaleString("zh-TW")}`,
         `- **研究知情同意**：${p.research_consent === "agree" ? "同意納入去識別化教學實踐研究" : "僅供課程內部教學改善參考"}`,
-        `- **每週課外投入時數**：${p.weekly_avg_hours} 小時`,
-        `- **整體滿意度 / 推薦意願 (NPS)**：${p.overall_satisfaction}/5 ｜ ${p.nps_recommend}/10`,
+        `- **每週課內＋課外投入總時數**：${p.weekly_total_hours} 小時`,
         ``,
-        `## 一、最有收穫的部分`,
-        p.open_most_valuable || "（未填寫）",
+        `## 一、最有收穫的單元、概念或工具 Top 3`,
+        ...valLines,
         ``,
-        `## 二、最卡關的經歷與改進建議`,
-        p.open_biggest_challenge || "（未填寫）",
+        `## 二、最卡關或最需要改進的單元、概念或工具 Top 3`,
+        ...(chalLines.length ? chalLines : ["（無填寫）"]),
         ``,
         `## 三、人機協作心態轉變反思`,
-        p.open_role_reflection || "（未填寫）",
-        ``,
-        `## 四、給下一屆同學或授課教師的建議`,
-        p.open_advice_next || "（未填寫）"
+        p.open_role_reflection || "（未填寫）"
       ].join("\n");
     }
 
     /* ================= Bootstrap ================= */
     renderDynamicFields();
     restoreDraft();
+    syncAllRankings();
+    checkHoursSoftWarning();
     updateProgress();
 
     form.addEventListener("input", () => {
+      checkHoursSoftWarning();
       saveDraft();
       updateProgress();
     });
 
     form.addEventListener("change", () => {
+      syncAllRankings();
+      checkHoursSoftWarning();
       saveDraft();
       updateProgress();
     });
@@ -1816,6 +2118,8 @@
       if (!confirm("確定要清除所有已填寫的本機暫存草稿並重設表單嗎？")) return;
       localStorage.removeItem(CONFIG.STORAGE_KEY);
       form.reset();
+      syncAllRankings();
+      checkHoursSoftWarning();
       document.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
       document.getElementById("errorSummary").classList.remove("visible");
       updateProgress();
