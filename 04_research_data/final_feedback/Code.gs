@@ -1,7 +1,7 @@
 /**
  * =============================================================================
  * AI Agent 學術研究與文獻探討實務（115-2 人工智慧協同文獻分析）
- * 期末學習回饋與教學實踐問卷 — Google Apps Script 後端接收器 (v2)
+ * 期末學習回饋與教學實踐問卷 — Google Apps Script 後端接收器 (v3 匿名版)
  * =============================================================================
  * 使用方式：
  * 1. 開啟你事先建立的 Google 試算表。
@@ -38,9 +38,7 @@ const COLUMNS = [
   { key: "course_code", label: "課程代碼", rq: "Meta", numeric: false },
   { key: "client_submitted_at", label: "前端送出時間 (ISO)", rq: "Meta", numeric: false },
 
-  // Part 1：身分、研究同意與投入概況
-  { key: "student_id", label: "學號", rq: "Part1", numeric: false },
-  { key: "student_name", label: "姓名", rq: "Part1", numeric: false },
+  // Part 1：基本背景、研究知情同意與投入概況（全程匿名，不收姓名與學號）
   { key: "research_consent", label: "研究資料知情同意 (agree / course_only)", rq: "Ethics", numeric: false },
   { key: "prior_ai_exp", label: "修課前 AI 研究經驗", rq: "Part1", numeric: false },
   { key: "weekly_total_hours", label: "包含課內與課外平均每週投入時數（小時）", rq: "Part1", numeric: true },
@@ -122,7 +120,7 @@ function setupSheets() {
 function doGet() {
   return jsonResponse_({
     status: "ok",
-    version: "v2",
+    version: "v3-anonymous",
     service: "AI Agent Course Final Feedback Collector",
     sheet: SHEET_DATA_NAME,
     column_count: COLUMNS.length,
@@ -150,9 +148,10 @@ function doPost(e) {
       return jsonResponse_({ status: "error", message: "課程驗證碼錯誤，請向授課教師確認。" });
     }
 
-    // 基本必填欄位檢查
-    if (!String(payload.student_id || "").trim() || !String(payload.student_name || "").trim()) {
-      return jsonResponse_({ status: "error", message: "缺少必要欄位：學號或姓名。" });
+    // 基本必填欄位檢查（匿名版以知情同意選項為基本驗證）
+    const consent = String(payload.research_consent || "").trim();
+    if (consent !== "agree" && consent !== "course_only") {
+      return jsonResponse_({ status: "error", message: "缺少必要欄位：研究資料知情同意選項。" });
     }
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();

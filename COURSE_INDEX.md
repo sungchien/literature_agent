@@ -98,6 +98,13 @@
 - **學術章節起草專家 (`chapter_writer` & `introduction_writer`)**
   - [introduction_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/introduction_writer/SKILL.md)：緒論第一章撰寫專家規範。
   - [chapter_writer/SKILL.md](file:///c:/Users/vvkuo/Documents/GitHub/literature_agent/.agents/skills/chapter_writer/SKILL.md)：論文專章深度寫作規格。
+- **線上問卷與量表網頁建置 (`web_survey_builder`)**
+  - [SKILL.md](.agents/skills/web_survey_builder/SKILL.md)：問卷／量表轉 GitHub Pages 線上網頁與 Google 試算表收件六步 SOP（支援圖片、圖表、影片、反向題與 `NA`）。
+  - [sample_survey_spec.md](.agents/skills/web_survey_builder/examples/sample_survey_spec.md)：學生輸入問卷範例（含量表、反向題、燈箱放大圖表、圖片選項與 YouTube 影片）。
+  - [design_and_media_guidelines.md](.agents/skills/web_survey_builder/resources/design_and_media_guidelines.md)：心理計量題型編碼、研究倫理分流與圖片／影片嵌入規範。
+  - [gas_backend_template.gs](.agents/skills/web_survey_builder/resources/gas_backend_template.gs)：Google Apps Script 試算表後端範本（含 `LockService`、防公式注入與 `Codebook`）。
+  - [setup_guide_template.md](.agents/skills/web_survey_builder/resources/setup_guide_template.md)：GitHub Pages × Google Sheets 部署與 Python 分析手冊範本。
+  - [validate_survey.py](.agents/skills/web_survey_builder/scripts/validate_survey.py)：前後端欄位一致性、CORS 安全、JS 語法與多媒體路徑／大小自動化驗證腳本。
 
 ---
 

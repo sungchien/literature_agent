@@ -1014,6 +1014,7 @@
         這份回饋單將幫助老師精進課程設計，同時作為本課程「高等教育教學實踐研究（SoTL）」之重要實證基礎。
       </p>
       <div class="hero-chips">
+        <span class="hero-chip">🔒 全程匿名填答（不蒐集姓名與學號）</span>
         <span class="hero-chip">⏱ 預計填答時間：約 8–10 分鐘</span>
         <span class="hero-chip">📚 涵蓋範圍：第 0 章 ～ 第 10 章</span>
         <span class="hero-chip">💾 填答過程自動暫存於本機瀏覽器</span>
@@ -1029,7 +1030,7 @@
 
     <!-- Quick Section Jump Nav -->
     <nav class="section-nav" aria-label="問卷區塊導覽">
-      <a href="#part1">一、身分與知情同意</a>
+      <a href="#part1">一、背景與知情同意</a>
       <a href="#part2">二、章節與鷹架評估</a>
       <a href="#part3">三、認知負荷與自我效能</a>
       <a href="#part4">四、人機協作瓶頸</a>
@@ -1047,15 +1048,15 @@
         <div class="section-header">
           <div class="section-kicker">Part 1 · Background &amp; Informed Consent</div>
           <h2>一、基本背景、研究知情同意與學期投入</h2>
-          <p>填寫基本配對欄位，以利將本問卷與學期中每週研究日誌進行去識別化縱貫分析。</p>
+          <p>本問卷採全程匿名填答，不蒐集姓名、學號或任何可識別個人身分的資訊。</p>
         </div>
 
         <div class="ethics-box">
-          <h3>研究倫理與資料保護聲明</h3>
+          <h3>研究倫理與匿名保護聲明</h3>
           <ul>
+            <li><strong>全程匿名填答：</strong>本問卷<strong>不蒐集</strong>姓名、學號或電子郵件，所有填答內容僅以匿名彙總方式分析呈現。</li>
             <li><strong>成績獨立保障：</strong>無論你的評價內容正負向，或是否同意納入學術研究，<strong>均絕不影響</strong>本學期課程成績。</li>
-            <li><strong>配對與去識別化：</strong>蒐集學號與姓名僅供教師於分析階段配對各週研究日誌（<code>04_research_data/diaries/</code>）；完成配對後即轉為匿名代碼，任何發表或報告皆不會揭露個人身分。</li>
-            <li><strong>自主撤回權：</strong>你可隨時自由選擇「同意納入研究」或「僅供內部教學改善參考」。</li>
+            <li><strong>自主選擇權：</strong>你可自由選擇「同意納入研究」或「僅供內部教學改善參考」。</li>
           </ul>
         </div>
 
@@ -1066,28 +1067,14 @@
           <input type="text" id="course_passcode" name="course_passcode" placeholder="請輸入課程驗證碼" autocomplete="off" />
         </div>
 
-        <div class="grid-2">
-          <div class="field" data-required="text" data-name="student_id">
-            <label class="field-label" for="student_id">1. 學號 <span class="req">*</span></label>
-            <p class="field-hint">範例：M11309001（與每週研究日誌格式相同）</p>
-            <input type="text" id="student_id" name="student_id" placeholder="例如：M11309001" required />
-          </div>
-
-          <div class="field" data-required="text" data-name="student_name">
-            <label class="field-label" for="student_name">2. 姓名 <span class="req">*</span></label>
-            <p class="field-hint">僅供內部資料配對，後續分析全面去識別化。</p>
-            <input type="text" id="student_name" name="student_name" placeholder="請輸入你的姓名" required />
-          </div>
-        </div>
-
         <div class="field" data-required="radio" data-name="research_consent">
-          <span class="field-label">3. 教學實踐研究（SoTL）資料使用知情同意 <span class="req">*</span></span>
+          <span class="field-label">1. 教學實踐研究（SoTL）資料使用知情同意 <span class="req">*</span></span>
           <div class="choice-list">
             <label class="choice-item">
               <input type="radio" name="research_consent" value="agree" required />
               <span class="choice-text">
                 <strong>同意納入研究分析</strong>
-                <small>我已閱讀上述說明，同意將本問卷及本學期研究日誌資料，於去識別化後納入教學實踐研究分析與學術發表。</small>
+                <small>我已閱讀上述說明，同意將本匿名問卷資料納入教學實踐研究分析與學術發表。</small>
               </span>
             </label>
             <label class="choice-item">
@@ -1101,7 +1088,7 @@
         </div>
 
         <div class="field" data-required="radio" data-name="prior_ai_exp">
-          <span class="field-label">4. 修課前，你對 AI 工具輔助學術研究的熟悉程度為何？ <span class="req">*</span></span>
+          <span class="field-label">2. 修課前，你對 AI 工具輔助學術研究的熟悉程度為何？ <span class="req">*</span></span>
           <div class="choice-list">
             <label class="choice-item">
               <input type="radio" name="prior_ai_exp" value="1_none" required />
@@ -1123,7 +1110,7 @@
         </div>
 
         <div class="field" data-required="number" data-name="weekly_total_hours">
-          <label class="field-label" for="weekly_total_hours">5. 本學期包含課內與課外平均每週投入時數（小時） <span class="req">*</span></label>
+          <label class="field-label" for="weekly_total_hours">3. 本學期包含課內與課外平均每週投入時數（小時） <span class="req">*</span></label>
           <p class="field-hint">
             每週課堂固定為 <strong>3 小時</strong>，請將「課堂 3 小時 ＋ 課外自行實作、文獻檢索、閱讀卡片與撰寫日誌」合計填寫（可填小數；例如課外再花 2.5 小時，請填 <code>5.5</code>）。
           </p>
@@ -1312,10 +1299,10 @@
      * =========================================================================
      */
     const CONFIG = {
-      GAS_WEB_APP_URL: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
-      REQUIRE_PASSCODE: false,
+      GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbzCCURcSoQLNjzMsSAIzLQdLmhjN4uhTlBBH7dTGz3LEFu-FuDv6xCmBeIjzvEOcrQj/exec",
+      REQUIRE_PASSCODE: true,
       COURSE_CODE: "115-2_literature_agent",
-      STORAGE_KEY: "literature_agent_final_feedback_v2"
+      STORAGE_KEY: "literature_agent_final_feedback_v3"
     };
 
     const OTHER_OPTION_VALUE = "__OTHER__";
@@ -2038,12 +2025,12 @@
       }
 
       const consentLabel = payload.research_consent === "agree"
-        ? "同意納入去識別化教學實踐研究分析"
+        ? "同意納入匿名教學實踐研究分析"
         : "僅供課程內部教學改善參考";
 
       receipt.innerHTML = `
         <div><strong>收執編號：</strong>${escapeHtml(payload.submission_id)}</div>
-        <div><strong>填答學號／姓名：</strong>${escapeHtml(payload.student_id)} / ${escapeHtml(payload.student_name)}</div>
+        <div><strong>填答模式：</strong>匿名填答（無蒐集姓名與學號）</div>
         <div><strong>研究知情同意：</strong>${consentLabel}</div>
         <div><strong>送出時間：</strong>${new Date(payload.client_submitted_at).toLocaleString("zh-TW")}</div>
       `;
@@ -2074,11 +2061,11 @@
         .map(r => `- **第 ${r} 名**：${p[`top_chal_${r}_item`]}\n  - 說明與建議：${p[`top_chal_${r}_reason`] || "（未填寫）"}`);
 
       return [
-        `# 期末學習回饋個人備份 (${p.student_id} ${p.student_name})`,
+        `# 期末學習回饋個人備份 (${p.submission_id})`,
         ``,
         `- **收執編號**：${p.submission_id}`,
         `- **送出時間**：${new Date(p.client_submitted_at).toLocaleString("zh-TW")}`,
-        `- **研究知情同意**：${p.research_consent === "agree" ? "同意納入去識別化教學實踐研究" : "僅供課程內部教學改善參考"}`,
+        `- **研究知情同意**：${p.research_consent === "agree" ? "同意納入匿名教學實踐研究" : "僅供課程內部教學改善參考"}`,
         `- **每週課內＋課外投入總時數**：${p.weekly_total_hours} 小時`,
         ``,
         `## 一、最有收穫的單元、概念或工具 Top 3`,
@@ -2128,7 +2115,7 @@
     document.getElementById("downloadJsonBtn").addEventListener("click", () => {
       if (!lastSubmittedPayload) return;
       downloadFile(
-        `final_feedback_${lastSubmittedPayload.student_id || "backup"}.json`,
+        `final_feedback_${lastSubmittedPayload.submission_id || "backup"}.json`,
         JSON.stringify(lastSubmittedPayload, null, 2),
         "application/json;charset=utf-8"
       );
@@ -2137,7 +2124,7 @@
     document.getElementById("downloadMdBtn").addEventListener("click", () => {
       if (!lastSubmittedPayload) return;
       downloadFile(
-        `final_feedback_${lastSubmittedPayload.student_id || "backup"}.md`,
+        `final_feedback_${lastSubmittedPayload.submission_id || "backup"}.md`,
         buildMarkdownBackup(lastSubmittedPayload),
         "text/markdown;charset=utf-8"
       );

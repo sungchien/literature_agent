@@ -1,13 +1,13 @@
-# 期末回饋單部署與資料收件指南（GitHub Pages × Google Sheets · v2）
+# 期末回饋單部署與資料收件指南（GitHub Pages × Google Sheets · v3 匿名版）
 
-本指南說明如何將課程期末回饋網頁上線至 GitHub Pages，並透過 Google Apps Script 將學生填答結果即時寫入你事先建立的 Google 試算表。
+本指南說明如何將課程期末回饋網頁上線至 GitHub Pages，並透過 Google Apps Script 將學生匿名填答結果即時寫入你事先建立的 Google 試算表。
 
 ## 檔案位置一覽
 
 | 檔案 | 用途 |
 | :--- | :--- |
-| [docs/index.html](../../docs/index.html) | 單檔響應式期末回饋網頁（涵蓋 Ch 00–10，可直接由 GitHub Pages 託管） |
-| [Code.gs](Code.gs) | Google Apps Script 後端程式（v2，共 61 欄，支援 `NA` 與 Top-3 排序欄位） |
+| [docs/index.html](../../docs/index.html) | 單檔響應式匿名期末回饋網頁（涵蓋 Ch 00–10，可直接由 GitHub Pages 託管） |
+| [Code.gs](Code.gs) | Google Apps Script 後端程式（v3 匿名版，共 59 欄，支援 `NA` 與 Top-3 排序欄位） |
 | [SETUP_GUIDE.md](SETUP_GUIDE.md) | 本部署手冊與欄位編碼對照說明 |
 
 ---
@@ -31,7 +31,7 @@
    - 點選 **部署**，複製畫面上產生的 **網頁應用程式網址**（格式為 `https://script.google.com/macros/s/AKfycb.../exec`）。
 6. **快速健康檢查：** 直接用瀏覽器開啟剛複製的網址，若看到以下 JSON 即代表後端部署成功：
    ```json
-   {"status":"ok","version":"v2","service":"AI Agent Course Final Feedback Collector","sheet":"期末回饋原始資料","column_count":61,"passcode_required":false}
+   {"status":"ok","version":"v3-anonymous","service":"AI Agent Course Final Feedback Collector","sheet":"期末回饋原始資料","column_count":59,"passcode_required":false}
    ```
 
 > **重要提醒**：日後若曾修改 `Code.gs` 程式碼，請點選「部署 → 管理部署作業 → 編輯（鉛筆圖示）→ 版本選『建立新版本』→ 部署」，新修改才會生效。
@@ -47,7 +47,7 @@
      GAS_WEB_APP_URL: "https://script.google.com/macros/s/你的部署ID/exec",
      REQUIRE_PASSCODE: false,
      COURSE_CODE: "115-2_literature_agent",
-     STORAGE_KEY: "literature_agent_final_feedback_v2"
+     STORAGE_KEY: "literature_agent_final_feedback_v3"
    };
    ```
 3. **（選配）開啟課程驗證碼防誤填**：
@@ -81,9 +81,9 @@ git push origin main
 
 ## 步驟四：試填驗證與後續 SoTL 資料分析範例
 
-1. **上線前先自行試填 1 筆**：用電腦與手機各開一次網址試填一筆測試資料（例如學號填 `TEST001`，並故意在 2.1 與 2.2 測試勾選 `NA`），確認 Google 試算表 **`期末回饋原始資料`** 即時寫入且 `NA` 保持為文字 `NA`；測試完畢後刪除該測試列即可。
-2. **匯出與 Python 縱貫分析（含 `NA` 遺漏值處理與 Top-3 Borda 加權計分）**：
-   - 從 Google 試算表下載為 `final_feedback_raw.csv`（存入 `04_research_data/final_feedback/`，注意含個人姓名學號之原始檔請勿 push 至公開儲存庫）。
+1. **上線前先自行試填 1 筆**：用電腦與手機各開一次網址試填一筆測試資料（例如在開放欄標註 `TEST`，並測試 2.1 與 2.2 勾選 `NA`），確認 Google 試算表 **`期末回饋原始資料`** 即時寫入且 `NA` 保持為文字 `NA`；測試完畢後刪除該測試列即可。
+2. **匯出與 Python 統計分析（含 `NA` 遺漏值處理與 Top-3 Borda 加權計分）**：
+   - 從 Google 試算表下載為 `final_feedback_raw.csv`（存入 `04_research_data/final_feedback/`）。
 
 ```python
 import pandas as pd
@@ -126,11 +126,11 @@ print("\n最卡關／最需改進 Top 3 加權排行：\n", borda_ranking(sotl_d
 
 ---
 
-## 附錄：問卷架構與研究問題（RQ1–RQ3）對照摘要（v2）
+## 附錄：問卷架構與研究問題（RQ1–RQ3）對照摘要（v3 匿名版）
 
 | 問卷區塊 | 涵蓋題項 | 對應研究問題 | 核心分析指標 |
 | :--- | :--- | :--- | :--- |
-| **Part 1：背景與知情同意** | 5 題（學號、姓名、知情同意、先備 AI 經驗、課內＋課外總時數） | 倫理與基本變項 | 縱貫配對鍵、`research_consent`、`weekly_total_hours` |
+| **Part 1：背景與知情同意** | 3 題（知情同意、先備 AI 經驗、課內＋課外總時數；全程匿名） | 倫理與基本變項 | `research_consent`、`prior_ai_exp`、`weekly_total_hours` |
 | **Part 2：課程模組與鷹架** | 7 模組（雙向 1–5 + `NA`）+ 4 鷹架題（1–5 + `NA`） | **RQ1 教學設計與鷹架** | Ch 00–10 幫助度 vs. 難度象限分析、各題 `NA` 未操作／無法判斷比例 |
 | **Part 3：認知與自我效能** | 3 認知負荷 + 5 組回顧式前後自評 + 3 轉變題 | **RQ2 認知轉變與歷程** | 認知負荷總評、回顧式前後 Wilcoxon / Paired t-test 增益、角色轉變 |
 | **Part 4：人機協作瓶頸** | 2 複選題 + 1 幻覺頻率題 | **RQ3 人機協作瓶頸** | 技術環境障礙 vs. 認知協作障礙次數分配、本機 RAG 下幻覺發生率 |
